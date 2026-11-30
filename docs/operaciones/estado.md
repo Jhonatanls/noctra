@@ -1,0 +1,24 @@
+# Estado del MVP (lanzamiento del 1 dic 2026)
+
+Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí se retoma. Guía: `docs/nuevas instrucciones/prompt-claude-code-noctra-mvp.md`. Todo va en el PR #23 (rama `spec/SPEC-002-eslogan`), por pedido del equipo de usar un solo PR.
+
+## Terminado
+
+- [x] Logo nuevo metálico, portada animada, favicon y piezas para redes (PR #22, unido).
+- [x] Eslogan "Nocturnos por naturaleza." en la portada y el pie, con la clave `marca.eslogan` (PR #23).
+- [x] Página "Quiénes somos" con el manifiesto y bloque corto en el inicio (PR #23, P1 adelantado).
+- [x] Precios definitivos en CLAUDE.md y número de WhatsApp (573151897572) como valor por defecto del tema.
+
+## Sigue (P0, en orden)
+
+1. Promociones: 4 descuentos en el motor y en Ajustes del tema > Combos, con pruebas a los precios definitivos.
+2. Flyer de promociones en el inicio y menú "Promociones"; sale la sección de combos del inicio.
+3. Línea "Después de tu compra coordinamos el envío contigo por WhatsApp." en la ficha, el carrito y el pie, y enlaces del pie.
+4. `docs/operaciones/lanzamiento.md`: tienda real, ramas `test` y `prod`, dominio, descuentos, envío, políticas, notificación de WhatsApp y prueba final.
+
+## Falta decidir o dar (equipo)
+
+- Tarifa de envío. Si no dicen otra cosa: $0, "Envío coordinado por WhatsApp · el flete se paga a la transportadora al recibir".
+- Dominio: cuál comprar.
+- Medios de pago (Wompi): los configura el equipo en el admin. Claude no toca pagos.
+- SVG vectoriales del logo y concepto del logo (no bloquean el lanzamiento).
