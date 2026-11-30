@@ -41,7 +41,7 @@ Fuente: `docs/nuevas instrcciones/prompt-claude-code-noctra-2026-11-25.md` (tare
 | 1 tenis | $169.900 |
 | 1 tenis + 1 gorra | $199.900 |
 | 2 tenis | $299.900 |
-| 2 tenis + 1 gorra | $329.900 |
+| 2 tenis + 1 gorra | $339.800 (decisión del equipo del 30 nov 2026; antes $329.900, que no cabía en los descuentos nativos) |
 | 3 tenis | $419.900 |
 
 ## 1. Qué estamos construyendo
@@ -239,7 +239,7 @@ No agregues un MCP con acceso de escritura a la tienda (Admin API) sin una spec 
 
 ## 13. Decisiones pendientes que afectan el código
 
-- **Mecanismo de las promociones nuevas en el checkout.** En Basic, un producto que entra en un descuento "Compra X lleva Y" no puede recibir otro descuento de producto. Por eso "2 tenis + 1 gorra = $329.900" no se puede armar con descuentos nativos, porque exigiría un descuento mayor que el precio de la gorra. Hay que escoger entre una app pública de descuentos o paquetes (sus Functions sí corren en Basic) o ajustar los precios para que quepan en los descuentos nativos.
+- **Verificar en la tienda de desarrollo los descuentos nativos de las promociones.** El 30 nov 2026 el equipo subió "2 tenis + 1 gorra" a $339.800 para que todo quepa en "Compra X lleva Y" (2 tenis + gorra gratis). Falta comprobar que Shopify combine dos de estos descuentos sobre productos distintos. Sin eso, carritos como 4 tenis + 1 gorra o 5 tenis no llegan al menor total. El descuento de "1 tenis + 1 gorra" depende del precio de la gorra: es el precio de la gorra menos $30.000.
 - Precio de la gorra suelta (hoy $50.000 de ejemplo, provisional).
 - Condiciones de las promociones (el campo queda vacío por defecto).
 - Nombres de las promociones (por ahora no tienen).
