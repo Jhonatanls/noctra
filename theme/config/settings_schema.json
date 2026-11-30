@@ -110,7 +110,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Estos datos solo se MUESTRAN en mensajes del tema. El precio real lo pone Shopify con los descuentos automáticos «Compra X lleva Y» del admin: deben tener el mismo título que el nombre de cada combo y las mismas reglas. Guía: docs/operaciones/combos-nativos.md."
+        "content": "Estos datos solo se MUESTRAN en mensajes del tema. El precio real lo pone Shopify con los 4 descuentos automáticos «Compra X lleva Y» del admin: cada uno debe tener el mismo título que el nombre de su promoción y las mismas reglas. Guía: docs/operaciones/lanzamiento.md."
       },
       {
         "type": "header",
@@ -127,7 +127,7 @@
         "type": "text",
         "id": "combo_1_nombre",
         "label": "Nombre",
-        "default": "Luna Nueva",
+        "default": "Promo 1 tenis + 1 gorra",
         "info": "Debe ser igual al título del descuento automático en el admin de Shopify."
       },
       {
@@ -152,14 +152,14 @@
         "type": "textarea",
         "id": "combo_1_descripcion",
         "label": "Descripción",
-        "default": "Tu primer par y la gorra que lo cierra. La gorra te queda {ahorro} más baja.",
+        "default": "Tu par y la gorra que lo cierra, por {precio}.",
         "info": "Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
       },
       {
         "type": "text",
         "id": "combo_1_beneficio",
         "label": "Beneficio en mensajes",
-        "default": "pagas {precio} por los dos",
+        "default": "llévate los dos por {precio}",
         "info": "Completa la frase «Agrega 1 gorra y activa el combo: …». Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
       },
       {
@@ -236,7 +236,7 @@
         "type": "number",
         "id": "combo_1_valor",
         "label": "Valor del descuento",
-        "default": 35000,
+        "default": 19900,
         "info": "Para cambiar el precio de la promoción: cambia el descuento en el admin y escribe aquí el mismo valor. Pesos por artículo (ej. 35000) o porcentaje de 1 a 100. Ignorado si es gratis."
       },
       {
@@ -273,20 +273,19 @@
         "type": "text",
         "id": "combo_2_nombre",
         "label": "Nombre",
-        "default": "Eclipse",
+        "default": "Promo 2 tenis",
         "info": "Debe ser igual al título del descuento automático en el admin de Shopify."
       },
       {
         "type": "text",
         "id": "combo_2_detalle",
         "label": "Qué incluye",
-        "default": "2 pares + 1 gorra gratis"
+        "default": "2 pares"
       },
       {
         "type": "text",
         "id": "combo_2_detalle_wa",
         "label": "Qué incluye en WhatsApp",
-        "default": "2 pares + 1 gorra de regalo",
         "info": "Opcional. Si está vacío se usa «Qué incluye»."
       },
       {
@@ -299,14 +298,14 @@
         "type": "textarea",
         "id": "combo_2_descripcion",
         "label": "Descripción",
-        "default": "Dos pares al precio de siempre y la gorra la ponemos nosotros. Tú la eliges.",
+        "default": "Dos pares por {precio}.",
         "info": "Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
       },
       {
         "type": "text",
         "id": "combo_2_beneficio",
         "label": "Beneficio en mensajes",
-        "default": "la gorra va por nosotros",
+        "default": "llévate los dos pares por {precio}",
         "info": "Completa la frase «Agrega 1 gorra y activa el combo: …». Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
       },
       {
@@ -332,7 +331,7 @@
         "min": 1,
         "max": 5,
         "step": 1,
-        "default": 2
+        "default": 1
       },
       {
         "type": "select",
@@ -348,7 +347,7 @@
             "label": "Colección Gorras en combo"
           }
         ],
-        "default": "gorras-en-combo"
+        "default": "tenis-en-combo"
       },
       {
         "type": "range",
@@ -377,13 +376,13 @@
             "label": "Descuento en porcentaje"
           }
         ],
-        "default": "gratis"
+        "default": "monto"
       },
       {
         "type": "number",
         "id": "combo_2_valor",
         "label": "Valor del descuento",
-        "default": 0,
+        "default": 39900,
         "info": "Para cambiar el precio de la promoción: cambia el descuento en el admin y escribe aquí el mismo valor. Pesos por artículo (ej. 35000) o porcentaje de 1 a 100. Ignorado si es gratis."
       },
       {
@@ -420,20 +419,21 @@
         "type": "text",
         "id": "combo_3_nombre",
         "label": "Nombre",
-        "default": "Luna Llena",
+        "default": "Promo 2 tenis + 1 gorra",
         "info": "Debe ser igual al título del descuento automático en el admin de Shopify."
       },
       {
         "type": "text",
         "id": "combo_3_detalle",
         "label": "Qué incluye",
-        "default": "3 pares"
+        "default": "2 pares + 1 gorra"
       },
       {
         "type": "text",
         "id": "combo_3_detalle_wa",
         "label": "Qué incluye en WhatsApp",
-        "info": "Opcional. Si está vacío se usa «Qué incluye»."
+        "info": "Opcional. Si está vacío se usa «Qué incluye».",
+        "default": "2 pares + 1 gorra de regalo"
       },
       {
         "type": "text",
@@ -445,14 +445,14 @@
         "type": "textarea",
         "id": "combo_3_descripcion",
         "label": "Descripción",
-        "default": "Tres pares para toda la semana. El de menor precio baja {ahorro}.",
+        "default": "Dos pares y la gorra va por nosotros, por {precio}.",
         "info": "Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
       },
       {
         "type": "text",
         "id": "combo_3_beneficio",
         "label": "Beneficio en mensajes",
-        "default": "3 pares por {precio}",
+        "default": "te llevas la gorra gratis",
         "info": "Completa la frase «Agrega 1 gorra y activa el combo: …». Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
       },
       {
@@ -494,7 +494,7 @@
             "label": "Colección Gorras en combo"
           }
         ],
-        "default": "tenis-en-combo"
+        "default": "gorras-en-combo"
       },
       {
         "type": "range",
@@ -523,13 +523,13 @@
             "label": "Descuento en porcentaje"
           }
         ],
-        "default": "monto"
+        "default": "gratis"
       },
       {
         "type": "number",
         "id": "combo_3_valor",
         "label": "Valor del descuento",
-        "default": 125000,
+        "default": 0,
         "info": "Para cambiar el precio de la promoción: cambia el descuento en el admin y escribe aquí el mismo valor. Pesos por artículo (ej. 35000) o porcentaje de 1 a 100. Ignorado si es gratis."
       },
       {
@@ -548,6 +548,152 @@
       {
         "type": "text",
         "id": "combo_3_hasta",
+        "label": "Vigente hasta (AAAA-MM-DD)",
+        "info": "Opcional. Debe coincidir con la fecha de fin del descuento en el admin."
+      },
+      {
+        "type": "header",
+        "content": "Combo 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "combo_4_activo",
+        "label": "Combo activo",
+        "default": true,
+        "info": "Desmárcalo para apagarlo en el tema (el descuento del admin se apaga aparte)."
+      },
+      {
+        "type": "text",
+        "id": "combo_4_nombre",
+        "label": "Nombre",
+        "default": "Promo 3 tenis",
+        "info": "Debe ser igual al título del descuento automático en el admin de Shopify."
+      },
+      {
+        "type": "text",
+        "id": "combo_4_detalle",
+        "label": "Qué incluye",
+        "default": "3 pares"
+      },
+      {
+        "type": "text",
+        "id": "combo_4_detalle_wa",
+        "label": "Qué incluye en WhatsApp",
+        "info": "Opcional. Si está vacío se usa «Qué incluye»."
+      },
+      {
+        "type": "text",
+        "id": "combo_4_precio",
+        "label": "Precio del combo (opcional)",
+        "info": "Déjalo vacío: el tema lo calcula con los precios de las colecciones y el descuento de este combo. Escríbelo solo si quieres mostrar otro texto."
+      },
+      {
+        "type": "textarea",
+        "id": "combo_4_descripcion",
+        "label": "Descripción",
+        "default": "Tres pares por {precio}.",
+        "info": "Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
+      },
+      {
+        "type": "text",
+        "id": "combo_4_beneficio",
+        "label": "Beneficio en mensajes",
+        "default": "llévate los tres pares por {precio}",
+        "info": "Completa la frase «Agrega 1 gorra y activa el combo: …». Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
+      },
+      {
+        "type": "select",
+        "id": "combo_4_compra_grupo",
+        "label": "Compra: colección",
+        "options": [
+          {
+            "value": "tenis-en-combo",
+            "label": "Colección Tenis en combo"
+          },
+          {
+            "value": "gorras-en-combo",
+            "label": "Colección Gorras en combo"
+          }
+        ],
+        "default": "tenis-en-combo"
+      },
+      {
+        "type": "range",
+        "id": "combo_4_compra_cantidad",
+        "label": "Compra: cantidad",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "select",
+        "id": "combo_4_lleva_grupo",
+        "label": "Lleva: colección",
+        "options": [
+          {
+            "value": "tenis-en-combo",
+            "label": "Colección Tenis en combo"
+          },
+          {
+            "value": "gorras-en-combo",
+            "label": "Colección Gorras en combo"
+          }
+        ],
+        "default": "tenis-en-combo"
+      },
+      {
+        "type": "range",
+        "id": "combo_4_lleva_cantidad",
+        "label": "Lleva: cantidad",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "default": 1
+      },
+      {
+        "type": "select",
+        "id": "combo_4_valor_tipo",
+        "label": "Lo que lleva tiene",
+        "options": [
+          {
+            "value": "gratis",
+            "label": "Gratis"
+          },
+          {
+            "value": "monto",
+            "label": "Descuento en pesos por artículo"
+          },
+          {
+            "value": "porcentaje",
+            "label": "Descuento en porcentaje"
+          }
+        ],
+        "default": "monto"
+      },
+      {
+        "type": "number",
+        "id": "combo_4_valor",
+        "label": "Valor del descuento",
+        "default": 89800,
+        "info": "Para cambiar el precio de la promoción: cambia el descuento en el admin y escribe aquí el mismo valor. Pesos por artículo (ej. 35000) o porcentaje de 1 a 100. Ignorado si es gratis."
+      },
+      {
+        "type": "number",
+        "id": "combo_4_usos",
+        "label": "Máximo de usos por pedido",
+        "default": 3,
+        "info": "Debe ser igual al \"máximo de usos por pedido\" del descuento en el admin."
+      },
+      {
+        "type": "text",
+        "id": "combo_4_desde",
+        "label": "Vigente desde (AAAA-MM-DD)",
+        "info": "Opcional."
+      },
+      {
+        "type": "text",
+        "id": "combo_4_hasta",
         "label": "Vigente hasta (AAAA-MM-DD)",
         "info": "Opcional. Debe coincidir con la fecha de fin del descuento en el admin."
       }
