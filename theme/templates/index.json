@@ -61,12 +61,16 @@
         "eclipse",
         "luna_llena"
       ]
+    },
+    "historia": {
+      "type": "historia-inicio"
     }
   },
   "order": [
     "portada",
     "combos",
     "tenis",
-    "gorras"
+    "gorras",
+    "historia"
   ]
 }

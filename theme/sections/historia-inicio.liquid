@@ -1,0 +1,33 @@
+{{ 'componente-manifiesto.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Bloque corto de la historia en el inicio, justo antes del pie (SPEC-010). Lleva a "Quiénes somos".
+{%- endcomment -%}
+<section class="seccion historia-inicio">
+  <div class="contenedor historia-inicio__contenido">
+    {% render 'ornamento' %}
+    {%- if section.settings.texto != blank -%}
+      <p class="historia-inicio__texto">{{ section.settings.texto | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.boton_texto != blank -%}
+      <a class="boton boton--secundario" href="{{ section.settings.boton_enlace | default: '/pages/quienes-somos' }}">{{ section.settings.boton_texto }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Historia (corta)",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Texto",
+      "default": "Nacidos del trasnocho en Pereira, la ciudad querendona, trasnochadora y morena. Somos un grupo de amigos que hizo su vida de noche y hoy la viste: tenis y gorras para resaltar sin hacer ruido. Del desvelo al legado."
+    },
+    { "type": "text", "id": "boton_texto", "label": "Texto del botón", "default": "Conoce la historia" },
+    { "type": "url", "id": "boton_enlace", "label": "Enlace del botón", "info": "Vacío lleva a /pages/quienes-somos." }
+  ],
+  "presets": [{ "name": "Historia (corta)" }]
+}
+{% endschema %}
