@@ -119,6 +119,9 @@ a:hover { color: var(--color-acento); }
 }
 @media (forced-colors: active) { .logo { background: CanvasText; } }
 
+/* Nota de envío coordinado por WhatsApp (ficha, carrito y pie) */
+.nota-envio { margin: var(--espacio-3) 0 0; font-size: var(--texto-xs); color: var(--color-texto-2); }
+
 /* Precios */
 .precio { color: var(--color-oro); font-weight: var(--peso-medio); }
 .precio__anterior { color: var(--color-texto-2); text-decoration: line-through; font-weight: var(--peso-normal); margin-inline-start: var(--espacio-2); }

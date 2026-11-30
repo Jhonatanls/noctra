@@ -121,7 +121,7 @@
             <p class="carrito__ahorro">Ahorras <span class="precio">{{ cart.total_discount | money }}</span></p>
           {%- endif -%}
           <p class="carrito__total">Total <span class="precio" data-total>{{ cart.total_price | money }}</span></p>
-          <p class="carrito__nota">{% if cart.taxes_included %}IVA incluido. {% endif %}El envío se calcula al finalizar la compra.</p>
+          <p class="carrito__nota">{% if cart.taxes_included %}IVA incluido. {% endif %}{{ 'envio.coordinado' | t }}</p>
 
           <button type="submit" name="update" class="boton boton--secundario carrito__actualizar">Actualizar cantidades</button>
           <button type="submit" name="checkout" class="boton boton--ancho">Finalizar compra</button>
