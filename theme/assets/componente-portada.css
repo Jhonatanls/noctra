@@ -1,9 +1,15 @@
 /* Portada de Noctra (SPEC-002).
    --p va de 0 a 1 con el scroll (theme.js). Sin JS vale 1: se ve el logo completo.
-   Geometría tomada del logo completo: el logotipo mide 0,735 veces el alto del isotipo
-   y su centro queda en el 51,6 % de ese alto. */
+   Geometría del logo completo en tokens.css (--logo-ancho-letras y --logo-baja-letras).
+   Las piezas son metálicas (imágenes), así que la portada es siempre una escena oscura. */
 
-.portada { --p: 1; position: relative; display: block; }
+.portada {
+  --p: 1;
+  position: relative;
+  display: block;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
 .portada--animada { height: var(--recorrido-portada); }
 
 .portada__fijo {
@@ -43,35 +49,26 @@
   top: 50%;
   height: var(--alto-escena);
   width: auto;
-  color: var(--color-acento);
+  max-width: none;
   transform:
     translate(-50%, -50%)
     translateY(calc((1 - var(--p)) * -0.15 * var(--alto-escena)))
     scale(calc(0.3 + 0.7 * var(--p)));
   will-change: transform;
 }
-.portada--con-medio .portada__isotipo { color: var(--color-sobre-imagen); }
-
+/* Las letras traen su propio filo negro, que las "talla" sobre el isotipo; no necesitan halo */
 .portada__letras {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: calc(var(--alto-escena) * 0.735);
+  width: calc(var(--alto-escena) * var(--logo-ancho-letras));
   display: block;
   transform:
     translate(-50%, -50%)
-    translateY(calc((0.17 - 0.154 * var(--p)) * var(--alto-escena)));
+    translateY(calc((var(--logo-baja-letras) + 0.154 * (1 - var(--p))) * var(--alto-escena)));
   will-change: transform;
-  /* Halo del color del fondo: "talla" el logotipo sobre el isotipo, con un filo dorado */
-  filter:
-    drop-shadow(var(--halo-letras) 0 0 var(--color-fondo))
-    drop-shadow(calc(-1 * var(--halo-letras)) 0 0 var(--color-fondo))
-    drop-shadow(0 var(--halo-letras) 0 var(--color-fondo))
-    drop-shadow(0 calc(-1 * var(--halo-letras)) 0 var(--color-fondo))
-    drop-shadow(0 0 0.5px var(--color-oro));
 }
-.portada__logo { display: block; width: 100%; height: auto; color: var(--color-texto); }
-.portada--con-medio .portada__logo { color: var(--color-sobre-imagen); }
+.portada__logo { display: block; width: 100%; height: auto; }
 
 .portada__titulo { font-size: var(--texto-hero); margin: 0; align-self: center; }
 
