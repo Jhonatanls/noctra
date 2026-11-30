@@ -4,7 +4,7 @@ Este archivo es la memoria del proyecto para Claude Code. Léelo completo al ini
 
 ## 0. Actualización del 25 nov 2026 (manda sobre el resto de este archivo)
 
-Fuente: `docs/nuevas instrucciones/prompt-claude-code-noctra-2026-11-25.md` (tareas 1 a 6) y `noctra-contexto-maestro.md`. Se trabaja en la rama `actualizacion-2026-11-25`. Antes de editar cada tarea se muestra un plan (archivos y cambios) y se espera el OK del equipo. Va un commit por tarea, y ninguna tarea se cierra sin Theme Check y `npm test` en verde. Las secciones 1 a 13 se reescriben en la tarea 6. Hasta entonces, donde contradigan este bloque, manda este bloque.
+Fuente: `docs/nuevas instrucciones/prompt-claude-code-noctra-2026-11-25.md` (tareas 1 a 6) y `noctra-contexto-maestro.md`. Se trabaja en la rama `spec/actualizacion-2026-11-25`. Antes de editar cada tarea se muestra un plan (archivos y cambios) y se espera el OK del equipo. Va un commit por tarea, y ninguna tarea se cierra sin Theme Check y `npm test` en verde. Las secciones 1 a 13 se reescriben en la tarea 6. Hasta entonces, donde contradigan este bloque, manda este bloque.
 
 - **Marca:** Noctra Brand; en el logo solo dice NOCTRA. El nombre sale de "trasnochadora", el apodo de Pereira. La hizo un grupo de amigos.
 - **Eslogan:** **"Nocturnos por naturaleza."** reemplaza a "Viste la noche." en todo.
