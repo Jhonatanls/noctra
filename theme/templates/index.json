@@ -3,7 +3,6 @@
     "portada": {
       "type": "portada",
       "settings": {
-        "subtitulo": "Viste la noche",
         "boton_texto": "Ver la colección",
         "animacion_logo": true
       }
@@ -31,7 +30,7 @@
       "settings": {
         "titulo": "Combos Noctra",
         "texto": "Combos de precio fijo. El descuento se aplica solo en el carrito.",
-        "cierre": "Viste la noche."
+        "cierre": ""
       },
       "blocks": {
         "luna_nueva": {

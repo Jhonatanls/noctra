@@ -9,9 +9,7 @@
   <div class="contenedor pie__rejilla">
     <div class="pie__marca">
       {% render 'logo', variante: 'wordmark', clase: 'pie__logotipo' %}
-      {%- if settings.eslogan != blank -%}
-        <p class="eslogan">{{ settings.eslogan }}</p>
-      {%- endif -%}
+      <p class="eslogan pie__eslogan">{{ 'marca.eslogan' | t }}</p>
     </div>
 
     {%- if section.settings.menu.links.size > 0 -%}

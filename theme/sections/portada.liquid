@@ -51,9 +51,7 @@
 
       <div class="portada__pie">
         {% render 'ornamento' %}
-        {%- if section.settings.subtitulo != blank -%}
-          <p class="eslogan portada__eslogan">{{ section.settings.subtitulo }}</p>
-        {%- endif -%}
+        <p class="eslogan portada__eslogan">{{ 'marca.eslogan' | t }}</p>
         {%- if section.settings.boton_texto != blank -%}
           <a class="boton" href="{{ section.settings.boton_enlace | default: routes.all_products_collection_url }}">{{ section.settings.boton_texto }}</a>
         {%- endif -%}
@@ -74,7 +72,7 @@
     { "type": "image_picker", "id": "imagen", "label": "Imagen de fondo", "info": "Se usa si no hay video." },
     { "type": "checkbox", "id": "animacion_logo", "label": "Animar el logo al hacer scroll", "default": true, "info": "El isotipo crece y el logotipo se superpone hasta formar el logo completo." },
     { "type": "text", "id": "titulo", "label": "Titular en texto", "info": "Déjalo vacío para mostrar el logo de Noctra." },
-    { "type": "text", "id": "subtitulo", "label": "Eslogan", "default": "Viste la noche" },
+    { "type": "paragraph", "content": "El eslogan se cambia en Temas → ⋯ → Editar contenido predeterminado del tema → Marca." },
     { "type": "text", "id": "boton_texto", "label": "Texto del botón", "default": "Ver la colección" },
     { "type": "url", "id": "boton_enlace", "label": "Enlace del botón" }
   ],

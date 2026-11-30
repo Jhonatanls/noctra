@@ -44,12 +44,6 @@
         "type": "image_picker",
         "id": "favicon",
         "label": "Ícono del navegador"
-      },
-      {
-        "type": "text",
-        "id": "eslogan",
-        "label": "Eslogan",
-        "default": "Viste la noche"
       }
     ]
   },
