@@ -20,6 +20,7 @@
   --color-velo: rgb(0 0 0 / 0.7);
   --color-sobre-imagen: #F2F3F5;
   --color-velo-imagen: rgb(8 9 10 / 0.5);
+  --color-velo-lectura: rgb(8 9 10 / 0.72);
   color-scheme: dark;
 
   /* Tipografía */
@@ -94,6 +95,7 @@
   /* Movimiento */
   --duracion-corta: 160ms;
   --duracion-media: 240ms;
+  --duracion-aparicion: 700ms;
   --curva: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -158,5 +160,6 @@
   :root {
     --duracion-corta: 0ms;
     --duracion-media: 0ms;
+    --duracion-aparicion: 0ms;
   }
 }

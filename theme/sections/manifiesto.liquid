@@ -1,0 +1,100 @@
+{{ 'componente-manifiesto.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'componente-manifiesto.js' | asset_url }}" defer></script>
+
+{%- comment -%}
+  Manifiesto de Noctra (página "Quiénes somos", SPEC-010). Un bloque por párrafo, palabra por palabra.
+  No lleva precios, promociones ni botones de compra, y no se firma con el eslogan (ya está dentro del texto).
+  Con fondo (foto o video) la sección es una escena oscura con velo para que el texto se lea.
+  Cada párrafo aparece suave al bajar; sin JavaScript, en el editor o con "reducir movimiento" se ve completo.
+{%- endcomment -%}
+{%- liquid
+  assign tiene_fondo = false
+  if section.settings.video != blank or section.settings.imagen != blank
+    assign tiene_fondo = true
+  endif
+-%}
+<manifiesto-noctra class="manifiesto{% if tiene_fondo %} manifiesto--con-fondo escena-oscura{% endif %}">
+  {%- if tiene_fondo -%}
+    <div class="manifiesto__fondo" aria-hidden="true">
+      <div class="manifiesto__fondo-fijo">
+        {%- if section.settings.video != blank -%}
+          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: 'manifiesto__video', image_size: '1600x' }}
+        {%- else -%}
+          {{ section.settings.imagen | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', class: 'manifiesto__imagen', loading: 'eager', alt: '' }}
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="contenedor manifiesto__texto">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.texto != blank -%}
+        {%- case block.type -%}
+          {%- when 'titulo' -%}
+            <h1 class="manifiesto__bloque manifiesto__titulo" {{ block.shopify_attributes }}>{{ block.settings.texto | escape }}</h1>
+          {%- when 'frase' -%}
+            <p class="manifiesto__bloque manifiesto__frase" {{ block.shopify_attributes }}>{{ block.settings.texto | escape }}</p>
+          {%- when 'parrafo' -%}
+            <p class="manifiesto__bloque manifiesto__parrafo" {{ block.shopify_attributes }}>{{ block.settings.texto | escape | newline_to_br }}</p>
+          {%- when 'cierre' -%}
+            <div class="manifiesto__bloque manifiesto__cierre" {{ block.shopify_attributes }}>
+              {% render 'ornamento' %}
+              <p class="manifiesto__frase">{{ block.settings.texto | escape }}</p>
+            </div>
+        {%- endcase -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</manifiesto-noctra>
+
+{% schema %}
+{
+  "name": "Manifiesto",
+  "settings": [
+    { "type": "image_picker", "id": "imagen", "label": "Imagen de fondo", "info": "Opcional. Foto oscura de Pereira de noche o de naturaleza. Se le pone un velo para que el texto se lea." },
+    { "type": "video", "id": "video", "label": "Video de fondo", "info": "Opcional, sin sonido y de menos de 3 MB. Si hay video, se usa en vez de la imagen." },
+    { "type": "paragraph", "content": "El manifiesto va palabra por palabra, un bloque por párrafo. No lleva precios, promociones ni botones de compra." }
+  ],
+  "blocks": [
+    {
+      "type": "titulo",
+      "name": "Título",
+      "limit": 1,
+      "settings": [{ "type": "text", "id": "texto", "label": "Texto" }]
+    },
+    {
+      "type": "frase",
+      "name": "Frase en letra de marca",
+      "settings": [{ "type": "text", "id": "texto", "label": "Texto" }]
+    },
+    {
+      "type": "parrafo",
+      "name": "Párrafo",
+      "settings": [{ "type": "textarea", "id": "texto", "label": "Texto" }]
+    },
+    {
+      "type": "cierre",
+      "name": "Cierre con línea dorada",
+      "limit": 1,
+      "settings": [{ "type": "text", "id": "texto", "label": "Texto" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Manifiesto",
+      "blocks": [
+        { "type": "titulo", "settings": { "texto": "Del desvelo al legado." } },
+        { "type": "frase", "settings": { "texto": "Nacidos del trasnocho." } },
+        { "type": "parrafo", "settings": { "texto": "Pereira, nuestra tierra, es conocida como la querendona, trasnochadora y morena. De la segunda palabra salió Noctra." } },
+        { "type": "parrafo", "settings": { "texto": "Somos un grupo de amigos que hizo su vida de noche. Cuando los demás descansan, nosotros trabajamos, nos reunimos y salimos. En una de esas noches decidimos construir algo propio." } },
+        { "type": "parrafo", "settings": { "texto": "Aprendimos que en la oscuridad cualquier luz se nota. Por eso buscamos piezas que te hagan resaltar sin hacer ruido." } },
+        { "type": "parrafo", "settings": { "texto": "Nos mueve la pista: el techno, los festivales, la madrugada compartida con gente que siente igual. Y nos mueve lo que llega cuando la música baja: el cielo abierto, el silencio, la naturaleza que nos devuelve el centro." } },
+        { "type": "parrafo", "settings": { "texto": "Escogemos cada par y cada gorra como si fuera para nosotros, porque también lo es." } },
+        { "type": "parrafo", "settings": { "texto": "Somos nocturnos por naturaleza. Empezamos en Pereira y vamos por el Eje Cafetero y por todo el país. Hoy elegimos; mañana diseñaremos lo nuestro, y no vamos a parar hasta vestir a los artistas que nos hacen bailar." } },
+        { "type": "parrafo", "settings": { "texto": "Si tú también eres de la noche, esta es tu familia." } },
+        { "type": "cierre", "settings": { "texto": "Del desvelo al legado." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

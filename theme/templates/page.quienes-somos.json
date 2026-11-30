@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "manifiesto": {
+      "type": "manifiesto",
+      "blocks": {
+        "titulo": { "type": "titulo", "settings": { "texto": "Del desvelo al legado." } },
+        "frase": { "type": "frase", "settings": { "texto": "Nacidos del trasnocho." } },
+        "parrafo-1": { "type": "parrafo", "settings": { "texto": "Pereira, nuestra tierra, es conocida como la querendona, trasnochadora y morena. De la segunda palabra salió Noctra." } },
+        "parrafo-2": { "type": "parrafo", "settings": { "texto": "Somos un grupo de amigos que hizo su vida de noche. Cuando los demás descansan, nosotros trabajamos, nos reunimos y salimos. En una de esas noches decidimos construir algo propio." } },
+        "parrafo-3": { "type": "parrafo", "settings": { "texto": "Aprendimos que en la oscuridad cualquier luz se nota. Por eso buscamos piezas que te hagan resaltar sin hacer ruido." } },
+        "parrafo-4": { "type": "parrafo", "settings": { "texto": "Nos mueve la pista: el techno, los festivales, la madrugada compartida con gente que siente igual. Y nos mueve lo que llega cuando la música baja: el cielo abierto, el silencio, la naturaleza que nos devuelve el centro." } },
+        "parrafo-5": { "type": "parrafo", "settings": { "texto": "Escogemos cada par y cada gorra como si fuera para nosotros, porque también lo es." } },
+        "parrafo-6": { "type": "parrafo", "settings": { "texto": "Somos nocturnos por naturaleza. Empezamos en Pereira y vamos por el Eje Cafetero y por todo el país. Hoy elegimos; mañana diseñaremos lo nuestro, y no vamos a parar hasta vestir a los artistas que nos hacen bailar." } },
+        "parrafo-7": { "type": "parrafo", "settings": { "texto": "Si tú también eres de la noche, esta es tu familia." } },
+        "cierre": { "type": "cierre", "settings": { "texto": "Del desvelo al legado." } }
+      },
+      "block_order": ["titulo", "frase", "parrafo-1", "parrafo-2", "parrafo-3", "parrafo-4", "parrafo-5", "parrafo-6", "parrafo-7", "cierre"]
+    }
+  },
+  "order": ["manifiesto"]
+}
