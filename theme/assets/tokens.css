@@ -45,12 +45,14 @@
   /* Portada animada: alto final del isotipo y recorrido del scroll */
   --alto-escena: min(56svh, 34rem, 110vw);
   --recorrido-portada: 220svh;
-  --halo-letras: 3px;
+  /* Geometría del logo completo nuevo: las letras miden 0,676 veces el alto del isotipo
+     y su centro queda 0,046 de ese alto por debajo del centro del isotipo */
+  --logo-ancho-letras: 0.676;
+  --logo-baja-letras: 0.046;
 
   /* Logotipo */
   --alto-logo-encabezado: 1.625rem;
   --alto-logo-pie: 4.5rem;
-  --ancho-logo-portada: min(78vw, 36rem);
 
   /* Espacios (múltiplos de 4 px) */
   --espacio-1: 0.25rem;
@@ -131,6 +133,25 @@
     --color-velo: rgb(14 15 17 / 0.55);
     color-scheme: light;
   }
+}
+
+/* Escena oscura: zonas que siempre van en modo oscuro, también con el modo claro activo.
+   La portada lo usa porque el logo metálico solo funciona sobre fondo oscuro. */
+.escena-oscura {
+  --color-fondo: #0E0F11;
+  --color-superficie: #17181B;
+  --color-borde: #2A2C30;
+  --color-texto: #F2F3F5;
+  --color-texto-2: #9EA2A9;
+  --color-acento: #C9CCD1;
+  --color-oro: #B8975A;
+  --color-oro-suave: rgb(184 151 90 / 0.35);
+  --color-boton-fondo: #F2F3F5;
+  --color-boton-texto: #0E0F11;
+  --color-exito: #6FA37F;
+  --color-error: #E07A6E;
+  --color-velo: rgb(0 0 0 / 0.7);
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {

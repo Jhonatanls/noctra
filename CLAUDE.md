@@ -2,11 +2,55 @@
 
 Este archivo es la memoria del proyecto para Claude Code. Léelo completo al iniciar cada sesión. Si algo aquí contradice una spec, manda la spec aprobada más reciente y se corrige este archivo.
 
+## 0. Actualización del 25 nov 2026 (manda sobre el resto de este archivo)
+
+Fuente: `docs/nuevas instrucciones/prompt-claude-code-noctra-2026-11-25.md` (tareas 1 a 6) y `noctra-contexto-maestro.md`. Se trabaja en la rama `spec/actualizacion-2026-11-25`. Antes de editar cada tarea se muestra un plan (archivos y cambios) y se espera el OK del equipo. Va un commit por tarea, y ninguna tarea se cierra sin Theme Check y `npm test` en verde. Las secciones 1 a 13 se reescriben en la tarea 6. Hasta entonces, donde contradigan este bloque, manda este bloque.
+
+- **Marca:** Noctra Brand; en el logo solo dice NOCTRA. El nombre sale de "trasnochadora", el apodo de Pereira. La hizo un grupo de amigos.
+- **Eslogan:** **"Nocturnos por naturaleza."** reemplaza a "Viste la noche." en todo.
+  - Va con mayúscula inicial y punto final; en la fuente de marca puede ir en mayúsculas.
+  - Se guarda en la clave `marca.eslogan`.
+  - En la portada va debajo del ornamento, y también en el pie de página, siempre separado del logo.
+  - "Nocturnal by Nature." nunca va en la web.
+  - "Del desvelo al legado." es el título y el cierre del manifiesto, no el eslogan.
+- **Logo (montado el 30 nov 2026):** cambiaron el isotipo, el logotipo y el logo completo. Las piezas aprobadas son PNG generados con ChatGPT y están en `docs/marca/2026-11/` (detalle en `docs/marca/README.md`).
+  - **Portada:** la animación se mantiene, pero ahora con las piezas **metálicas** (isotipo y logotipo en WebP). Por eso la portada es siempre una escena oscura (clase `escena-oscura`), también en modo claro.
+  - **Encabezado, pie y sellos:** usan las piezas **planas** como máscara y toman el color del texto en ambos modos.
+  - **Tipografía:** sigue Pirata One (decisión del equipo del 30 nov 2026). Las letras NOCTRA del logo son un dibujo, no una fuente.
+  - **Pendiente:** los SVG vectoriales dibujados por una persona. Cuando lleguen, solo se cambian los archivos del snippet `logo`.
+  - Nunca se vectoriza desde un PNG, ni se dibuja o reconstruye el logo.
+  - El concepto del logo lo escribe el equipo; Claude no lo redacta.
+- **Promociones:** cinco promociones de precio fijo, sin nombre, que reemplazan a Luna Nueva, Eclipse y Luna Llena (tabla abajo).
+  - El precio de lista del tenis es $169.900.
+  - El precio de la gorra suelta está pendiente. Se usa $50.000 como ejemplo provisional y no se publica como definitivo.
+  - Son elegibles todos los tenis y gorras, salvo los que tengan la etiqueta `sin-promo`.
+  - Se aplica la combinación con el menor total para el cliente.
+  - Las condiciones son un campo editable, vacío por defecto.
+  - **El mecanismo de checkout está por decidir** (ver la sección 13). La sección 1.1 describe lo que hoy está en el código, no lo que se va a construir.
+- **Inicio:** las tarjetas de combos salen del inicio. En su lugar va un flyer modal (`<dialog>`) que se cierra con una X de 44 px, con Escape o con clic afuera, y que no vuelve a abrirse solo en 24 h.
+  - El ítem del menú "Combos" pasa a llamarse "Promociones" y abre ese mismo flyer desde cualquier página.
+  - La barra de anuncios dice "Promociones desde $169.900".
+- **Quiénes somos:** reemplaza a "Sobre la marca". Usa la plantilla `page.quienes-somos` y la sección `manifiesto`.
+  - El manifiesto va palabra por palabra, sin precios ni botones de compra.
+  - El inicio lleva un bloque corto con el botón "Conoce la historia".
+- **Canales:** Shopify, una cuenta propia de Instagram (el usuario objetivo @noctra.brand está por verificar) y WhatsApp.
+  - Medios de pago: Mercado Pago, un medio con PSE, y Addi o Sistecrédito (o ambos).
+  - El registro de la marca ante la SIC queda en pausa.
+- **Regla 1 sin cambios:** el "Supuesto clave" de `docs/contexto/requerimientos.md` y las reglas del agente `cumplimiento` se quedan como están. Así lo decidió el equipo en su revisión del 25 nov 2026.
+
+| Promoción | Precio |
+| --- | --- |
+| 1 tenis | $169.900 |
+| 1 tenis + 1 gorra | $199.900 |
+| 2 tenis | $299.900 |
+| 2 tenis + 1 gorra | $339.800 (decisión del equipo del 30 nov 2026; antes $329.900, que no cabía en los descuentos nativos) |
+| 3 tenis | $419.900 |
+
 ## 1. Qué estamos construyendo
 
 Una tienda online de lujo accesible para Colombia que vende tenis y gorras de marca propia u originales, con el gancho comercial de **combos de precio fijo**: 1 par + 1 gorra por $189.800, 2 pares + 1 gorra por $349.800 y 3 pares por $399.700 con los precios vigentes (detalle en la sección 1.1). Las personas llegan sobre todo desde Instagram y TikTok en el celular, conversan por WhatsApp y pagan con Addi, Sistecrédito, Mercado Pago, transferencia o contraentrega.
 
-La marca se llama **Noctra**: una marca nocturna de lujo urbano. Su identidad es gótica y afilada (isotipo en forma de N con puntas de lanza y logotipo en letra gótica), en negro, blanco y plata. La prioridad número uno es la **impresión visual**: la página tiene que sentirse oscura, sobria e imponente, como una vitrina de noche donde solo brilla el producto. La prioridad número dos es que **comprar sea muy fácil** desde el celular, incluyendo cerrar la venta por WhatsApp.
+La marca se llama **Noctra**: una marca nocturna de lujo urbano. Su identidad es gótica y afilada (isotipo con una N, lanzas y luna creciente, y logotipo NOCTRA en letras metálicas de estilo gótico), en negro, blanco y plata. La prioridad número uno es la **impresión visual**: la página tiene que sentirse oscura, sobria e imponente, como una vitrina de noche donde solo brilla el producto. La prioridad número dos es que **comprar sea muy fácil** desde el celular, incluyendo cerrar la venta por WhatsApp.
 
 El proyecto es de largo plazo. Después vendrán ropa premium, lociones, accesorios y una tienda física. Todo lo que construyamos debe aguantar ese crecimiento sin rehacerse.
 
@@ -31,11 +75,11 @@ Contexto completo, requerimientos funcionales (RF-01 a RF-36) y no funcionales (
 
 ## 2. Reglas no negociables
 
-1. **Catálogo legítimo.** Solo productos de marca propia u originales. Nunca escribas en código, contenido, metadatos, nombres de archivo, alt de imágenes ni datos de prueba nombres o logos de marcas de terceros (Nike, Adidas, New Era, etc.), ni palabras como "réplica", "AAA", "1.1" o "inspirado en". Las pasarelas, Meta y TikTok bloquean cuentas por esto (RNF-13). Si una tarea lo pide, detente y avisa al equipo.
+1. **Catálogo legítimo.** Solo productos de marca propia u originales. Nunca escribas en código, contenido, metadatos, nombres de archivo, alt de imágenes ni datos de prueba nombres o logos de marcas de terceros (Nike, Adidas, New Era, etc.), ni palabras como "réplica", "AAA", "1.1" o "inspirado en". Las pasarelas, Meta y TikTok bloquean cuentas por esto (RNF-13). Claude tampoco prepara fichas, descripciones, fotos ni textos de productos con marcas de terceros, ni nada pensado para evitar la detección de las plataformas. Si una tarea lo pide, detente y avisa al equipo.
 2. **Nada llega a producción sin aprobación humana.** Trabaja en local con `shopify theme dev -e desarrollo` y en ramas `spec/*` o `fix/*`. Nunca empujes a `test` ni a `prod`, nunca uses force push, `shopify theme publish`, `--live` ni `--allow-live`: los despliegues los hace GitHub Actions cuando el equipo une y aprueba.
 3. **Cero secretos en el repositorio.** Tokens, claves de API, contraseñas de tienda y datos de clientes van en variables de entorno o en el admin de Shopify, nunca en archivos versionados, tienes permiso de revisar el archivo .env, solo para probar y temas de código.
 4. **Spec primero.** No se escribe código de una funcionalidad sin una spec en estado `aprobada` (ver sección 7). Los cambios menores de estilo o correcciones de bugs pueden ir con una nota en la spec existente.
-5. **Tokens, no valores sueltos.** Ningún color, fuente, tamaño de texto, espaciado ni radio va escrito a mano en un componente. Todo sale de `theme/assets/tokens.css` (RNF-04). El logotipo sale del snippet `logo` (SVG de `theme/assets/noctra-*.svg`) y el nombre de `settings.nombre_marca`; nunca se escribe ni se dibuja a mano.
+5. **Tokens, no valores sueltos.** Ningún color, fuente, tamaño de texto, espaciado ni radio va escrito a mano en un componente. Todo sale de `theme/assets/tokens.css` (RNF-04). El logo sale del snippet `logo` (archivos `theme/assets/noctra-*.webp`) y el nombre de `settings.nombre_marca`; nunca se escribe ni se dibuja a mano.
 6. **Español de Colombia** en todo lo que ve el cliente: tuteo cercano, pesos con punto de miles (`$350.000`), sin anglicismos innecesarios. Los botones dicen exactamente lo que hacen ("Agregar al carrito", "Pedir por WhatsApp").
 7. **Celular primero.** Todo se diseña y prueba primero a 360 px de ancho (RNF-03) y cumple los presupuestos de rendimiento de RNF-01.
 8. **Accesibilidad mínima AA**: contraste 4,5:1, foco visible, objetivos táctiles de 44 px, `prefers-reduced-motion` respetado, formularios con etiquetas (RNF-05).
@@ -109,7 +153,11 @@ Paleta **Noir y plata**, derivada del logo. La tienda **siempre inicia en modo o
 | `--color-boton-fondo` / `--color-boton-texto` | #F2F3F5 / #0E0F11 | #0E0F11 / #F3F3F1 | Botón principal |
 | `--color-exito` / `--color-error` | #6FA37F / #E07A6E | #3E7350 / #A4443A | Estados |
 
-- **Logo:** tres piezas en `theme/assets/` y `docs/marca/`: isotipo (`noctra-isotipo.svg`), logotipo (`noctra-wordmark.svg`) y completo superpuesto (`noctra-completo.svg`, dos tonos, solo sobre fondo oscuro). Isotipo y logotipo se pintan con máscara CSS y toman el color del texto, así sirven en ambos modos. Reglas de uso: `docs/marca/README.md`.
+- **Logo:** el snippet `logo` tiene cuatro variantes.
+  - `wordmark` e `isotipo`: planas, pintadas con máscara CSS en el color del texto. Sirven en ambos modos.
+  - `wordmark-metalico` e `isotipo-metalico`: imágenes plateadas, solo sobre fondo oscuro.
+
+  Los archivos maestros están en `docs/marca/2026-11/` y las reglas de uso en `docs/marca/README.md`.
 - **Tipografía:** **Pirata One** (gótica, solo títulos de sección, nombre del producto en la ficha y eslogan, nunca en párrafos) y **Jost** (todo lo demás). Ambas autoalojadas en `assets/`.
 - **Forma:** aristas afiladas como el isotipo (radio 0 en botones, 2 px en tarjetas). Sin sombras ni degradados decorativos.
 - **Metales:** la plata es del logo (isotipo). El **oro es el acabado**: filos de 1 px, el ornamento de línea con rombo, esquinas de marco, precios, sello de combo y anillo de foco. Nunca rellenos grandes de oro, salvo el sello de combo y el botón al pasar el mouse. El blanco del logotipo y del botón principal es lo que más brilla.
@@ -186,7 +234,8 @@ No agregues un MCP con acceso de escritura a la tienda (Admin API) sin una spec 
 
 ## 12. Glosario
 
-- **Eslogan**: "Viste la noche." Úsalo como cierre, no en cada frase. Hashtag de campaña: #VisteLaNoche.
+- **Eslogan**: "Nocturnos por naturaleza." (desde el 22 nov 2026). Úsalo como cierre, no en cada frase. "Viste la noche." y #VisteLaNoche quedan retirados.
+- **Manifiesto**: "Del desvelo al legado." Va en "Quiénes somos" y donde la gente conoce la marca, nunca en piezas de venta.
 
 - **Combo**: promoción de precio fijo por un conjunto de productos, hecha con un descuento automático nativo. Hoy son tres: Luna Nueva (1 par + 1 gorra = $189.800), Eclipse (2 pares + 1 gorra = $349.800) y Luna Llena (3 pares = $399.700), con los precios vigentes. Ver sección 1.1.
 - **Precio Club**: precio especial para clientes registrados (fase 2).
@@ -196,9 +245,14 @@ No agregues un MCP con acceso de escritura a la tienda (Admin API) sin una spec 
 
 ## 13. Decisiones pendientes que afectan el código
 
-- Verificación del nombre Noctra en la SIC (clases 25 y 35), dominio y usuarios de redes.
-- Archivo vectorial original del logo hecho por un diseñador (los SVG actuales son una vectorización automática de la imagen generada; ver `docs/marca/README.md`).
-- Verificar en la SIC que el eslogan "Viste la noche" se pueda registrar como lema comercial junto con la marca.
-- Vigencia de los combos (fechas de inicio y fin).
+- **Verificar en la tienda de desarrollo los descuentos nativos de las promociones.** El 30 nov 2026 el equipo subió "2 tenis + 1 gorra" a $339.800 para que todo quepa en "Compra X lleva Y" (2 tenis + gorra gratis). Falta comprobar que Shopify combine dos de estos descuentos sobre productos distintos. Sin eso, carritos como 4 tenis + 1 gorra o 5 tenis no llegan al menor total. El descuento de "1 tenis + 1 gorra" depende del precio de la gorra: es el precio de la gorra menos $30.000.
+- Precio de la gorra suelta (hoy $50.000 de ejemplo, provisional).
+- Condiciones de las promociones (el campo queda vacío por defecto).
+- Nombres de las promociones (por ahora no tienen).
+- Concepto del logo nuevo (lo escribe el equipo).
+- SVG vectoriales del logo: isotipo, logotipo, logo completo y simplificado, dibujados por una persona. Hoy el tema usa los PNG aprobados convertidos a WebP.
+- Número de WhatsApp.
+- Dominio y usuario de Instagram (@noctra.brand por verificar).
+- Registro ante la SIC: en pausa por decisión del equipo.
 - Medidas reales por horma para la guía de tallas (hoy hay una tabla de referencia general marcada como provisional).
 - Umbral de envío gratis (hoy $150.000 de ejemplo).

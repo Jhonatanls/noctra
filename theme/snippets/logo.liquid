@@ -1,23 +1,65 @@
 {%- comment -%}
-  Logotipo de Noctra. El SVG se aplica como máscara y toma el color del texto (sirve en modo claro y oscuro).
+  Logo de Noctra (logo nuevo del 30 nov 2026; archivos maestros en docs/marca/2026-11).
   Parámetros:
-    variante: 'wordmark' (por defecto) o 'isotipo'
+    variante:
+      'wordmark' (por defecto) o 'isotipo': versión plana de un solo color. Se aplica como máscara y
+        toma el color del texto, así sirve en modo claro y oscuro (encabezado, pie, sellos).
+      'wordmark-metalico' o 'isotipo-metalico': versión plateada con brillo, como imagen. Solo va sobre
+        fondo oscuro (portada). Se reemplazan por los SVG vectoriales cuando el equipo los entregue.
     clase: clases extra
     decorativo: true para ocultarlo a lectores de pantalla (cuando el nombre ya está en el texto)
+    prioridad: true en la primera pieza visible de la página (carga inmediata)
+    sizes: ancho con que se muestra la versión metálica (atributo sizes de la imagen)
   Si el equipo sube un logo en la configuración del tema, la variante wordmark usa esa imagen.
 {%- endcomment -%}
 {%- liquid
   assign variante = variante | default: 'wordmark'
-  if variante == 'isotipo'
-    assign archivo = 'noctra-isotipo.svg'
-    assign proporcion = '2476 / 3876'
-  else
-    assign archivo = 'noctra-wordmark.svg'
-    assign proporcion = '3116 / 1092'
+  case variante
+    when 'isotipo'
+      assign archivo = 'noctra-isotipo-plano.webp'
+      assign proporcion = '897 / 1208'
+    when 'isotipo-metalico'
+      assign base = 'noctra-isotipo-metalico'
+      assign anchos = '440,880'
+      assign proporcion = '885 / 1228'
+    when 'wordmark-metalico'
+      assign base = 'noctra-logotipo-metalico'
+      assign anchos = '400,800'
+      assign proporcion = '1859 / 606'
+    else
+      assign archivo = 'noctra-logotipo-plano.webp'
+      assign proporcion = '1798 / 584'
+  endcase
+  assign texto_alt = settings.nombre_marca | escape
+  if decorativo
+    assign texto_alt = ''
   endif
 -%}
 {%- if variante == 'wordmark' and settings.logo != blank -%}
   {{ settings.logo | image_url: width: 480 | image_tag: widths: '240, 480', sizes: '240px', alt: settings.nombre_marca, class: clase, loading: 'eager' }}
+{%- elsif base -%}
+  {%- liquid
+    assign lista = anchos | split: ','
+    assign primero = lista | first
+    assign ultimo = lista | last
+    assign partes_proporcion = proporcion | split: ' / '
+    assign ancho_p = partes_proporcion | first | plus: 0
+    assign alto_p = partes_proporcion | last | plus: 0
+    assign alto_img = primero | plus: 0 | times: alto_p | divided_by: ancho_p
+  -%}
+  <img
+    class="logo-metalico {{ clase }}"
+    src="{{ base | append: '-' | append: ultimo | append: '.webp' | asset_url }}"
+    srcset="{% for a in lista %}{{ base | append: '-' | append: a | append: '.webp' | asset_url }} {{ a }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+    sizes="{{ sizes | default: '100vw' }}"
+    width="{{ primero }}"
+    height="{{ alto_img }}"
+    alt="{{ texto_alt }}"
+    {% if decorativo %}aria-hidden="true"{% endif %}
+    {% if prioridad %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+    decoding="async"
+    style="aspect-ratio: {{ proporcion }};"
+  >
 {%- else -%}
   <span
     class="logo logo--{{ variante }} {{ clase }}"

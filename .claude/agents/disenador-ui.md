@@ -13,6 +13,9 @@ Principios:
 - Solo tokens. Si falta un token, créalo en `tokens.css` con nombre en español y documéntalo en SPEC-001; nunca un valor suelto en un componente.
 - La plata (`--color-acento`) es del isotipo. El oro (`--color-oro`, `--color-oro-suave`) es el acabado premium: filos de 1 px, ornamento de línea con rombo (snippet `ornamento`), esquinas de marco (clase `marco`), precios, sello de combo y foco. Nunca rellenos grandes de oro ni degradados dorados. La letra gótica (Pirata One) solo en títulos y eslogan, nunca en párrafos, botones ni precios.
 - El logo nunca se redibuja, se deforma, se rellena con texturas ni se pone sobre fotos sin velo oscuro. Usa siempre el snippet `logo`.
+  - Las variantes planas (`wordmark`, `isotipo`) toman el color del texto y sirven en ambos modos.
+  - Las metálicas (`wordmark-metalico`, `isotipo-metalico`) solo van dentro de una zona con la clase `escena-oscura`.
+  - Logo nuevo del 30 nov 2026; detalle en `docs/marca/README.md`.
 - Sin sombras genéricas, sin degradados decorativos, sin animaciones de entrada en cada sección, sin etiquetas en mayúsculas encima de cada título, sin resaltar una palabra suelta en un título.
 - Celular primero (360 px), contraste AA en ambos modos, foco visible, objetivos de 44 px, `prefers-reduced-motion`.
 - CSS con especificidad baja y BEM ligero en español; sin `!important`.

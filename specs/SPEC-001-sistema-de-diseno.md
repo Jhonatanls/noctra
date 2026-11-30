@@ -14,7 +14,7 @@ Que toda la tienda transmita la identidad de Noctra (nocturna, gótica, afilada,
 
 - Archivo único de tokens: `theme/assets/tokens.css`.
 - Estilos globales: `theme/assets/base.css` (tipografía, botones, enlaces, foco, logo, contenedor, utilidades).
-- Logo: snippet `logo` con las piezas vectoriales de `theme/assets/noctra-*.svg`.
+- Logo: snippet `logo` con las piezas de `theme/assets/noctra-*.webp` (logo nuevo del 30 nov 2026).
 - Fuentes autoalojadas: `snippets/fuentes.liquid` con Pirata One y Jost (licencia SIL OFL).
 - Modo oscuro como base y modo claro con el interruptor.
 
@@ -39,11 +39,13 @@ Que toda la tienda transmita la identidad de Noctra (nocturna, gótica, afilada,
 
 | Pieza | Archivo | Dónde se usa | Color |
 | --- | --- | --- | --- |
-| Logotipo (NOCTRA) | `noctra-wordmark.svg` | Encabezado, portada | `--color-texto` (máscara) |
-| Isotipo (N) | `noctra-isotipo.svg` | Portada, pie, ícono del navegador, perfil de redes | `--color-acento` (máscara) |
-| Completo superpuesto | `noctra-completo.svg` | Empaques, etiquetas, piezas sobre fondo oscuro | Dos tonos fijos, solo fondo oscuro |
+| Logotipo plano (`wordmark`) | `noctra-logotipo-plano.webp` | Encabezado, pie, tarjeta de regalo | `--color-texto` (máscara) |
+| Isotipo plano (`isotipo`) | `noctra-isotipo-plano.webp` | Pie, sellos | `--color-acento` (máscara) |
+| Logotipo metálico (`wordmark-metalico`) | `noctra-logotipo-metalico-400/800.webp` | Portada | Plata fija, solo fondo oscuro |
+| Isotipo metálico (`isotipo-metalico`) | `noctra-isotipo-metalico-440/880.webp` | Portada | Plata fija, solo fondo oscuro |
+| Simplificado metálico | `favicon.png`, `apple-touch-icon.png` | Ícono del navegador, perfil de redes | Plata sobre #0E0F11 |
 
-El logotipo y el isotipo se pintan con `mask` CSS y `background: currentColor`, de modo que cambian solos con el modo. Altura mínima: logotipo 20 px, isotipo 32 px.
+Las piezas planas se pintan con `mask` CSS y `background: currentColor`, de modo que cambian solas con el modo. Las metálicas son imágenes y solo van en zonas con la clase `escena-oscura`, que fija los tokens del modo oscuro. Altura mínima: logotipo 20 px, isotipo 32 px. Los archivos maestros y sus reglas están en `docs/marca/README.md`.
 
 ## Tokens
 
@@ -86,11 +88,13 @@ Colores en `CLAUDE.md` sección 6 y en `tokens.css`. Tipografía (escala ~1,25 s
 
 - [x] Tokens Noir y plata, forma afilada, tipografía gótica para títulos.
 - [x] Snippet `logo` con máscara CSS; favicon e ícono de Apple desde el isotipo.
+- [x] Logo nuevo (30 nov 2026): piezas planas como máscara y metálicas en la portada; favicon e ícono de Apple desde el simplificado.
 - [x] Autoalojar Pirata One y Jost.
-- [ ] Reemplazar los SVG vectorizados por los archivos vectoriales originales del diseñador.
+- [ ] Reemplazar los WebP del logo nuevo por SVG vectoriales dibujados por una persona (pendiente del equipo).
 - [ ] Medir contrastes y documentarlos aquí.
 
 ## Notas y decisiones
 
 - 13 nov 2026: se agrega el oro como color de acabados y la portada animada, a pedido del equipo.
+- 30 nov 2026: logo nuevo (isotipo con N, lanzas y luna creciente; logotipo NOCTRA metálico; simplificado con estrellas). La tipografía sigue en Pirata One por decisión del equipo; las letras del logo son un dibujo, no una fuente. Se agrega el token de escena oscura para la portada. El concepto del logo lo escribe el equipo.
 - 13 nov 2026: se adopta el nombre Noctra y su logo; la paleta pasa de Noir y oro a Noir y plata y la tipografía de Cinzel a Pirata One (ADR-002).

@@ -19,9 +19,11 @@
   Portada (SPEC-002). Con la animación activa, al hacer scroll el isotipo crece y el logotipo
   sube hasta superponerse, formando el logo completo de Noctra. Sin JavaScript o con
   "reducir movimiento" se muestra directamente el logo completo.
+  El logo es metálico (plata con brillo), así que la portada siempre es una escena oscura,
+  también en modo claro (clase escena-oscura, tokens en tokens.css).
 {%- endcomment -%}
 <portada-noctra
-  class="portada{% if tiene_medio %} portada--con-medio{% endif %}{% if usa_logo %} portada--logo{% endif %}"
+  class="portada escena-oscura{% if tiene_medio %} portada--con-medio{% endif %}{% if usa_logo %} portada--logo{% endif %}"
   {% if animar %}data-animar{% endif %}
 >
   <div class="portada__fijo">
@@ -40,8 +42,8 @@
       {%- if usa_logo -%}
         <h1 class="portada__escena">
           <span class="oculto-visual">{{ settings.nombre_marca }}</span>
-          {% render 'logo', variante: 'isotipo', clase: 'portada__isotipo', decorativo: true %}
-          <span class="portada__letras">{% render 'logo', variante: 'wordmark', clase: 'portada__logo', decorativo: true %}</span>
+          {% render 'logo', variante: 'isotipo-metalico', clase: 'portada__isotipo', decorativo: true, prioridad: true, sizes: 'min(41svh, 25rem, 80vw)' %}
+          <span class="portada__letras">{% render 'logo', variante: 'wordmark-metalico', clase: 'portada__logo', decorativo: true, prioridad: true, sizes: 'min(38svh, 23rem, 75vw)' %}</span>
         </h1>
       {%- else -%}
         <h1 class="portada__titulo">{{ section.settings.titulo }}</h1>
