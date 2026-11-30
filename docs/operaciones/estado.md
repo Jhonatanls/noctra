@@ -12,7 +12,7 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
 ## Sigue (P0, en orden)
 
 1. ~~Promociones~~ (hecho: 4 promociones en Ajustes del tema > Combos, textos sin nombres propios, 57 pruebas en verde).
-2. Flyer de promociones en el inicio y menú "Promociones"; sale la sección de combos del inicio.
+2. ~~Flyer~~ (hecho: diálogo con los 6 precios, se abre solo en el inicio, no vuelve en 24 h, el menú lo abre con /#promociones; sin combos en el inicio; barra "Promociones desde $169.900"; 18 comprobaciones en navegador local).
 3. Línea "Después de tu compra coordinamos el envío contigo por WhatsApp." en la ficha, el carrito y el pie, y enlaces del pie.
 4. `docs/operaciones/lanzamiento.md`: tienda real, ramas `test` y `prod`, dominio, descuentos, envío, políticas, notificación de WhatsApp y prueba final.
 

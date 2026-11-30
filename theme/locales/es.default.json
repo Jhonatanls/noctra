@@ -50,5 +50,13 @@
     "regalo_error": "No pudimos agregar la gorra. Inténtalo de nuevo.",
     "regalo_vacio": "Hoy no hay gorras en promoción disponibles. Escríbenos por WhatsApp y te ayudamos a elegir otra opción.",
     "whatsapp_linea": "Promoción aplicada: {{ detalle }} por {{ precio }} (ahorro {{ ahorro }})"
+  },
+  "flyer": {
+    "cerrar": "Cerrar promociones",
+    "whatsapp": "Pedir por WhatsApp",
+    "whatsapp_mensaje": "Hola, quiero información sobre las promociones"
+  },
+  "envio": {
+    "coordinado": "Después de tu compra coordinamos el envío contigo por WhatsApp."
   }
 }

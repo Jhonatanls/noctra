@@ -1,0 +1,87 @@
+/* Flyer de promociones (MVP). Escena oscura, precios en oro, cabe en el celular con scroll interno. */
+
+html.flyer-abierto { overflow: hidden; }
+
+.flyer {
+  position: fixed;
+  inset: 0;
+  width: min(90vw, 32rem);
+  max-width: none;
+  max-height: 90svh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--borde-fino) solid var(--color-oro);
+  outline: var(--borde-fino) solid var(--color-oro-suave);
+  outline-offset: calc(-1 * var(--espacio-2));
+  border-radius: var(--radio-m);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+.flyer::backdrop { background: var(--color-velo); }
+
+.flyer__fondo { position: absolute; inset: 0; }
+.flyer__fondo::after { content: ""; position: absolute; inset: 0; background: var(--color-velo-lectura); }
+.flyer__imagen { width: 100%; height: 100%; object-fit: cover; }
+
+.flyer__contenido {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-5);
+  padding: var(--espacio-10) var(--espacio-6) var(--espacio-8);
+  text-align: center;
+}
+
+.flyer__cerrar {
+  position: absolute;
+  inset-block-start: var(--espacio-2);
+  inset-inline-end: var(--espacio-2);
+  display: grid;
+  place-items: center;
+  inline-size: var(--tactil-min);
+  block-size: var(--tactil-min);
+  padding: 0;
+  background: transparent;
+  color: var(--color-texto);
+  border: 0;
+  cursor: pointer;
+}
+.flyer__cerrar:hover { color: var(--color-oro); }
+.flyer__cerrar:focus-visible { outline: var(--anillo-foco) solid var(--color-oro); outline-offset: calc(-1 * var(--anillo-foco)); }
+
+.flyer__titulo { margin: 0; font-size: var(--texto-2xl); }
+
+.flyer__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  inline-size: 100%;
+  display: grid;
+}
+.flyer__promo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espacio-4);
+  padding-block: var(--espacio-3);
+  border-block-end: var(--borde-fino) solid var(--color-oro-suave);
+  text-align: start;
+}
+.flyer__promo:last-child { border-block-end: 0; }
+.flyer__cantidad { font-size: var(--texto-m); }
+.flyer__precio { font-size: var(--texto-l); white-space: nowrap; }
+
+.flyer__condiciones { margin: 0; font-size: var(--texto-xs); color: var(--color-texto-2); }
+
+.flyer__acciones { display: grid; gap: var(--espacio-3); inline-size: 100%; }
+.flyer__acciones .boton { inline-size: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flyer[open] { animation: flyer-entra var(--duracion-aparicion) var(--curva); }
+}
+@keyframes flyer-entra {
+  from { opacity: 0; transform: translateY(var(--espacio-4)); }
+  to { opacity: 1; transform: none; }
+}

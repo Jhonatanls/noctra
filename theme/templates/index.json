@@ -25,50 +25,12 @@
         "coleccion": "gorras"
       }
     },
-    "combos": {
-      "type": "combos-destacados",
-      "settings": {
-        "titulo": "Combos Noctra",
-        "texto": "Combos de precio fijo. El descuento se aplica solo en el carrito.",
-        "cierre": ""
-      },
-      "blocks": {
-        "luna_nueva": {
-          "type": "combo",
-          "settings": {
-            "combo": "1",
-            "enlace": "shopify://collections/tenis-en-combo"
-          }
-        },
-        "eclipse": {
-          "type": "combo",
-          "settings": {
-            "combo": "2",
-            "favorito": true,
-            "enlace": "shopify://collections/tenis-en-combo"
-          }
-        },
-        "luna_llena": {
-          "type": "combo",
-          "settings": {
-            "combo": "3",
-            "enlace": "shopify://collections/tenis-en-combo"
-          }
-        }
-      },
-      "block_order": [
-        "luna_nueva",
-        "eclipse",
-        "luna_llena"
-      ]
-    },
     "historia": {
       "type": "historia-inicio"
     }
   },
   "order": [
     "portada",
-    "combos",
     "tenis",
     "gorras",
     "historia"
