@@ -1,0 +1,24 @@
+{% doc %}
+  Modo catálogo (SPEC-012): sin pago en la tienda, el carrito es "Tu pedido" y se envía por WhatsApp.
+  Está activo con el ajuste modo_catalogo y un número de WhatsApp. Imprime el texto según el modo,
+  para no sumar decisiones a la sección que lo usa (úsalo con capture).
+  @param {string} [clave] - Clave de carrito.* ('agregar', 'agregado' o 'ver'). En modo catálogo imprime la versión '_pedido'
+  @param {boolean} [cuotas] - Si es true, imprime 'si' cuando se debe mostrar el mensaje de cuotas (nunca en modo catálogo)
+{% enddoc %}
+{%- liquid
+  assign activo = false
+  if settings.modo_catalogo and settings.whatsapp_numero != blank
+    assign activo = true
+  endif
+  if cuotas
+    if settings.mostrar_cuotas and activo == false
+      echo 'si'
+    endif
+  else
+    assign llave = 'carrito.' | append: clave
+    if activo
+      assign llave = llave | append: '_pedido'
+    endif
+    echo llave | t
+  endif
+-%}
