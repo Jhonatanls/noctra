@@ -67,7 +67,7 @@ Al desactivar el ajuste, todo vuelve a ser como hoy (checkout normal). No se bor
 ## Criterios de aceptación
 
 - [ ] Con el ajuste activo, ninguna pantalla muestra "Finalizar compra" ni enlaza a `/checkout`.
-- [ ] Dado un carrito con 2 tenis + 1 gorra, cuando toco "Enviar pedido por WhatsApp", entonces se abre WhatsApp al 573151897572 con los productos, tallas, la promoción aplicada y el total de $339.800.
+- [ ] Dado un carrito con 2 tenis + 1 gorra, cuando toco "Enviar pedido por WhatsApp", entonces se abre WhatsApp al 573125602552 con los productos, tallas, la promoción aplicada y el total de $339.800.
 - [ ] La ficha dice "Agregar al pedido" y el aviso al agregar lleva a "Tu pedido".
 - [ ] Con el ajuste apagado, el carrito y la ficha quedan exactamente como antes.
 - [ ] Theme Check sin errores, `npm test` en verde, revisado a 360 y 1280 px en ambos modos.

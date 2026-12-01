@@ -146,10 +146,11 @@ El tema ya dice en la ficha, el carrito y el pie: "Después de tu compra coordin
 
 ## 7. Número de WhatsApp
 
-- Ya viene en el tema: **573151897572**.
-- Revisa **Personalizar → Configuración del tema → WhatsApp** en el tema "Noctra". Si aparece vacío, escríbelo así: solo números y con el 57 adelante.
+- Número correcto (1 dic 2026): **312 560 2552**. Viene como valor por defecto del tema: **573125602552**.
+- **El valor guardado en el editor manda sobre el del código.** En cada tema (**Noctra**, **Noctra · Pre-prod** y **Noctra · Dev**), entra a **Personalizar → Configuración del tema → WhatsApp** y escribe `573125602552` (solo números, con el 57 adelante). Guarda.
+- El mismo número va en las 5 políticas, en el botón del correo de confirmación (sección 8) y en el flyer de redes.
 
-Comprueba: el botón flotante abre un chat con el 315 189 7572.
+Comprueba: el botón flotante abre un chat con el 312 560 2552.
 
 ## 8. Botón "Coordinar mi envío por WhatsApp" en el correo de confirmación
 
@@ -163,7 +164,7 @@ En el plan Basic, la página de agradecimiento no admite un botón propio sin un
 
 ```html
 <p style="margin: 24px 0;">
-  <a href="https://wa.me/573151897572?text=Hola%2C%20acabo%20de%20comprar%20el%20pedido%20{{ order_name | url_encode }}%20en%20Noctra%20y%20quiero%20coordinar%20el%20env%C3%ADo"
+  <a href="https://wa.me/573125602552?text=Hola%2C%20acabo%20de%20comprar%20el%20pedido%20{{ order_name | url_encode }}%20en%20Noctra%20y%20quiero%20coordinar%20el%20env%C3%ADo"
      style="display: inline-block; padding: 14px 24px; background: #0E0F11; color: #F2F3F5; text-decoration: none; border: 1px solid #B8975A;">
     Coordinar mi envío por WhatsApp
   </a>

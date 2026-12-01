@@ -62,7 +62,7 @@ El tema le pone un velo oscuro para que los precios se lean.
 | 3 pares | $419.900 |
 
    - Cierre opcional: **Nocturnos por Naturaleza.** (así: N mayúscula en Naturaleza y punto final).
-   - Una línea de contacto: "Pide por WhatsApp 315 189 7572".
+   - Una línea de contacto: "Pide por WhatsApp 312 560 2552".
 3. Antes de publicar, revisa número por número contra esta tabla y contra los descuentos del admin.
 
 ## Lo que nunca va en el flyer

@@ -257,7 +257,7 @@ No agregues un MCP con acceso de escritura a la tienda (Admin API) sin una spec 
 - Nombres de las promociones (por ahora no tienen).
 - Concepto del logo nuevo (lo escribe el equipo).
 - SVG vectoriales del logo: isotipo, logotipo, logo completo y simplificado, dibujados por una persona. Hoy el tema usa los PNG aprobados convertidos a WebP.
-- Número de WhatsApp: 315 189 7572 (dado por el equipo el 30 nov 2026; está como valor por defecto del ajuste del tema).
+- Número de WhatsApp: 312 560 2552 (corregido por el equipo el 1 dic 2026; antes 315 189 7572). Es el valor por defecto del ajuste del tema, pero manda lo guardado en el editor de cada tema.
 - Dominio y usuario de Instagram (@noctra.brand por verificar).
 - Registro ante la SIC: en pausa por decisión del equipo.
 - Medidas reales por horma para la guía de tallas (hoy hay una tabla de referencia general marcada como provisional).

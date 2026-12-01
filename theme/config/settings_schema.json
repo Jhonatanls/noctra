@@ -54,7 +54,7 @@
         "type": "text",
         "id": "whatsapp_numero",
         "label": "Número de WhatsApp Business",
-        "default": "573151897572",
+        "default": "573125602552",
         "info": "Con indicativo de país, solo números. Ejemplo: 573001234567. Si está vacío, no se muestran los botones."
       },
       {

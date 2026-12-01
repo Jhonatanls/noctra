@@ -7,7 +7,7 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
 - [x] Logo nuevo metálico, portada animada, favicon y piezas para redes (PR #22, unido).
 - [x] Eslogan "Nocturnos por Naturaleza." en la portada y el pie, con la clave `marca.eslogan` (PR #23).
 - [x] Página "Quiénes somos" con el manifiesto y bloque corto en el inicio (PR #23, P1 adelantado).
-- [x] Precios definitivos en CLAUDE.md y número de WhatsApp (573151897572) como valor por defecto del tema.
+- [x] Precios definitivos en CLAUDE.md y número de WhatsApp (573125602552) como valor por defecto del tema.
 
 ## Ajustes del 1 dic (PR fix/mvp-ajustes)
 
@@ -53,7 +53,7 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
   - Ajuste: Configuración del tema → Ventas → "Modo catálogo" (activado por defecto). Apagarlo devuelve el checkout.
 - Verificado con `shopify theme dev` en Chromium a 360 y 1280 px, sin errores de JavaScript:
   - ficha, barra fija, aviso al agregar y encabezado;
-  - "Tu pedido": título, sin checkout, botón principal de WhatsApp al 573151897572 y nota.
+  - "Tu pedido": título, sin checkout, botón principal de WhatsApp al 573125602552 y nota.
 - Encontrado en la tienda:
   - El descuento de 1 tenis + 1 gorra se llama "1 par + 1 gorra · $199.900" y descuenta $20.000. El total da $199.800, no $199.900. Hay que dejar los 4 descuentos como en `lanzamiento.md`, sección 4.
   - El pie muestra el ícono de PayPal: hay un medio de pago activo en Configuración → Pagos.
