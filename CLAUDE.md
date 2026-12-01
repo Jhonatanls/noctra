@@ -20,6 +20,11 @@ Fuente: `docs/nuevas instrucciones/prompt-claude-code-noctra-2026-11-25.md` (tar
   - **Pendiente:** los SVG vectoriales dibujados por una persona. Cuando lleguen, solo se cambian los archivos del snippet `logo`.
   - Nunca se vectoriza desde un PNG, ni se dibuja o reconstruye el logo.
   - El concepto del logo lo escribe el equipo; Claude no lo redacta.
+- **Tienda real (1 dic 2026):** "Noctra", `d1kykj-dy.myshopify.com`, tipo Producción. Es la misma donde se trabajó hasta ahora, no hay otra por crear.
+  - Los tres ambientes son temas de esa tienda: "Noctra · Dev" (`dev`), "Noctra · Pre-prod" (`test`) y "Noctra" publicado (`prod`, ID 187182153951).
+  - Solo `prod` despliega con `--allow-live`.
+  - `noctra-test.myshopify.com` es una tienda de tipo Desarrollo, solo para pruebas aparte.
+  - Donde este archivo diga "tienda de desarrollo", entiende el tema "Noctra · Dev" de la tienda real.
 - **MVP (30 nov 2026):** la tienda se lanza el 1 dic 2026. Guía: `docs/nuevas instrucciones/prompt-claude-code-noctra-mvp.md` (prioridades P0 y P1). Estado al día en `docs/operaciones/estado.md` y pasos del admin en `docs/operaciones/lanzamiento.md`.
 - **Promociones:** precios de lista y promociones de precio fijo, sin nombre, que reemplazan a Luna Nueva, Eclipse y Luna Llena (tabla abajo).
   - Precios de lista definitivos: tenis $169.900 y gorra $49.900.

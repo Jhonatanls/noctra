@@ -1,7 +1,8 @@
-# Despliegue continuo de Noctra.
-#   dev  -> tema Noctra en la tienda de desarrollo (va publicado: es una tienda de prueba con contraseña)
-#   test -> tema no publicado "Noctra · Pre-prod" en la tienda real (vista previa)
-#   prod -> tema publicado en la tienda real (dominio propio). Requiere aprobación manual.
+# Despliegue continuo de Noctra. Los tres temas viven en la tienda real (d1kykj-dy, tipo Producción):
+#   dev  -> tema no publicado "Noctra · Dev"
+#   test -> tema no publicado "Noctra · Pre-prod" (vista previa)
+#   prod -> tema publicado "Noctra". Requiere aprobación manual.
+# Solo prod puede subir al tema publicado: si dev o test apuntan por error al publicado, el push falla.
 # Las credenciales viven en GitHub Environments (dev, test, prod), nunca en el repositorio.
 name: Despliegue
 
@@ -38,9 +39,8 @@ jobs:
           TEMA: ${{ vars.SHOPIFY_THEME_ID }}
         run: |
           EXTRA=""
-          # dev: en la tienda de desarrollo el tema Noctra va publicado, porque el admin solo ofrece
-          # las plantillas del tema publicado (por ejemplo, product.gorra). test nunca sube a un tema publicado.
-          if [ "${{ github.ref_name }}" = "prod" ] || [ "${{ github.ref_name }}" = "dev" ]; then EXTRA="--allow-live"; fi
+          # Solo prod sube al tema publicado. dev y test van a temas sin publicar de la misma tienda.
+          if [ "${{ github.ref_name }}" = "prod" ]; then EXTRA="--allow-live"; fi
           # settings_data.json guarda lo que el equipo configura en el editor: nunca se pisa desde Git.
           shopify theme push --path theme --theme "$TEMA" --ignore "config/settings_data.json" --ignore "AGENTS.md" $EXTRA
 

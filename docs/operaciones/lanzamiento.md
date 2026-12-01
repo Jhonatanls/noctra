@@ -11,7 +11,9 @@ Para el equipo. Todo lo que se hace en el admin de Shopify, en GitHub o con un p
 
 ## 1. Tienda real (la que se lanza)
 
-1. En shopify.com, crea la tienda con la cuenta del equipo y elige el plan **Basic**. La dirección interna quedará como `algo.myshopify.com`; anótala.
+**La tienda real es "Noctra", `d1kykj-dy.myshopify.com`** (tipo Producción, decisión del 1 dic 2026). Es la misma donde se trabajó hasta ahora: ya tiene productos, páginas, menús, políticas y descuentos, así que no hay que crear otra. La tienda `noctra-test` es de tipo Desarrollo: no vende y queda para probar apps o descuentos.
+
+1. **Configuración → Plan:** confirma que tiene el plan **Basic** activo (sin plan pago no se puede quitar la contraseña).
 2. **Configuración → General:**
    - nombre de la tienda: `Noctra`;
    - país: Colombia;
@@ -19,12 +21,10 @@ Para el equipo. Todo lo que se hace en el admin de Shopify, en GitHub o con un p
    - zona horaria: Bogotá;
    - correo de contacto del equipo.
 3. **Configuración → Idiomas:** español como idioma predeterminado.
-4. En **Configuración → Apps y canales de venta → Shopify App Store**, instala la app **Theme Access** (es de Shopify).
-   - Crea una contraseña para "GitHub despliegue".
-   - Llega por correo y solo sirve para temas: no da acceso a pedidos ni clientes.
-   - Guárdala; no la pegues en ningún archivo del repositorio.
+4. **Theme Access:** ya está instalada y su contraseña es la que usa GitHub para desplegar. Sirve para los tres temas. Si la necesitas otra vez, en Theme Access → Detalles se puede reenviar el correo; no la pegues en ningún archivo del repositorio.
+5. **Configuración → Organización → Entidades comerciales:** completa la entidad de la tienda (nombre del responsable, documento y dirección). El admin la marca con un aviso rojo mientras falte.
 
-Comprueba: la tienda abre con la página de contraseña ("Opening soon").
+Comprueba: la tienda abre con la página de contraseña.
 
 ## 2. Ramas `test` y `prod` y despliegue automático
 
@@ -47,17 +47,13 @@ En GitHub, **Settings → Branches → Add rule**, para `prod`, `test` y `dev`:
 - exigir que pasen los checks **Pruebas y Theme Check** y **Regla de ramas**;
 - bloquear force push y borrado.
 
-### 2.3 Crear los dos temas en la tienda real
+### 2.3 Crear los temas de pre-producción y desarrollo
 
-Una sola vez, desde la terminal del equipo, con la contraseña de Theme Access:
+El tema publicado "Noctra" (ID 187182153951) será el de producción. Las otras dos copias se hacen desde el admin, para que lleven lo configurado en el editor:
 
-```bash
-shopify theme push --path theme --store TU-TIENDA.myshopify.com --unpublished --theme "Noctra · Pre-prod"
-shopify theme push --path theme --store TU-TIENDA.myshopify.com --unpublished --theme "Noctra"
-shopify theme list --store TU-TIENDA.myshopify.com
-```
-
-La CLI pide la contraseña: usa la de Theme Access. Anota el **ID** de cada tema; lo muestra `theme list`.
+1. **Tienda online → Temas →** en "Noctra" (publicado), **⋯ → Duplicar**. Renombra la copia: **Noctra · Pre-prod**.
+2. Repite y renombra la segunda copia: **Noctra · Dev**.
+3. El ID de cada tema aparece en la dirección del navegador al tocar **Personalizar** (`/themes/ID/editor`), o Claude lo consulta con `shopify theme list`.
 
 ### 2.4 Ambientes en GitHub
 
@@ -65,11 +61,13 @@ La CLI pide la contraseña: usa la de Theme Access. Anota el **ID** de cada tema
 
 | Tipo | Nombre | Valor |
 | --- | --- | --- |
-| Secret | `SHOPIFY_CLI_THEME_TOKEN` | La contraseña de Theme Access de la tienda real |
-| Variable | `SHOPIFY_STORE` | `TU-TIENDA.myshopify.com` |
-| Variable | `SHOPIFY_THEME_ID` | ID de "Noctra · Pre-prod" (en `test`) o de "Noctra" (en `prod`) |
+| Secret | `SHOPIFY_CLI_THEME_TOKEN` | La contraseña de Theme Access de la tienda real (la misma que ya tiene `dev`) |
+| Variable | `SHOPIFY_STORE` | `d1kykj-dy.myshopify.com` |
+| Variable | `SHOPIFY_THEME_ID` | ID de "Noctra · Pre-prod" (en `test`) o `187182153951`, el de "Noctra" (en `prod`) |
 
 En `prod`, activa **Required reviewers** con una persona del equipo y limita el ambiente a la rama `prod`.
+
+En `dev`, cambia `SHOPIFY_THEME_ID` por el ID de "Noctra · Dev". Desde este cambio, `dev` ya no toca el tema publicado: solo `prod` puede hacerlo.
 
 ### 2.5 Primer despliegue
 
