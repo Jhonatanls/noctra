@@ -94,7 +94,8 @@ Guía de carga: `docs/operaciones/cargar-productos.md`.
 | Tenis en promoción | `tenis-en-combo` | Tipo de producto es igual a Tenis **y** Etiqueta no incluye `sin-promo` |
 | Gorras en promoción | `gorras-en-combo` | Tipo de producto es igual a Gorras **y** Etiqueta no incluye `sin-promo` |
 
-- **Productos que no entran en promoción:** llevan la etiqueta `sin-promo`.
+- **Productos que no entran en promoción:** llevan la etiqueta `sin-promo`. **Todos los Noctra Premium la llevan** (además de Gama = `Noctra Premium`); si no, el descuento se les aplicaría en el checkout aunque la tienda diga que no participan.
+- **Aviso en la tienda:** los productos con Gama = `Noctra Premium` o con la etiqueta `sin-promo` muestran "No aplica en promociones" en la tarjeta y en el carrito, y junto al precio de la ficha "Los modelos Noctra Premium no participan en las promociones: se venden a su precio." El flyer también lo dice (se apaga en el editor: Encabezado → Flyer de promociones → "Avisar que los modelos de gama alta no participan").
 - **Filtros de talla y orden por precio:** `docs/operaciones/filtros-y-metacampos.md` (app Search & Discovery).
 
 Comprueba: `/collections/tenis` muestra todos los tenis y deja filtrar por talla y ordenar por precio.

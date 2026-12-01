@@ -120,4 +120,5 @@
       <s class="precio__anterior"><span class="oculto-visual">Antes</span>{{ precio_anterior | money }}</s>
     {%- endif -%}
   </p>
+  {% render 'aviso-sin-promo', producto: producto, formato: 'corto', clase: 'tarjeta__nota' %}
 </article>

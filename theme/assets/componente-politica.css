@@ -1,0 +1,46 @@
+/* Páginas de políticas (/policies/*). Shopify arma el HTML (.shopify-policy__*); aquí se ordena
+   como la guía de tallas: mismo contenedor, título a la izquierda y aire antes de cada apartado. */
+.shopify-policy__container {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding: var(--espacio-10) var(--espacio-4);
+}
+@media (min-width: 750px) { .shopify-policy__container { padding-inline: var(--espacio-8); } }
+@media (min-width: 990px) { .shopify-policy__container { padding-block: var(--espacio-12); } }
+
+.shopify-policy__title, .shopify-policy__body { max-width: var(--ancho-texto); }
+.shopify-policy__title { text-align: start; margin-block-end: var(--espacio-6); }
+.shopify-policy__body { color: var(--color-texto-2); }
+
+/* Subtítulos: separados del bloque anterior */
+.shopify-policy__body :is(h2, h3, h4) {
+  color: var(--color-texto);
+  margin: var(--espacio-10) 0 var(--espacio-4);
+}
+.shopify-policy__body .rte > :first-child,
+.shopify-policy__body .rte > div > :first-child { margin-block-start: 0; }
+.shopify-policy__body h3, .shopify-policy__body h4 { font-size: var(--texto-l); }
+
+/* Apartados que empiezan con su título en negrita ("Cambio de talla. …"):
+   el título va en su propia línea, con un espacio antes */
+.shopify-policy__body p:has(> strong:first-child) { margin-block-start: var(--espacio-8); }
+.shopify-policy__body p > strong:first-child {
+  display: block;
+  margin-block-end: var(--espacio-2);
+  color: var(--color-texto);
+  font-weight: var(--peso-medio);
+}
+
+.shopify-policy__body ul, .shopify-policy__body ol { padding-inline-start: var(--espacio-5); display: grid; gap: var(--espacio-2); }
+.shopify-policy__body li > strong:first-child { color: var(--color-texto); font-weight: var(--peso-medio); }
+
+/* Tablas como la de la guía de tallas */
+.shopify-policy__body table { width: 100%; border-collapse: collapse; font-size: var(--texto-s); margin-block-end: var(--espacio-4); }
+.shopify-policy__body :is(th, td) {
+  padding: var(--espacio-2) var(--espacio-3);
+  border-block-end: var(--borde-fino) solid var(--color-borde);
+  text-align: start;
+}
+.shopify-policy__body thead th { color: var(--color-texto-2); font-weight: var(--peso-medio); }
+.shopify-policy__body div:has(> table) { overflow-x: auto; }

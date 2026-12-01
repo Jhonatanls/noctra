@@ -70,3 +70,4 @@
   overflow-wrap: anywhere;
 }
 .tarjeta__precio { margin: 0; font-size: var(--texto-s); }
+.tarjeta__nota { margin: 0; font-size: var(--texto-xs); color: var(--color-texto-2); }

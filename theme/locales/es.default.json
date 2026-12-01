@@ -23,7 +23,7 @@
     "sello_ficha": "Entra en promoción",
     "sello_tarjeta": "Promo",
     "favorito": "El favorito",
-    "sin_combo_ficha": "Este modelo no participa en las promociones.",
+    "sin_combo_ficha": "Este modelo no participa en las promociones: se vende a su precio.",
     "par_uno": "1 par de tenis",
     "par_otros": "{n} pares",
     "gorra_uno": "1 gorra",
@@ -52,12 +52,15 @@
     "whatsapp_linea": "Promoción aplicada: {{ detalle }} por {{ precio }} (ahorro {{ ahorro }})",
     "opcion": "agrega {faltan} y {beneficio}",
     "opcion_repite": "agrega {faltan} y la {combo} se aplica {veces} veces (ahorras {ahorro})",
-    "opcion_union": ", o "
+    "opcion_union": ", o ",
+    "sin_combo_premium": "Los modelos {{ gama }} no participan en las promociones: se venden a su precio.",
+    "sin_combo_corto": "No aplica en promociones"
   },
   "flyer": {
     "cerrar": "Cerrar promociones",
     "whatsapp": "Pedir por WhatsApp",
-    "whatsapp_mensaje": "Hola, quiero información sobre las promociones"
+    "whatsapp_mensaje": "Hola, quiero información sobre las promociones",
+    "premium": "Los modelos {{ gama }} no participan en estas promociones."
   },
   "envio": {
     "coordinado": "Después de tu compra coordinamos el envío contigo por WhatsApp."

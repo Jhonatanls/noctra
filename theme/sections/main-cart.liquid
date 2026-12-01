@@ -56,6 +56,7 @@
                 {%- unless item.product.has_only_default_variant -%}
                   <p class="carrito__variante">{{ item.variant.title }}</p>
                 {%- endunless -%}
+                {% render 'aviso-sin-promo', producto: item.product, formato: 'corto', clase: 'carrito__variante' %}
                 {%- for asignacion in item.line_level_discount_allocations -%}
                   {%- if asignacion.amount == 0 -%}{%- continue -%}{%- endif -%}
                   <p class="carrito__descuento">{{ asignacion.discount_application.title }}: &minus;{{ asignacion.amount | money }}</p>
