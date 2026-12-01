@@ -135,7 +135,11 @@ Prueba opcional: marca en los cuatro descuentos "Combina con: descuentos de prod
 ## 6. Envío coordinado por WhatsApp
 
 1. **Configuración → Envíos y entregas → Envío general → zona Colombia → Agregar tarifa.**
-2. Nombre: `Envío coordinado por WhatsApp · el flete se paga a la transportadora al recibir`. Precio: **$0**.
+2. Precio: **$0** (el envío se coordina por WhatsApp). El nombre depende de quién pague el envío, **decisión pendiente del equipo**:
+   - si lo paga Noctra: `Envío gratis · lo coordinamos por WhatsApp`;
+   - si lo paga el cliente: `Envío coordinado por WhatsApp · el flete se paga a la transportadora al recibir`.
+
+   La política de envío y los términos ("Precios") deben decir lo mismo. La barra de anuncios dice "Envío coordinado por WhatsApp", que sirve en los dos casos; si deciden envío gratis, se puede cambiar a "Envío gratis".
 3. Borra las demás tarifas de esa zona.
 
 El tema ya dice en la ficha, el carrito y el pie: "Después de tu compra coordinamos el envío contigo por WhatsApp."
