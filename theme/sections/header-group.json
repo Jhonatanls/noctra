@@ -14,7 +14,7 @@
         "envios": {
           "type": "mensaje",
           "settings": {
-            "texto": "Envío gratis"
+            "texto": "Envío coordinado por WhatsApp"
           }
         }
       },
