@@ -481,7 +481,7 @@ class FichaProducto extends HTMLElement {
     if (variante?.available) {
       boton.type = 'submit';
       boton.disabled = false;
-      boton.textContent = 'Agregar al carrito';
+      boton.textContent = boton.dataset.textoAgregar || 'Agregar al carrito';
     } else if (hayElegible && this.variantes.some((v) => v.available)) {
       boton.type = 'button';
       boton.disabled = false;
@@ -529,7 +529,7 @@ class FichaProducto extends HTMLElement {
 
     if (botonAgregar) {
       botonAgregar.disabled = !variante.available;
-      botonAgregar.textContent = variante.available ? 'Agregar al carrito' : 'Agotado';
+      botonAgregar.textContent = variante.available ? (botonAgregar.dataset.textoAgregar || 'Agregar al carrito') : 'Agotado';
     }
     this.pintarWhatsApp(variante, elegidos);
     this.pintarBarra(variante, elegidos);

@@ -4,6 +4,11 @@
 
 {%- liquid
   assign numero_whatsapp = settings.whatsapp_numero | remove: '+' | remove: ' ' | remove: '-'
+  # Modo catálogo (SPEC-012): sin pago en la tienda, el pedido se envía por WhatsApp. Sin número, checkout normal.
+  assign catalogo = false
+  if settings.modo_catalogo and numero_whatsapp != blank
+    assign catalogo = true
+  endif
   assign umbral_envio = settings.envio_gratis_desde | times: 100
   assign falta_envio = umbral_envio | minus: cart.total_price
   if umbral_envio > 0
@@ -17,7 +22,7 @@
 <carrito-combos class="carrito-combos" data-seccion="{{ section.id }}" data-url="{{ routes.cart_url }}" data-agregar="{{ routes.cart_add_url }}.js">
 <section class="seccion carrito">
   <div class="contenedor">
-    <h1 tabindex="-1" data-foco>Tu carrito</h1>
+    <h1 tabindex="-1" data-foco>{% if catalogo %}{{ 'carrito.titulo_pedido' | t }}{% else %}{{ 'carrito.titulo' | t }}{% endif %}</h1>
     <p class="oculto-visual" role="status" aria-live="polite" data-anuncio-combos></p>
 
     <div data-reemplazable>
@@ -122,10 +127,15 @@
             <p class="carrito__ahorro">Ahorras <span class="precio">{{ cart.total_discount | money }}</span></p>
           {%- endif -%}
           <p class="carrito__total">Total <span class="precio" data-total>{{ cart.total_price | money }}</span></p>
-          <p class="carrito__nota">{% if cart.taxes_included %}IVA incluido. {% endif %}{{ 'envio.coordinado' | t }}</p>
+          <p class="carrito__nota">
+            {%- if cart.taxes_included %}IVA incluido. {% endif -%}
+            {%- if catalogo -%}{{ 'carrito.nota_catalogo' | t }}{%- else -%}{{ 'envio.coordinado' | t }}{%- endif -%}
+          </p>
 
           <button type="submit" name="update" class="boton boton--secundario carrito__actualizar">Actualizar cantidades</button>
-          <button type="submit" name="checkout" class="boton boton--ancho">Finalizar compra</button>
+          {%- unless catalogo -%}
+            <button type="submit" name="checkout" class="boton boton--ancho">{{ 'carrito.finalizar' | t }}</button>
+          {%- endunless -%}
 
           {%- if numero_whatsapp != blank -%}
             {%- capture linea_combo -%}{%- render 'combos-linea-whatsapp' -%}{%- endcapture -%}
@@ -136,17 +146,17 @@ Hola, quiero hacer este pedido:
 {% endfor %}{% if linea_combo != blank %}{{ linea_combo }}
 {% endif %}{% if cart.total_discount > 0 %}Ahorro aplicado: {{ cart.total_discount | money_without_trailing_zeros | strip_html }}
 {% endif %}Total estimado: {{ cart.total_price | money_without_trailing_zeros | strip_html }}
-¿Me confirman disponibilidad y envío a mi ciudad?
+¿Me confirman disponibilidad, envío a mi ciudad y forma de pago?
             {%- endcapture -%}
-            <a class="boton boton--secundario boton--ancho" href="https://wa.me/{{ numero_whatsapp }}?text={{ mensaje_wa | strip | url_encode }}" target="_blank" rel="noopener">
-              Comprar por WhatsApp
+            <a class="boton boton--ancho{% unless catalogo %} boton--secundario{% endunless %}" href="https://wa.me/{{ numero_whatsapp }}?text={{ mensaje_wa | strip | url_encode }}" target="_blank" rel="noopener" data-enviar-pedido>
+              {%- if catalogo -%}{{ 'carrito.enviar_whatsapp' | t }}{%- else -%}{{ 'carrito.comprar_whatsapp' | t }}{%- endif -%}
             </a>
             {% render 'aviso-datos-whatsapp' %}
           {%- endif -%}
         </div>
       </form>
     {%- else -%}
-      <p>Tu carrito está vacío.</p>
+      <p>{% if catalogo %}{{ 'carrito.vacio_pedido' | t }}{% else %}{{ 'carrito.vacio' | t }}{% endif %}</p>
       <a class="boton" href="{{ routes.all_products_collection_url }}">Ver la colección</a>
     {%- endif -%}
     </div>

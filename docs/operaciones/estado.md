@@ -45,6 +45,20 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
 - El pie enlaza la página cuando existe con el identificador `contacto`.
 - El correo, el nombre y la cédula del responsable **no van en el repositorio (es público)**: el equipo los escribe en Configuración del tema → Contacto. Si el correo queda vacío, se usa el de la tienda.
 
+## Modo catálogo (SPEC-012, PR spec/SPEC-012-modo-catalogo)
+
+- Decisión del equipo del 1 dic 2026: se lanza sin pago en línea.
+  - El carrito es "Tu pedido", sin "Finalizar compra", y se envía por WhatsApp con productos, tallas, promoción y total.
+  - La ficha dice "Agregar al pedido".
+  - Ajuste: Configuración del tema → Ventas → "Modo catálogo" (activado por defecto). Apagarlo devuelve el checkout.
+- Verificado con `shopify theme dev` en Chromium a 360 y 1280 px, sin errores de JavaScript:
+  - ficha, barra fija, aviso al agregar y encabezado;
+  - "Tu pedido": título, sin checkout, botón principal de WhatsApp al 573151897572 y nota.
+- Encontrado en la tienda:
+  - El descuento de 1 tenis + 1 gorra se llama "1 par + 1 gorra · $199.900" y descuenta $20.000. El total da $199.800, no $199.900. Hay que dejar los 4 descuentos como en `lanzamiento.md`, sección 4.
+  - El pie muestra el ícono de PayPal: hay un medio de pago activo en Configuración → Pagos.
+- Los 8 productos con nombres de modelos de terceros pasan a Borrador (equipo). Se cargarán productos nuevos.
+
 ## Sigue (P0, en orden)
 
 1. ~~Promociones~~ (hecho: 4 promociones en Ajustes del tema > Combos, textos sin nombres propios, 57 pruebas en verde).
