@@ -1,6 +1,6 @@
 {
   "marca": {
-    "eslogan": "Nocturnos por naturaleza."
+    "eslogan": "Nocturnos por Naturaleza."
   },
   "general": {
     "saltar_contenido": "Saltar al contenido"
@@ -24,7 +24,7 @@
     "sello_tarjeta": "Promo",
     "favorito": "El favorito",
     "sin_combo_ficha": "Este modelo no participa en las promociones.",
-    "par_uno": "1 par",
+    "par_uno": "1 par de tenis",
     "par_otros": "{n} pares",
     "gorra_uno": "1 gorra",
     "gorra_otros": "{n} gorras",
@@ -49,7 +49,10 @@
     "regalo_agregada": "Gorra de regalo agregada.",
     "regalo_error": "No pudimos agregar la gorra. Inténtalo de nuevo.",
     "regalo_vacio": "Hoy no hay gorras en promoción disponibles. Escríbenos por WhatsApp y te ayudamos a elegir otra opción.",
-    "whatsapp_linea": "Promoción aplicada: {{ detalle }} por {{ precio }} (ahorro {{ ahorro }})"
+    "whatsapp_linea": "Promoción aplicada: {{ detalle }} por {{ precio }} (ahorro {{ ahorro }})",
+    "opcion": "agrega {faltan} y {beneficio}",
+    "opcion_repite": "agrega {faltan} y la {combo} se aplica {veces} veces (ahorras {ahorro})",
+    "opcion_union": ", o "
   },
   "flyer": {
     "cerrar": "Cerrar promociones",

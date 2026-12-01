@@ -47,8 +47,26 @@ class MensajesCombos extends HTMLElement {
     return Object.entries(agregar).map(([grupo, n]) => this.unidades(grupo, n)).join(' y ');
   }
 
+  /** "Agrega 1 gorra y …, o agrega 1 par de tenis y …": una frase por cada promoción a un artículo. */
+  textoOpciones(opciones, porId, real) {
+    const t = this.datos.textos;
+    const partes = opciones.map((o) => {
+      const faltan = this.textoAgregar(o.agregar);
+      if (real && o.comboId === real.combo.id) {
+        return rellenar(t.opcion_repite, { faltan, combo: o.nombre, veces: o.usos, ahorro: formatoPesos(o.ahorroTotal) });
+      }
+      return rellenar(t.opcion, { faltan, beneficio: porId.get(o.comboId)?.beneficio ?? '' });
+    });
+    const frase = partes.join(t.opcion_union);
+    return frase.charAt(0).toUpperCase() + frase.slice(1) + '.';
+  }
+
   pintar() {
     const { lineas, combos, descuentos, hoy, textos: t, pagina } = this.datos;
+    const preciosReferencia = Object.fromEntries(Object.entries(this.datos.precios ?? {}).filter(([, v]) => Number.isInteger(v)));
+    const unArticulo = typeof this.motor.opcionesAUnArticulo === 'function' && t.opcion
+      ? this.motor.opcionesAUnArticulo(lineas, combos.filter((c) => c.activo !== false), { hoy, preciosReferencia })
+      : [];
     const contexto = this.dataset.contexto || 'carrito';
     const estado = this.motor.estadoCombos(lineas, combos, { hoy });
     const porId = new Map(combos.map((c) => [c.id, c]));
@@ -66,9 +84,11 @@ class MensajesCombos extends HTMLElement {
     if (real) {
       textoActivo = rellenar(t.activo, { combo: real.combo.nombre, ahorro: formatoPesos(real.monto) });
       let texto = textoActivo;
-      // Lo mínimo que conviene agregar: pasar a un combo mejor o repetir el actual (hasta su tope)
-      const paso = this.motor.siguientePaso(lineas, combos, { hoy });
-      if (paso && paso.ahorroTotal > real.monto) {
+      // Cada promoción a la que el carrito está a un artículo; si no hay, lo mínimo que conviene agregar
+      const paso = unArticulo.length ? null : this.motor.siguientePaso(lineas, combos, { hoy });
+      if (unArticulo.length) {
+        texto += ' ' + this.textoOpciones(unArticulo, porId, real);
+      } else if (paso && paso.ahorroTotal > real.monto) {
         const valores = { faltan: this.textoAgregar(paso.agregar), combo: paso.nombre, ahorro: formatoPesos(paso.ahorroTotal), veces: paso.usos };
         texto += ' ' + rellenar(paso.comboId === real.combo.id ? t.repite : t.mejor, valores);
       }
@@ -96,7 +116,11 @@ class MensajesCombos extends HTMLElement {
       const candidatos = estado.combos
         .filter((e) => !e.califica && e.faltan.total > 0 && e.faltan.total < requerido(e.comboId))
         .sort((a, b) => Number(b.elegirLleva) - Number(a.elegirLleva) || a.faltan.total - b.faltan.total);
-      if (candidatos.length) {
+      if (unArticulo.length) {
+        // A un artículo de una o varias promociones: se avisa de todas
+        destacar = true;
+        mensajes.push(this.textoOpciones(unArticulo, porId, null));
+      } else if (candidatos.length) {
         const c = candidatos[0];
         const combo = porId.get(c.comboId);
         destacar = true;
@@ -129,7 +153,10 @@ class MensajesCombos extends HTMLElement {
     const regalo = document.querySelector('[data-regalo]');
     if (regalo) regalo.hidden = !!(estado.aplicado && estado.aplicado.comboId !== regalo.dataset.regaloCombo);
 
-    this.dispatchEvent(new CustomEvent('combos:actualizado', { bubbles: true, detail: { activo: textoActivo } }));
+    this.dispatchEvent(new CustomEvent('combos:actualizado', {
+      bubbles: true,
+      detail: { activo: textoActivo, mensaje: destacar ? visibles[0] ?? '' : '' },
+    }));
   }
 }
 if (!customElements.get('mensajes-combos')) customElements.define('mensajes-combos', MensajesCombos);

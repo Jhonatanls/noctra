@@ -5,14 +5,26 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
 ## Terminado
 
 - [x] Logo nuevo metálico, portada animada, favicon y piezas para redes (PR #22, unido).
-- [x] Eslogan "Nocturnos por naturaleza." en la portada y el pie, con la clave `marca.eslogan` (PR #23).
+- [x] Eslogan "Nocturnos por Naturaleza." en la portada y el pie, con la clave `marca.eslogan` (PR #23).
 - [x] Página "Quiénes somos" con el manifiesto y bloque corto en el inicio (PR #23, P1 adelantado).
 - [x] Precios definitivos en CLAUDE.md y número de WhatsApp (573151897572) como valor por defecto del tema.
+
+## Ajustes del 1 dic (PR fix/mvp-ajustes)
+
+- El despliegue del PR #23 a la tienda de desarrollo falló: el ajuste "horas" del flyer tenía 168 pasos y Shopify admite máximo 101. Por eso la barra seguía con "Combos desde $350.000" y el flyer no aparecía. Corregido (6 a 168 h de 6 en 6) y revisados todos los rangos del tema.
+- Eslogan exactamente "Nocturnos por Naturaleza.", más grande y en blanco en la portada y el pie.
+- Barra: "Promociones desde $199.900".
+- "Conoce la historia" solo aparece si existe la página quienes-somos (antes llevaba a "no encontramos esta página").
+- Se avisa de cada promoción a la que el carrito está a un artículo, y de todas cuando hay varias a la misma distancia (función `opcionesAUnArticulo` del motor, con precios reales de referencia de las colecciones). Va en la ficha, en el carrito y destacado en el aviso "Agregado al carrito". Ejemplos:
+  - 1 gorra: "Agrega 1 par de tenis y llévate los dos por $199.900."
+  - 1 tenis: "Agrega 1 gorra y llévate los dos por $199.900, o agrega 1 par de tenis y llévate los dos pares por $299.900."
+  - 2 tenis: "Promo 2 tenis aplicada: ahorras $39.900. Agrega 1 gorra y llévate los dos pares y la gorra por $339.800, o agrega 1 par de tenis y llévate los tres pares por $419.900."
+- Ya están creadas por el equipo la página Quiénes somos y los menús (principal y pie) con Quiénes somos y Promociones.
 
 ## Sigue (P0, en orden)
 
 1. ~~Promociones~~ (hecho: 4 promociones en Ajustes del tema > Combos, textos sin nombres propios, 57 pruebas en verde).
-2. ~~Flyer~~ (hecho: diálogo con los 6 precios, se abre solo en el inicio, no vuelve en 24 h, el menú lo abre con /#promociones; sin combos en el inicio; barra "Promociones desde $169.900"; 18 comprobaciones en navegador local).
+2. ~~Flyer~~ (hecho: diálogo con los 6 precios, se abre solo en el inicio, no vuelve en 24 h, el menú lo abre con /#promociones; sin combos en el inicio; barra "Promociones desde $199.900"; 18 comprobaciones en navegador local).
 3. ~~Envío por WhatsApp~~ (hecho: la línea va en la ficha, el carrito y el pie; el pie enlaza a las políticas, la guía de tallas y WhatsApp).
 4. ~~Guía de lanzamiento~~ (hecho: `docs/operaciones/lanzamiento.md` con tienda real, ramas `test` y `prod`, temas, productos, 4 descuentos, flyer, envío, WhatsApp, correo de confirmación, políticas, menús, dominio, prueba final y quitar la contraseña; guía del flyer en `docs/contenido/flyer-chatgpt.md`).
 

@@ -7,8 +7,8 @@ Este archivo es la memoria del proyecto para Claude Code. Léelo completo al ini
 Fuente: `docs/nuevas instrucciones/prompt-claude-code-noctra-2026-11-25.md` (tareas 1 a 6) y `noctra-contexto-maestro.md`. Se trabaja en la rama `spec/actualizacion-2026-11-25`. Antes de editar cada tarea se muestra un plan (archivos y cambios) y se espera el OK del equipo. Va un commit por tarea, y ninguna tarea se cierra sin Theme Check y `npm test` en verde. Las secciones 1 a 13 se reescriben en la tarea 6. Hasta entonces, donde contradigan este bloque, manda este bloque.
 
 - **Marca:** Noctra Brand; en el logo solo dice NOCTRA. El nombre sale de "trasnochadora", el apodo de Pereira. La hizo un grupo de amigos.
-- **Eslogan:** **"Nocturnos por naturaleza."** reemplaza a "Viste la noche." en todo.
-  - Va con mayúscula inicial y punto final; en la fuente de marca puede ir en mayúsculas.
+- **Eslogan:** **"Nocturnos por Naturaleza."** reemplaza a "Viste la noche." en todo.
+  - Se escribe exactamente "Nocturnos por Naturaleza." (N mayúscula en Naturaleza, decisión del equipo del 1 dic 2026) y con punto final; en la fuente de marca puede ir en mayúsculas.
   - Se guarda en la clave `marca.eslogan`.
   - En la portada va debajo del ornamento, y también en el pie de página, siempre separado del logo.
   - "Nocturnal by Nature." nunca va en la web.
@@ -30,7 +30,7 @@ Fuente: `docs/nuevas instrucciones/prompt-claude-code-noctra-2026-11-25.md` (tar
   - **El mecanismo de checkout está por decidir** (ver la sección 13). La sección 1.1 describe lo que hoy está en el código, no lo que se va a construir.
 - **Inicio:** las tarjetas de combos salen del inicio. En su lugar va un flyer modal (`<dialog>`) que se cierra con una X de 44 px, con Escape o con clic afuera, y que no vuelve a abrirse solo en 24 h.
   - El ítem del menú "Combos" pasa a llamarse "Promociones" y abre ese mismo flyer desde cualquier página.
-  - La barra de anuncios dice "Promociones desde $169.900".
+  - La barra de anuncios dice "Promociones desde $199.900".
 - **Quiénes somos:** reemplaza a "Sobre la marca". Usa la plantilla `page.quienes-somos` y la sección `manifiesto`.
   - El manifiesto va palabra por palabra, sin precios ni botones de compra.
   - El inicio lleva un bloque corto con el botón "Conoce la historia".
@@ -236,7 +236,7 @@ No agregues un MCP con acceso de escritura a la tienda (Admin API) sin una spec 
 
 ## 12. Glosario
 
-- **Eslogan**: "Nocturnos por naturaleza." (desde el 22 nov 2026). Úsalo como cierre, no en cada frase. "Viste la noche." y #VisteLaNoche quedan retirados.
+- **Eslogan**: "Nocturnos por Naturaleza." (desde el 22 nov 2026). Úsalo como cierre, no en cada frase. "Viste la noche." y #VisteLaNoche quedan retirados.
 - **Manifiesto**: "Del desvelo al legado." Va en "Quiénes somos" y donde la gente conoce la marca, nunca en piezas de venta.
 
 - **Combo**: promoción de precio fijo por un conjunto de productos, hecha con un descuento automático nativo. Hoy son tres: Luna Nueva (1 par + 1 gorra = $189.800), Eclipse (2 pares + 1 gorra = $349.800) y Luna Llena (3 pares = $399.700), con los precios vigentes. Ver sección 1.1.

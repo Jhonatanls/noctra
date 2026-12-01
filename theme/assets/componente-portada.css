@@ -73,7 +73,8 @@
 .portada__titulo { font-size: var(--texto-hero); margin: 0; align-self: center; }
 
 .portada__pie { display: grid; justify-items: center; gap: var(--espacio-4); }
-.portada__eslogan { margin: 0; }
+.portada__eslogan { margin: 0; font-size: var(--texto-xl); color: var(--color-texto); }
+@media (min-width: 750px) { .portada__eslogan { font-size: var(--texto-2xl); } }
 .portada--con-medio .portada__eslogan { color: var(--color-sobre-imagen); }
 
 .portada__indicacion {

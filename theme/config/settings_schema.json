@@ -452,7 +452,7 @@
         "type": "text",
         "id": "combo_3_beneficio",
         "label": "Beneficio en mensajes",
-        "default": "te llevas la gorra gratis",
+        "default": "llévate los dos pares y la gorra por {precio}",
         "info": "Completa la frase «Agrega 1 gorra y activa el combo: …». Puedes usar {precio} y {ahorro}: el tema los reemplaza por los valores reales."
       },
       {

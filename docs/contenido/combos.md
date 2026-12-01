@@ -27,7 +27,7 @@ Cálculos de referencia (para verificar contra Shopify):
 - Sello / tarjeta: **3 pares · $400.000**
 - Descripción: Tres pares para toda la semana. El de menor precio baja $125.000.
 
-Cierre de la sección "Combos destacados": ninguno. El eslogan **Nocturnos por naturaleza.** ya va en la portada y en el pie (clave `marca.eslogan`); no se repite en la misma página.
+Cierre de la sección "Combos destacados": ninguno. El eslogan **Nocturnos por Naturaleza.** ya va en la portada y en el pie (clave `marca.eslogan`); no se repite en la misma página.
 
 ## 2. Mensajes dinámicos (carrito y ficha)
 
