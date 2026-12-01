@@ -1,0 +1,251 @@
+# Lanzamiento del MVP (1 dic 2026): pasos del admin, en orden
+
+Para el equipo. Todo lo que se hace en el admin de Shopify, en GitHub o con un proveedor, y no con código.
+- Cada paso dice cómo comprobar que quedó bien.
+- Si un menú de Shopify tiene otro nombre en pantalla, búscalo con la lupa del admin.
+- Lo que Claude no hace: configurar medios de pago, publicar el tema ni empujar a `test` o `prod`.
+
+**Antes de todo:** unir el PR #23 a `dev`. Trae el eslogan, "Quiénes somos", las promociones, el flyer y el envío por WhatsApp. Al unir se despliega solo a la tienda de desarrollo: revisa ahí el inicio en el celular antes de seguir.
+
+---
+
+## 1. Tienda real (la que se lanza)
+
+1. En shopify.com, crea la tienda con la cuenta del equipo y elige el plan **Basic**. La dirección interna quedará como `algo.myshopify.com`; anótala.
+2. **Configuración → General:**
+   - nombre de la tienda: `Noctra`;
+   - país: Colombia;
+   - moneda: Peso colombiano (COP);
+   - zona horaria: Bogotá;
+   - correo de contacto del equipo.
+3. **Configuración → Idiomas:** español como idioma predeterminado.
+4. En **Configuración → Apps y canales de venta → Shopify App Store**, instala la app **Theme Access** (es de Shopify).
+   - Crea una contraseña para "GitHub despliegue".
+   - Llega por correo y solo sirve para temas: no da acceso a pedidos ni clientes.
+   - Guárdala; no la pegues en ningún archivo del repositorio.
+
+Comprueba: la tienda abre con la página de contraseña ("Opening soon").
+
+## 2. Ramas `test` y `prod` y despliegue automático
+
+Detalle completo: `docs/operaciones/ramas-y-despliegue.md`. Para el lanzamiento:
+
+### 2.1 Crear las ramas desde `dev`
+
+Con el PR #23 ya unido, en una terminal del equipo:
+
+```bash
+git checkout dev && git pull
+git checkout -b test && git push -u origin test
+git checkout -b prod && git push -u origin prod
+```
+
+### 2.2 Proteger las ramas
+
+En GitHub, **Settings → Branches → Add rule**, para `prod`, `test` y `dev`:
+- pedir PR con 1 aprobación en `prod` y `test`;
+- exigir que pasen los checks **Pruebas y Theme Check** y **Regla de ramas**;
+- bloquear force push y borrado.
+
+### 2.3 Crear los dos temas en la tienda real
+
+Una sola vez, desde la terminal del equipo, con la contraseña de Theme Access:
+
+```bash
+shopify theme push --path theme --store TU-TIENDA.myshopify.com --unpublished --theme "Noctra · Pre-prod"
+shopify theme push --path theme --store TU-TIENDA.myshopify.com --unpublished --theme "Noctra"
+shopify theme list --store TU-TIENDA.myshopify.com
+```
+
+La CLI pide la contraseña: usa la de Theme Access. Anota el **ID** de cada tema; lo muestra `theme list`.
+
+### 2.4 Ambientes en GitHub
+
+**Settings → Environments.** Crea `test` y `prod`. En cada uno:
+
+| Tipo | Nombre | Valor |
+| --- | --- | --- |
+| Secret | `SHOPIFY_CLI_THEME_TOKEN` | La contraseña de Theme Access de la tienda real |
+| Variable | `SHOPIFY_STORE` | `TU-TIENDA.myshopify.com` |
+| Variable | `SHOPIFY_THEME_ID` | ID de "Noctra · Pre-prod" (en `test`) o de "Noctra" (en `prod`) |
+
+En `prod`, activa **Required reviewers** con una persona del equipo y limita el ambiente a la rama `prod`.
+
+### 2.5 Primer despliegue
+
+1. Abre un PR de `dev` a `test` y únelo. GitHub Actions sube el tema a "Noctra · Pre-prod".
+2. Prueba en la vista previa: **Tienda online → Temas → Noctra · Pre-prod → Vista previa**. Haz aquí la prueba final de la sección 12.
+3. Abre un PR de `test` a `prod`, únelo y aprueba el despliegue en GitHub (Actions → el flujo → Review deployments). El tema "Noctra" queda actualizado.
+4. **Publicar** (lo hace una persona): **Tienda online → Temas → Noctra → Publicar**.
+
+Ojo: el despliegue nunca sube `config/settings_data.json`. Lo que se cambie en el editor del tema de la tienda real se queda ahí.
+
+## 3. Productos y colecciones
+
+Guía de carga: `docs/operaciones/cargar-productos.md`.
+
+- **Precios de lista:** todo tenis a **$169.900** y toda gorra a **$49.900**.
+- **Colecciones automáticas.** Los identificadores (handles) deben quedar exactos:
+
+| Colección | Identificador | Condiciones (todas) |
+| --- | --- | --- |
+| Tenis | `tenis` | Tipo de producto es igual a Tenis |
+| Gorras | `gorras` | Tipo de producto es igual a Gorras |
+| Tenis en promoción | `tenis-en-combo` | Tipo de producto es igual a Tenis **y** Etiqueta no incluye `sin-promo` |
+| Gorras en promoción | `gorras-en-combo` | Tipo de producto es igual a Gorras **y** Etiqueta no incluye `sin-promo` |
+
+- **Productos que no entran en promoción:** llevan la etiqueta `sin-promo`.
+- **Filtros de talla y orden por precio:** `docs/operaciones/filtros-y-metacampos.md` (app Search & Discovery).
+
+Comprueba: `/collections/tenis` muestra todos los tenis y deja filtrar por talla y ordenar por precio.
+
+## 4. Promociones: 4 descuentos automáticos
+
+En **Descuentos**, primero **borra o desactiva** los descuentos viejos (Luna Nueva, Eclipse, Luna Llena). Luego crea estos cuatro con **Crear descuento → Compra X lleva Y → Automático**. El **título debe ser idéntico**, porque el tema lo usa para los mensajes del carrito.
+
+| Título exacto | El cliente compra (cantidad mínima, colección) | El cliente lleva (cantidad, colección) | Valor del descuento |
+| --- | --- | --- | --- |
+| `Promo 1 tenis + 1 gorra` | 1 de Tenis en promoción | 1 de Gorras en promoción | Monto de descuento por artículo: $19.900 |
+| `Promo 2 tenis` | 1 de Tenis en promoción | 1 de Tenis en promoción | Monto de descuento por artículo: $39.900 |
+| `Promo 2 tenis + 1 gorra` | 2 de Tenis en promoción | 1 de Gorras en promoción | Gratis |
+| `Promo 3 tenis` | 2 de Tenis en promoción | 1 de Tenis en promoción | Monto de descuento por artículo: $89.800 |
+
+En los cuatro:
+- **Máximo de usos por pedido:** 3.
+- **Combinaciones:** ninguna marcada.
+- **Fecha de inicio:** hoy, sin fecha de fin.
+
+Hazlo también en la tienda de desarrollo para probar allá primero.
+
+**Si cambian un precio:** cambia el descuento en el admin, escribe el mismo valor en **Tienda online → Temas → Personalizar → Configuración del tema → Combos**, y cambia el texto del flyer (sección 5).
+
+**Carritos donde el total no es el menor posible.** Shopify aplica un solo descuento por pedido, el que más ahorra:
+
+| Carrito | Cobra Shopify | Lo ideal |
+| --- | --- | --- |
+| 4 tenis + 1 gorra | $639.700 | $619.800 |
+| 5 tenis | $759.700 | $719.800 |
+
+Prueba opcional: marca en los cuatro descuentos "Combina con: descuentos de productos" y repite esos dos carritos. Si dan $619.800 y $719.800, y los demás casos de la sección 12 siguen iguales, déjalo así. Si algo cambia raro, desmárcalo.
+
+## 5. Flyer de promociones
+
+- Ya viene con los seis precios. Se edita en **Personalizar → (cualquier página) → Encabezado → Flyer de promociones**: título, precios, condiciones, imagen de fondo opcional y las horas antes de volver a abrirse.
+- La imagen de fondo debe ser **sin texto**. Los precios van como texto de la página. Prompt para ChatGPT: `docs/contenido/flyer-chatgpt.md`.
+
+## 6. Envío coordinado por WhatsApp
+
+1. **Configuración → Envíos y entregas → Envío general → zona Colombia → Agregar tarifa.**
+2. Nombre: `Envío coordinado por WhatsApp · el flete se paga a la transportadora al recibir`. Precio: **$0**.
+3. Borra las demás tarifas de esa zona.
+
+El tema ya dice en la ficha, el carrito y el pie: "Después de tu compra coordinamos el envío contigo por WhatsApp."
+
+## 7. Número de WhatsApp
+
+- Ya viene en el tema: **573151897572**.
+- Revisa **Personalizar → Configuración del tema → WhatsApp** en el tema "Noctra". Si aparece vacío, escríbelo así: solo números y con el 57 adelante.
+
+Comprueba: el botón flotante abre un chat con el 315 189 7572.
+
+## 8. Botón "Coordinar mi envío por WhatsApp" en el correo de confirmación
+
+En el plan Basic, la página de agradecimiento no admite un botón propio sin una app. Por eso va en el correo de confirmación.
+
+1. **Configuración → Notificaciones → Notificaciones a clientes → Confirmación del pedido → Editar código.**
+2. Busca la línea que tiene `{{ email_title }}` (el título del correo).
+3. Justo debajo del párrafo que la contiene, pega:
+
+```html
+<p style="margin: 24px 0;">
+  <a href="https://wa.me/573151897572?text=Hola%2C%20acabo%20de%20comprar%20el%20pedido%20{{ order_name | url_encode }}%20en%20Noctra%20y%20quiero%20coordinar%20el%20env%C3%ADo"
+     style="display: inline-block; padding: 14px 24px; background: #0E0F11; color: #F2F3F5; text-decoration: none; border: 1px solid #B8975A;">
+    Coordinar mi envío por WhatsApp
+  </a>
+</p>
+```
+
+4. Toca **Vista previa**, revisa que el botón diga el número de pedido y **Guarda**.
+5. Envíate un correo de prueba ("Enviar correo de prueba").
+
+## 9. Políticas (obligatorio antes de publicar)
+
+**Configuración → Políticas.** Llena las cuatro:
+- **Reembolso** (cambios y devoluciones): plazo, condiciones, derecho de retracto de 5 días hábiles y reversión del pago (Ley 1480 de 2011).
+- **Privacidad:** Ley 1581 de 2012, con el responsable, las finalidades, los derechos y el canal de consultas.
+- **Términos del servicio:** incluye las promociones (las de la sección 4, sin acumularse y hasta 3 veces por pedido).
+- **Envío:** coordinado por WhatsApp después de la compra, y el flete se paga a la transportadora al recibir.
+
+El pie de la tienda las enlaza solas, junto con la guía de tallas y WhatsApp. `cumplimiento` puede revisar los textos antes de publicar.
+
+## 10. Páginas y menús
+
+1. **Guía de tallas:**
+   - Tienda online → Páginas → Agregar página. Título "Guía de tallas", identificador `guia-de-tallas`, plantilla `guia-tallas`.
+   - Llena los datos en Configuración del tema → Guía de tallas.
+2. **Quiénes somos:** sigue `docs/operaciones/pagina-quienes-somos.md`.
+3. **Menú principal** (Tienda online → Menús):
+   - Tenis → colección Tenis;
+   - Gorras → colección Gorras;
+   - **Promociones** → dirección web `/#promociones` (abre el flyer desde cualquier página);
+   - Quiénes somos → página.
+4. **Menú del pie:** Guía de tallas, Quiénes somos, Promociones (`/#promociones`).
+
+## 11. Logo, imagen para compartir y dominio
+
+- Logo del checkout, imagen para compartir y foto de perfil: `docs/operaciones/logo-checkout-y-redes.md`.
+- Dominio: sección 13.
+
+## 12. Prueba final (en la vista previa de "Noctra · Pre-prod" y luego en el tema publicado)
+
+Pedidos de prueba: usa el modo de prueba del medio de pago que configuraron. Si no tiene, usa un método de pago manual y después cancela y archiva los pedidos. Compara el total del checkout con esta tabla:
+
+| Carrito | Total esperado | Descuento que aparece |
+| --- | --- | --- |
+| 1 gorra | $49.900 | ninguno |
+| 1 tenis | $169.900 | ninguno |
+| 1 tenis + 1 gorra | $199.900 | Promo 1 tenis + 1 gorra |
+| 2 tenis | $299.900 | Promo 2 tenis |
+| 2 tenis + 1 gorra | $339.800 | Promo 2 tenis + 1 gorra |
+| 3 tenis | $419.900 | Promo 3 tenis |
+| 2 tenis + 2 gorras | $389.700 | Promo 2 tenis + 1 gorra |
+| 3 tenis + 1 gorra | $469.800 | Promo 3 tenis |
+| 4 tenis | $589.800 | Promo 3 tenis |
+
+Si algún total no coincide con el flyer, **no publiquen**: avísenle a Claude con una captura del checkout.
+
+Revisión en el celular:
+- [ ] Inicio: el flyer se abre solo, se cierra con la X y no vuelve al recargar. La portada arma el logo al bajar.
+- [ ] Menú "Promociones" abre el flyer desde una colección.
+- [ ] Colección Tenis: filtro por talla y orden por precio.
+- [ ] Ficha: fotos, talla EUR con su equivalencia en cm, talla agotada deshabilitada, guía de tallas, "Agregar al carrito" sin salir de la ficha y la línea de envío por WhatsApp.
+- [ ] Carrito: + y −, mensaje de la promoción aplicada y de lo que falta, total correcto y botón "Pedir por WhatsApp".
+- [ ] Checkout con el logo y la tarifa de envío de $0.
+- [ ] Correo de confirmación con el botón "Coordinar mi envío por WhatsApp".
+- [ ] Lighthouse móvil del inicio y de una ficha: anotar los puntajes en `docs/operaciones/estado.md`.
+
+## 13. Dominio propio
+
+**Opción recomendada: comprarlo en Shopify.** Shopify configura los DNS y el certificado solo, y la renovación va en la factura de Shopify.
+1. **Configuración → Dominios → Comprar dominio nuevo.**
+2. Busca en este orden de preferencia: `noctra.co`, `noctra.com.co`, `noctrabrand.com`, `noctrabrand.co`. Shopify muestra cuáles están libres y el precio anual.
+3. Compra uno, márcalo como **principal** y activa la redirección desde `myshopify.com`.
+
+**Si lo compran en otro proveedor** (por ejemplo, un registrador colombiano para `.com.co`):
+- Conéctenlo en **Configuración → Dominios → Conectar dominio existente**, con los registros que muestra Shopify.
+- Pasos completos: `docs/operaciones/ramas-y-despliegue.md`, sección "Dominio".
+- La propagación tarda de minutos a 48 horas.
+
+**Riesgo a considerar:** "NOCTA" es una marca registrada de otra empresa del mismo sector, a una letra de diferencia. Un dominio con "noctrabrand" se diferencia más que "noctra" solo.
+
+## 14. Quitar la contraseña (el momento del lanzamiento)
+
+**Tienda online → Preferencias → Protección con contraseña:** desactívala. Solo se puede con un plan pago activo.
+
+Hazlo cuando la prueba final esté completa, las políticas llenas y los pagos funcionando.
+
+---
+
+### Medios de pago
+
+Los configura el equipo directamente en **Configuración → Pagos**, siguiendo la guía oficial del proveedor (Wompi u otro). Claude no prepara este paso.

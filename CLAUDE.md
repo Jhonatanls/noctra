@@ -20,9 +20,10 @@ Fuente: `docs/nuevas instrucciones/prompt-claude-code-noctra-2026-11-25.md` (tar
   - **Pendiente:** los SVG vectoriales dibujados por una persona. Cuando lleguen, solo se cambian los archivos del snippet `logo`.
   - Nunca se vectoriza desde un PNG, ni se dibuja o reconstruye el logo.
   - El concepto del logo lo escribe el equipo; Claude no lo redacta.
-- **Promociones:** cinco promociones de precio fijo, sin nombre, que reemplazan a Luna Nueva, Eclipse y Luna Llena (tabla abajo).
-  - El precio de lista del tenis es $169.900.
-  - El precio de la gorra suelta está pendiente. Se usa $50.000 como ejemplo provisional y no se publica como definitivo.
+- **MVP (30 nov 2026):** la tienda se lanza el 1 dic 2026. Guía: `docs/nuevas instrucciones/prompt-claude-code-noctra-mvp.md` (prioridades P0 y P1). Estado al día en `docs/operaciones/estado.md` y pasos del admin en `docs/operaciones/lanzamiento.md`.
+- **Promociones:** precios de lista y promociones de precio fijo, sin nombre, que reemplazan a Luna Nueva, Eclipse y Luna Llena (tabla abajo).
+  - Precios de lista definitivos: tenis $169.900 y gorra $49.900.
+  - En el checkout se aplican con 4 descuentos nativos "Compra X lleva Y" (`docs/operaciones/lanzamiento.md`).
   - Son elegibles todos los tenis y gorras, salvo los que tengan la etiqueta `sin-promo`.
   - Se aplica la combinación con el menor total para el cliente.
   - Las condiciones son un campo editable, vacío por defecto.
@@ -41,9 +42,10 @@ Fuente: `docs/nuevas instrucciones/prompt-claude-code-noctra-2026-11-25.md` (tar
 | Promoción | Precio |
 | --- | --- |
 | 1 tenis | $169.900 |
+| 1 gorra | $49.900 |
 | 1 tenis + 1 gorra | $199.900 |
 | 2 tenis | $299.900 |
-| 2 tenis + 1 gorra | $339.800 (decisión del equipo del 30 nov 2026; antes $329.900, que no cabía en los descuentos nativos) |
+| 2 tenis + 1 gorra | $339.800 (decisión del equipo del 30 nov 2026: la gorra va gratis con 2 tenis; no $329.900 ni $339.900) |
 | 3 tenis | $419.900 |
 
 ## 1. Qué estamos construyendo
@@ -245,13 +247,12 @@ No agregues un MCP con acceso de escritura a la tienda (Admin API) sin una spec 
 
 ## 13. Decisiones pendientes que afectan el código
 
-- **Verificar en la tienda de desarrollo los descuentos nativos de las promociones.** El 30 nov 2026 el equipo subió "2 tenis + 1 gorra" a $339.800 para que todo quepa en "Compra X lleva Y" (2 tenis + gorra gratis). Falta comprobar que Shopify combine dos de estos descuentos sobre productos distintos. Sin eso, carritos como 4 tenis + 1 gorra o 5 tenis no llegan al menor total. El descuento de "1 tenis + 1 gorra" depende del precio de la gorra: es el precio de la gorra menos $30.000.
-- Precio de la gorra suelta (hoy $50.000 de ejemplo, provisional).
+- **Verificar en la tienda de desarrollo los descuentos nativos de las promociones.** El 30 nov 2026 el equipo subió "2 tenis + 1 gorra" a $339.800 para que todo quepa en "Compra X lleva Y" (2 tenis + gorra gratis). Falta comprobar que Shopify combine dos de estos descuentos sobre productos distintos. Sin eso, carritos como 4 tenis + 1 gorra o 5 tenis no llegan al menor total. El descuento de "1 tenis + 1 gorra" depende del precio de la gorra: es el precio de la gorra menos $30.000 (hoy $19.900).
 - Condiciones de las promociones (el campo queda vacío por defecto).
 - Nombres de las promociones (por ahora no tienen).
 - Concepto del logo nuevo (lo escribe el equipo).
 - SVG vectoriales del logo: isotipo, logotipo, logo completo y simplificado, dibujados por una persona. Hoy el tema usa los PNG aprobados convertidos a WebP.
-- Número de WhatsApp.
+- Número de WhatsApp: 315 189 7572 (dado por el equipo el 30 nov 2026; está como valor por defecto del ajuste del tema).
 - Dominio y usuario de Instagram (@noctra.brand por verificar).
 - Registro ante la SIC: en pausa por decisión del equipo.
 - Medidas reales por horma para la guía de tallas (hoy hay una tabla de referencia general marcada como provisional).

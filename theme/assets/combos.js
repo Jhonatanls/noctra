@@ -5,7 +5,7 @@
  * IMPORTANTE: esta lógica NO cobra nada. El precio real lo pone Shopify con descuentos
  * automáticos nativos "Compra X lleva Y" (plan Basic, sin Functions propias). Este módulo solo
  * existe para que el tema calcule y MUESTRE en el carrito el ahorro esperado y mensajes como
- * "Agrega 1 par y activa Eclipse". Debe reproducir las reglas de los descuentos configurados
+ * "Agrega 1 par y te llevas la gorra gratis". Debe reproducir las reglas de los descuentos configurados
  * en el admin; si se cambian allá, se cambian en la configuración que el tema le pasa aquí.
  * Fuente única: este archivo; el tema usa la copia de theme/assets/combos.js (npm run sync:combos).
  *
@@ -38,7 +38,7 @@
  * Reglas modeladas:
  *   - Solo se aplica UN combo por pedido (los descuentos no se combinan entre sí): el de mayor
  *     ahorro TOTAL; cada combo se repite hasta limitePorPedido y se compara con todos sus usos
- *     (p. ej. con 2 tenis + 2 gorras, Luna Nueva ×2 ahorra más que Eclipse ×1). Un combo sin
+ *     (p. ej. con 2 tenis + 2 gorras, una promo ×2 puede ahorrar más que otra ×1). Un combo sin
  *     ahorro positivo nunca se aplica.
  *   - Las unidades de "compra" son las más caras del grupo. Las de "lleva" son las de MENOR
  *     precio entre las elegibles restantes. Si compra y lleva son el mismo grupo, las unidades
@@ -204,7 +204,7 @@ export function siguientePaso(lineas, combos, opciones = {}) {
  *   - aplicado: es el combo que realmente se aplica (el de mayor ahorro).
  *   - faltan.compra / faltan.lleva: unidades que faltan en cada parte (0 si ya están).
  *   - elegirLleva: la parte "compra" ya está completa, falta la parte "lleva" y esta es gratis
- *     (p. ej. Eclipse con 2 tenis y sin gorra: mostrar "Elige tu gorra de regalo").
+ *     (p. ej. la promo 2 tenis + 1 gorra con 2 tenis y sin gorra: mostrar "Elige tu gorra de regalo").
  * `sugerencia`: el combo no calificado al que menos le falta y con algún avance en el carrito, o null.
  * @returns {{ aplicado: object | null, combos: object[], sugerencia: object | null, resultado: object }}
  */

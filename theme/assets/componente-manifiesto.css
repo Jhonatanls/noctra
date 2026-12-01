@@ -1,0 +1,74 @@
+/* Manifiesto (página "Quiénes somos", SPEC-010). Lectura tranquila: ancho de texto, mucho aire,
+   letra de marca solo en el título, la frase de apertura y el cierre. */
+
+.manifiesto {
+  position: relative;
+  display: block;
+  padding-block: var(--espacio-16) var(--espacio-24);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* Fondo opcional: se queda quieto mientras se lee (sticky) y lleva velo para el contraste */
+.manifiesto__fondo { position: absolute; inset: 0; overflow: clip; }
+.manifiesto__fondo-fijo { position: sticky; top: 0; height: 100svh; }
+.manifiesto__fondo-fijo::after { content: ""; position: absolute; inset: 0; background: var(--color-velo-lectura); }
+.manifiesto__imagen, .manifiesto__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.manifiesto__texto {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-8);
+  max-width: var(--ancho-texto);
+  text-align: center;
+}
+.manifiesto__texto p { margin: 0; max-width: none; }
+
+.manifiesto__titulo { margin: 0 0 var(--espacio-4); font-size: var(--texto-2xl); }
+
+.manifiesto__frase {
+  font-family: var(--fuente-marca);
+  font-size: var(--texto-xl);
+  line-height: var(--interlineado-titulo);
+  letter-spacing: var(--espaciado-marca);
+}
+
+.manifiesto__parrafo {
+  font-size: var(--texto-m);
+  line-height: var(--interlineado-texto);
+}
+
+.manifiesto__cierre { display: grid; justify-items: center; gap: var(--espacio-6); margin-block-start: var(--espacio-8); }
+
+/* Aparición suave al bajar: solo con JS (clase manifiesto--animado) y sin "reducir movimiento" */
+@media (prefers-reduced-motion: no-preference) {
+  .manifiesto--animado .manifiesto__bloque {
+    opacity: 0;
+    transform: translateY(var(--espacio-4));
+    transition:
+      opacity var(--duracion-aparicion) var(--curva),
+      transform var(--duracion-aparicion) var(--curva);
+  }
+  .manifiesto--animado .manifiesto__bloque.es-visible { opacity: 1; transform: none; }
+}
+
+/* Bloque corto de la historia en el inicio */
+.historia-inicio__contenido {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-6);
+  max-width: var(--ancho-texto);
+  text-align: center;
+}
+.historia-inicio__texto {
+  margin: 0;
+  font-size: var(--texto-m);
+  line-height: var(--interlineado-texto);
+  color: var(--color-texto-2);
+}
+
+@media (min-width: 750px) {
+  .manifiesto { padding-block: var(--espacio-24); }
+  .manifiesto__texto { gap: var(--espacio-10); }
+  .manifiesto__parrafo { font-size: var(--texto-l); }
+}

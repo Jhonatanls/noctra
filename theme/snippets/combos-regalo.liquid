@@ -1,6 +1,6 @@
 {% doc %}
   "Elige tu gorra de regalo": se muestra cuando el carrito ya tiene lo que el combo pide comprar
-  y le falta la gorra que va gratis (p. ej. Eclipse con 2 pares). Funciona sin JavaScript con un
+  y le falta la gorra que va gratis (p. ej. la promo 2 tenis + 1 gorra con 2 pares). Funciona sin JavaScript con un
   formulario real hacia el carrito; con JavaScript se agrega sin recargar la página.
 {% enddoc %}
 {%- liquid
@@ -21,7 +21,7 @@
 
   assign combo_regalo = 0
   assign compra_texto = ''
-  for i in (1..3)
+  for i in (1..4)
     if combo_regalo > 0
       break
     endif

@@ -5,7 +5,9 @@
 }
 .pie__sello { display: flex; align-items: center; gap: var(--espacio-4); margin-block-end: var(--espacio-10); }
 .pie__linea { flex: 1; height: var(--borde-fino); background: var(--color-oro); }
-.pie__logotipo { height: var(--espacio-6); width: auto; color: var(--color-texto); margin-block-end: var(--espacio-3); }
+.pie__logotipo { height: var(--espacio-6); width: auto; color: var(--color-texto); }
+/* El eslogan va separado del logotipo, con aire, para que no parezca parte del logo */
+.pie__eslogan { margin: var(--espacio-6) 0 0; }
 .pie__rejilla { display: grid; gap: var(--espacio-8); }
 .pie__isotipo { height: var(--alto-logo-pie); width: auto; color: var(--color-acento); }
 .pie__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espacio-3); }

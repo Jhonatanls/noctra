@@ -61,7 +61,7 @@ Costo a considerar: Shopify Payments no está disponible en Colombia, así que S
 | RF-30 | Clientes | Historial de pedidos y lista de deseos | 2 |
 | RF-31 | Clientes | Reseñas con foto en cada producto | 2 |
 | RF-32 | Contenido | Inicio editable: video principal, colecciones, combos destacados y fotos de clientes o de Instagram | 1 |
-| RF-33 | Contenido | Páginas de guía de tallas, envíos, cambios, garantía, preguntas frecuentes y sobre la marca | 1 |
+| RF-33 | Contenido | Páginas de guía de tallas, envíos, cambios, garantía, preguntas frecuentes y quiénes somos (manifiesto) | 1 |
 | RF-34 | Contenido | La tienda inicia en modo oscuro; interruptor a modo claro que recuerda la preferencia (actualizado el 13 nov 2026) | 1 |
 | RF-35 | Analítica | Píxel de Meta con API de conversiones, píxel de TikTok y Google Analytics 4 | 1 |
 | RF-36 | Analítica | Reporte de ventas por canal (web, WhatsApp, Instagram, TikTok) y por combo | 1 |

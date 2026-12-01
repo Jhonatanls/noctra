@@ -9,9 +9,8 @@
   <div class="contenedor pie__rejilla">
     <div class="pie__marca">
       {% render 'logo', variante: 'wordmark', clase: 'pie__logotipo' %}
-      {%- if settings.eslogan != blank -%}
-        <p class="eslogan">{{ settings.eslogan }}</p>
-      {%- endif -%}
+      <p class="eslogan pie__eslogan">{{ 'marca.eslogan' | t }}</p>
+      <p class="nota-envio">{{ 'envio.coordinado' | t }}</p>
     </div>
 
     {%- if section.settings.menu.links.size > 0 -%}
@@ -28,15 +27,24 @@
       Enlaces legales fijos (Ley 1581 de 2012 y Ley 1480 de 2011): salen de las políticas
       cargadas en el admin (Configuración → Políticas), así no dependen del menú.
     {%- endcomment -%}
-    {%- if shop.policies.size > 0 -%}
-      <nav class="pie__nav" aria-label="Información legal">
-        <ul class="pie__lista">
-          {%- for politica in shop.policies -%}
-            <li><a href="{{ politica.url }}">{{ politica.title }}</a></li>
-          {%- endfor -%}
-        </ul>
-      </nav>
-    {%- elsif request.design_mode -%}
+    {%- liquid
+      assign pagina_guia = pages['guia-de-tallas']
+      assign numero_whatsapp = settings.whatsapp_numero | remove: '+' | remove: ' ' | remove: '-'
+    -%}
+    <nav class="pie__nav" aria-label="{{ 'pie.ayuda' | t }}">
+      <ul class="pie__lista">
+        {%- for politica in shop.policies -%}
+          <li><a href="{{ politica.url }}">{{ politica.title }}</a></li>
+        {%- endfor -%}
+        {%- if pagina_guia != blank -%}
+          <li><a href="{{ pagina_guia.url }}">{{ pagina_guia.title }}</a></li>
+        {%- endif -%}
+        {%- if numero_whatsapp != blank -%}
+          <li><a href="https://wa.me/{{ numero_whatsapp }}?text={{ settings.whatsapp_mensaje | url_encode }}" target="_blank" rel="noopener">{{ 'pie.whatsapp' | t }}</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+    {%- if shop.policies.size == 0 and request.design_mode -%}
       <p class="aviso-editor">Faltan las políticas legales. Cárgalas en Configuración → Políticas para que aparezcan aquí.</p>
     {%- endif -%}
 

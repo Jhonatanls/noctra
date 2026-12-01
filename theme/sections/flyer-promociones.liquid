@@ -1,0 +1,93 @@
+{{ 'componente-flyer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'componente-flyer.js' | asset_url }}" defer></script>
+
+{%- comment -%}
+  Flyer de promociones (MVP, 1 dic 2026). Diálogo modal que:
+  - se abre solo en el inicio al cargar, salvo que el cliente lo haya cerrado hace menos de N horas;
+  - se abre desde cualquier página con un enlace a "/#promociones" (menú "Promociones" o barra de anuncios).
+  Precios y textos van como texto real, editables en el editor. Sin JavaScript no se muestra.
+{%- endcomment -%}
+{%- liquid
+  assign auto = false
+  if section.settings.activo and template.name == 'index'
+    assign auto = true
+  endif
+  assign numero = settings.whatsapp_numero | remove: '+' | remove: ' ' | remove: '-'
+  assign mensaje_wa = 'flyer.whatsapp_mensaje' | t
+-%}
+{%- if section.settings.activo -%}
+  <flyer-promociones {% if auto %}data-auto{% endif %} data-horas="{{ section.settings.horas }}">
+    <dialog id="flyer-promociones" class="flyer escena-oscura" aria-labelledby="flyer-titulo-{{ section.id }}">
+      {%- if section.settings.imagen != blank -%}
+        <div class="flyer__fondo" aria-hidden="true">
+          {{ section.settings.imagen | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: 'min(90vw, 32rem)', class: 'flyer__imagen', loading: 'lazy', alt: '' }}
+        </div>
+      {%- endif -%}
+      <div class="flyer__contenido">
+        <button type="button" class="flyer__cerrar" data-cerrar-dialogo aria-label="{{ 'flyer.cerrar' | t }}" autofocus>
+          {% render 'icono', nombre: 'cerrar' %}
+        </button>
+        {% render 'ornamento', clase: 'flyer__ornamento' %}
+        <h2 id="flyer-titulo-{{ section.id }}" class="flyer__titulo">{{ section.settings.titulo | escape }}</h2>
+        <ul class="flyer__lista">
+          {%- for block in section.blocks -%}
+            <li class="flyer__promo" {{ block.shopify_attributes }}>
+              <span class="flyer__cantidad">{{ block.settings.cantidad | escape }}</span>
+              <span class="flyer__precio precio">{{ block.settings.precio | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.condiciones != blank -%}
+          <p class="flyer__condiciones">{{ section.settings.condiciones | escape }}</p>
+        {%- endif -%}
+        <div class="flyer__acciones">
+          {%- if section.settings.boton_texto != blank -%}
+            <a class="boton" href="{{ section.settings.boton_enlace | default: '/collections/tenis' }}" data-cerrar-dialogo>{{ section.settings.boton_texto | escape }}</a>
+          {%- endif -%}
+          {%- if numero != blank -%}
+            <a class="boton boton--secundario" href="https://wa.me/{{ numero }}?text={{ mensaje_wa | url_encode }}" target="_blank" rel="noopener" data-cerrar-dialogo>{{ 'flyer.whatsapp' | t }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </dialog>
+  </flyer-promociones>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Flyer de promociones",
+  "settings": [
+    { "type": "checkbox", "id": "activo", "label": "Mostrar el flyer", "default": true },
+    { "type": "range", "id": "horas", "label": "Horas antes de volver a abrirse solo", "min": 1, "max": 168, "step": 1, "unit": "h", "default": 24 },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Promociones" },
+    { "type": "textarea", "id": "condiciones", "label": "Condiciones", "info": "Opcional. Por ejemplo, vigencia o productos que no participan." },
+    { "type": "image_picker", "id": "imagen", "label": "Imagen de fondo", "info": "Opcional. La versión sin texto del flyer. Se le pone un velo oscuro para que se lea." },
+    { "type": "text", "id": "boton_texto", "label": "Texto del botón principal", "default": "Ver tenis" },
+    { "type": "url", "id": "boton_enlace", "label": "Enlace del botón principal", "info": "Vacío lleva a /collections/tenis." },
+    { "type": "paragraph", "content": "Los precios son texto: si cambian los descuentos del admin, cámbialos aquí también. Para abrir el flyer desde el menú, crea un elemento con el enlace /#promociones." }
+  ],
+  "blocks": [
+    {
+      "type": "promocion",
+      "name": "Promoción",
+      "settings": [
+        { "type": "text", "id": "cantidad", "label": "Qué incluye", "default": "1 par de tenis" },
+        { "type": "text", "id": "precio", "label": "Precio", "default": "$169.900" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flyer de promociones",
+      "blocks": [
+        { "type": "promocion", "settings": { "cantidad": "1 par de tenis", "precio": "$169.900" } },
+        { "type": "promocion", "settings": { "cantidad": "1 gorra", "precio": "$49.900" } },
+        { "type": "promocion", "settings": { "cantidad": "1 par + 1 gorra", "precio": "$199.900" } },
+        { "type": "promocion", "settings": { "cantidad": "2 pares", "precio": "$299.900" } },
+        { "type": "promocion", "settings": { "cantidad": "2 pares + 1 gorra", "precio": "$339.800" } },
+        { "type": "promocion", "settings": { "cantidad": "3 pares", "precio": "$419.900" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
