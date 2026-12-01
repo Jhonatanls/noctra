@@ -3,7 +3,7 @@
 // sin combinarse entre sí: Shopify aplica el que más ahorra. El motor reproduce eso para los mensajes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluarCarrito } from '../src/combos.js';
+import { evaluarCarrito, opcionesAUnArticulo } from '../src/combos.js';
 
 const p = (pesos) => pesos * 100; // pesos → centavos
 const HOY = '2026-12-01';
@@ -62,4 +62,34 @@ test('MVP sin combinar: 4 tenis + 1 gorra = $639.700 (el menor posible sería $6
 test('MVP sin combinar: 5 tenis = $759.700 (el menor posible sería $719.800)', () => {
   const r = evaluarCarrito(carrito(5, 0), PROMOS, { hoy: HOY });
   assert.equal(r.total, p(759700));
+});
+
+// --- Aviso de cada promoción a la que el carrito está a un artículo ---
+const REFERENCIA = { [T]: p(169900), [G]: p(49900) };
+const opciones = (t, g, conReferencia = true) => opcionesAUnArticulo(carrito(t, g), PROMOS,
+  { hoy: HOY, preciosReferencia: conReferencia ? REFERENCIA : {} })
+  .map((o) => `${Object.keys(o.agregar)[0] === T ? 'tenis' : 'gorra'}→${o.comboId}→${o.total / 100}`);
+
+test('a un artículo: con 1 tenis, una gorra (199.900) o otro par (299.900), las dos', () => {
+  assert.deepEqual(opciones(1, 0), ['gorra→combo-1→199900', 'tenis→combo-2→299900']);
+});
+
+test('a un artículo: con 1 gorra, un par de tenis lleva a 199.900', () => {
+  assert.deepEqual(opciones(0, 1), ['tenis→combo-1→199900']);
+});
+
+test('a un artículo: sin precio de referencia del tenis, con 1 gorra no se inventa el precio', () => {
+  assert.deepEqual(opciones(0, 1, false), []);
+});
+
+test('a un artículo: con 2 tenis (Promo 2 tenis), una gorra gratis (339.800) o un par más (419.900)', () => {
+  assert.deepEqual(opciones(2, 0), ['gorra→combo-3→339800', 'tenis→combo-4→419900']);
+});
+
+test('a un artículo: con 1 tenis + 1 gorra, solo otro par mejora (2 tenis + gorra gratis)', () => {
+  assert.deepEqual(opciones(1, 1), ['tenis→combo-3→339800']);
+});
+
+test('a un artículo: con 3 tenis ningún artículo solo mejora el ahorro', () => {
+  assert.deepEqual(opciones(3, 0), []);
 });

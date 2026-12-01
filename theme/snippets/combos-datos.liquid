@@ -85,6 +85,10 @@
       { "titulo": {{ d.title | json }}, "monto": {{ d.total_allocated_amount }} }{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ],
+  "precios": {
+    "tenis-en-combo": {{ collections['tenis-en-combo'].products.first.price | default: 'null' }},
+    "gorras-en-combo": {{ collections['gorras-en-combo'].products.first.price | default: 'null' }}
+  },
   "textos": {
     "par_uno": {{ 'combos.par_uno' | t | json }},
     "par_otros": {{ 'combos.par_otros' | t | json }},
@@ -92,7 +96,9 @@
     "gorra_otros": {{ 'combos.gorra_otros' | t | json }},
     "arma": {{ 'combos.arma' | t | json }},
     "agrega": {{ 'combos.agrega' | t | json }},
-    "agrega_doble": {{ 'combos.agrega_doble' | t | json }},
+    "opcion": {{ 'combos.opcion' | t | json }},
+    "opcion_repite": {{ 'combos.opcion_repite' | t | json }},
+    "opcion_union": {{ 'combos.opcion_union' | t | json }},
     "activo": {{ 'combos.activo' | t | json }},
     "mejor": {{ 'combos.mejor' | t | json }},
     "elegido": {{ 'combos.elegido' | t | json }},

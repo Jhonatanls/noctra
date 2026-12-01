@@ -196,6 +196,41 @@ export function siguientePaso(lineas, combos, opciones = {}) {
 }
 
 /**
+ * Todas las promociones que se activan (o mejoran el ahorro) agregando UN solo artículo de algún
+ * grupo. Sirve para avisar de cada promoción a la que el carrito está a un artículo, y de las dos
+ * cuando dos promociones distintas quedan a la misma distancia (p. ej. con 1 par: una gorra o otro par).
+ * El artículo hipotético toma el mayor precio de su grupo en el carrito o `preciosReferencia[grupo]`.
+ * @returns {Array<{ agregar: Record<string, number>, comboId: string, nombre: string, usos: number,
+ *                   ahorroTotal: number, ahorroExtra: number, total: number }>} de menor a mayor total
+ */
+export function opcionesAUnArticulo(lineas, combos, opciones = {}) {
+  const hoy = hoyColombia(opciones);
+  const referencia = opciones.preciosReferencia ?? {};
+  const base = evaluarCarrito(lineas, combos, { hoy });
+  const grupos = [...new Set(combos.filter((c) => comboVigente(c, hoy)).flatMap((c) => [c.compra.grupo, c.lleva.grupo]))];
+  const precio = (g) => {
+    const precios = lineas.filter((l) => l.grupo === g).map((l) => l.precio);
+    return precios.length ? Math.max(...precios) : referencia[g];
+  };
+
+  const porCombo = new Map();
+  for (const grupo of grupos) {
+    const p = precio(grupo);
+    if (!Number.isInteger(p)) continue;
+    const r = evaluarCarrito([...lineas, { id: 'hipotetica', precio: p, cantidad: 1, grupo }], combos, { hoy });
+    const ahorroExtra = r.descuentoTotal - base.descuentoTotal;
+    if (ahorroExtra <= 0 || !r.aplicaciones.length) continue;
+    const opcion = {
+      agregar: { [grupo]: 1 }, comboId: r.aplicaciones[0].comboId, nombre: r.aplicaciones[0].nombre,
+      usos: r.aplicaciones.length, ahorroTotal: r.descuentoTotal, ahorroExtra, total: r.total,
+    };
+    const previa = porCombo.get(opcion.comboId);
+    if (!previa || opcion.ahorroExtra > previa.ahorroExtra) porCombo.set(opcion.comboId, opcion);
+  }
+  return [...porCombo.values()].sort((a, b) => a.total - b.total);
+}
+
+/**
  * Estado de cada combo vigente para armar mensajes del carrito.
  * Cada elemento de `combos`:
  *   { comboId, nombre, califica, aplicado, faltan: { compra, lleva, total, grupoCompra, grupoLleva },

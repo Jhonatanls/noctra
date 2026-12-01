@@ -15,7 +15,11 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
 - Eslogan exactamente "Nocturnos por Naturaleza.", más grande y en blanco en la portada y el pie.
 - Barra: "Promociones desde $199.900".
 - "Conoce la historia" solo aparece si existe la página quienes-somos (antes llevaba a "no encontramos esta página").
-- El aviso "Agregado al carrito" muestra la promoción: con 1 gorra, "Agrega 1 par de tenis y llévate los dos por $199.900."; con 1 tenis, la opción con gorra ($199.900) y con otro par ($299.900).
+- Se avisa de cada promoción a la que el carrito está a un artículo, y de todas cuando hay varias a la misma distancia (función `opcionesAUnArticulo` del motor, con precios reales de referencia de las colecciones). Va en la ficha, en el carrito y destacado en el aviso "Agregado al carrito". Ejemplos:
+  - 1 gorra: "Agrega 1 par de tenis y llévate los dos por $199.900."
+  - 1 tenis: "Agrega 1 gorra y llévate los dos por $199.900, o agrega 1 par de tenis y llévate los dos pares por $299.900."
+  - 2 tenis: "Promo 2 tenis aplicada: ahorras $39.900. Agrega 1 gorra y llévate los dos pares y la gorra por $339.800, o agrega 1 par de tenis y llévate los tres pares por $419.900."
+- Ya están creadas por el equipo la página Quiénes somos y los menús (principal y pie) con Quiénes somos y Promociones.
 
 ## Sigue (P0, en orden)
 

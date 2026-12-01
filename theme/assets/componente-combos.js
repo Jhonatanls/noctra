@@ -47,8 +47,26 @@ class MensajesCombos extends HTMLElement {
     return Object.entries(agregar).map(([grupo, n]) => this.unidades(grupo, n)).join(' y ');
   }
 
+  /** "Agrega 1 gorra y …, o agrega 1 par de tenis y …": una frase por cada promoción a un artículo. */
+  textoOpciones(opciones, porId, real) {
+    const t = this.datos.textos;
+    const partes = opciones.map((o) => {
+      const faltan = this.textoAgregar(o.agregar);
+      if (real && o.comboId === real.combo.id) {
+        return rellenar(t.opcion_repite, { faltan, combo: o.nombre, veces: o.usos, ahorro: formatoPesos(o.ahorroTotal) });
+      }
+      return rellenar(t.opcion, { faltan, beneficio: porId.get(o.comboId)?.beneficio ?? '' });
+    });
+    const frase = partes.join(t.opcion_union);
+    return frase.charAt(0).toUpperCase() + frase.slice(1) + '.';
+  }
+
   pintar() {
     const { lineas, combos, descuentos, hoy, textos: t, pagina } = this.datos;
+    const preciosReferencia = Object.fromEntries(Object.entries(this.datos.precios ?? {}).filter(([, v]) => Number.isInteger(v)));
+    const unArticulo = typeof this.motor.opcionesAUnArticulo === 'function' && t.opcion
+      ? this.motor.opcionesAUnArticulo(lineas, combos.filter((c) => c.activo !== false), { hoy, preciosReferencia })
+      : [];
     const contexto = this.dataset.contexto || 'carrito';
     const estado = this.motor.estadoCombos(lineas, combos, { hoy });
     const porId = new Map(combos.map((c) => [c.id, c]));
@@ -66,9 +84,11 @@ class MensajesCombos extends HTMLElement {
     if (real) {
       textoActivo = rellenar(t.activo, { combo: real.combo.nombre, ahorro: formatoPesos(real.monto) });
       let texto = textoActivo;
-      // Lo mínimo que conviene agregar: pasar a un combo mejor o repetir el actual (hasta su tope)
-      const paso = this.motor.siguientePaso(lineas, combos, { hoy });
-      if (paso && paso.ahorroTotal > real.monto) {
+      // Cada promoción a la que el carrito está a un artículo; si no hay, lo mínimo que conviene agregar
+      const paso = unArticulo.length ? null : this.motor.siguientePaso(lineas, combos, { hoy });
+      if (unArticulo.length) {
+        texto += ' ' + this.textoOpciones(unArticulo, porId, real);
+      } else if (paso && paso.ahorroTotal > real.monto) {
         const valores = { faltan: this.textoAgregar(paso.agregar), combo: paso.nombre, ahorro: formatoPesos(paso.ahorroTotal), veces: paso.usos };
         texto += ' ' + rellenar(paso.comboId === real.combo.id ? t.repite : t.mejor, valores);
       }
@@ -96,23 +116,15 @@ class MensajesCombos extends HTMLElement {
       const candidatos = estado.combos
         .filter((e) => !e.califica && e.faltan.total > 0 && e.faltan.total < requerido(e.comboId))
         .sort((a, b) => Number(b.elegirLleva) - Number(a.elegirLleva) || a.faltan.total - b.faltan.total);
-      if (candidatos.length) {
+      if (unArticulo.length) {
+        // A un artículo de una o varias promociones: se avisa de todas
+        destacar = true;
+        mensajes.push(this.textoOpciones(unArticulo, porId, null));
+      } else if (candidatos.length) {
         const c = candidatos[0];
         const combo = porId.get(c.comboId);
-        const faltan = this.textoFaltan(c.faltan);
         destacar = true;
-        // Si otra promoción también se activa con 1 sola unidad de otra cosa, se ofrecen las dos
-        // (p. ej. con 1 par: "Agrega 1 gorra y … , o agrega 1 par de tenis y …")
-        const otro = candidatos.find((e) => e.comboId !== c.comboId && e.faltan.total === c.faltan.total
-          && c.faltan.total === 1 && this.textoFaltan(e.faltan) !== faltan);
-        if (otro && t.agrega_doble) {
-          const combo2 = porId.get(otro.comboId);
-          mensajes.push(rellenar(t.agrega_doble, {
-            faltan, beneficio: combo.beneficio, faltan2: this.textoFaltan(otro.faltan), beneficio2: combo2.beneficio,
-          }));
-        } else {
-          mensajes.push(rellenar(t.agrega, { faltan, combo: combo.nombre, beneficio: combo.beneficio }));
-        }
+        mensajes.push(rellenar(t.agrega, { faltan: this.textoFaltan(c.faltan), combo: combo.nombre, beneficio: combo.beneficio }));
       } else if (contexto === 'ficha' && !pagina.premium) {
         const vigentes = combos.filter((c) => c.activo !== false);
         vigentes.sort((a, b) => (a.compra.cantidad + a.lleva.cantidad) - (b.compra.cantidad + b.lleva.cantidad));

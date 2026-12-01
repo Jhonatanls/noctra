@@ -50,7 +50,9 @@
     "regalo_error": "No pudimos agregar la gorra. Inténtalo de nuevo.",
     "regalo_vacio": "Hoy no hay gorras en promoción disponibles. Escríbenos por WhatsApp y te ayudamos a elegir otra opción.",
     "whatsapp_linea": "Promoción aplicada: {{ detalle }} por {{ precio }} (ahorro {{ ahorro }})",
-    "agrega_doble": "Agrega {faltan} y {beneficio}, o agrega {faltan2} y {beneficio2}."
+    "opcion": "agrega {faltan} y {beneficio}",
+    "opcion_repite": "agrega {faltan} y la {combo} se aplica {veces} veces (ahorras {ahorro})",
+    "opcion_union": ", o "
   },
   "flyer": {
     "cerrar": "Cerrar promociones",
