@@ -29,7 +29,7 @@ Los productos **no se programan**: se cargan en el admin de Shopify y el tema lo
    - **Plantilla de la ficha (solo gorras):** en la ficha de cada gorra, en **Plantilla de tema**, elige `gorra`. Esa plantilla no muestra selector de talla ni guía de tallas, muestra el selector de **Color** y el texto "Ajustable" (se cambia en el editor del tema: Productos → plantilla `gorra` → bloque "Texto"). Los tenis dejan la plantilla `Producto predeterminado`.
 8. **Organización del producto**:
    - **Tipo de producto**: `Tenis` o `Gorras` (alimenta las colecciones automáticas).
-   - **Etiquetas**: `grupo-tenis` o `grupo-gorras` y `combo` si participa en combos (la etiqueta `combo` más el tipo de producto lo meten en "Tenis en combo" o "Gorras en combo", que es lo que decide el descuento; las etiquetas `grupo-*` ya no deciden el combo, ver SPEC-005). **Los productos Noctra Premium nunca llevan la etiqueta `combo`.** La etiqueta `nuevo` ya no se usa: el sello "Nuevo" sale solo durante 7 días desde que se publica el producto.
+   - **Etiquetas**: `grupo-tenis` o `grupo-gorras`. Todo tenis y toda gorra entra solo en las promociones (colecciones "Tenis en promoción" y "Gorras en promoción", ver `docs/operaciones/lanzamiento.md`), salvo los que llevan la etiqueta **`sin-promo`**. **Los productos Noctra Premium siempre llevan `sin-promo`.** La tienda les muestra "No aplica en promociones". La etiqueta `nuevo` ya no se usa: el sello "Nuevo" sale solo durante 7 días desde que se publica el producto.
    - **Metacampos** (sección "Metafields" del producto): **Género** (Hombre, Mujer, o los dos si es unisex) y **Gama** (`Noctra Premium` solo si lo es; si no, vacío). Género es obligatorio en todos los productos, o no aparecerán al filtrar por género. Cómo se crean: `docs/operaciones/filtros-y-metacampos.md`.
 9. **Publicación**: marca los canales Tienda online y Facebook e Instagram (para el catálogo de redes y WhatsApp).
 10. **SEO** (abajo): título y descripción cortos para Google.
@@ -52,7 +52,7 @@ El precio individual de cada producto se pone en su ficha. Los combos no se carg
 
 - [ ] Fotos propias, sin logos ni marcas de terceros.
 - [ ] Todas las tallas con su cantidad y SKU.
-- [ ] Etiqueta `grupo-tenis` o `grupo-gorras` (y `combo` solo si no es Noctra Premium).
+- [ ] Etiqueta `grupo-tenis` o `grupo-gorras` (y `sin-promo` si es Noctra Premium o no participa en promociones).
 - [ ] Género lleno; Gama = `Noctra Premium` solo si lo es.
 - [ ] Gorras sin opción "Talla" y con la plantilla de tema `gorra`.
 - [ ] Con varios colores (cuando se apruebe la galería por color): Multimedia en bloques por color y cada variante con la primera foto de su color.

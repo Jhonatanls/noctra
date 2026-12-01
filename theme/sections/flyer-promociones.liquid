@@ -37,6 +37,9 @@
             </li>
           {%- endfor -%}
         </ul>
+        {%- if section.settings.aviso_premium and settings.gama_premium_valor != blank -%}
+          <p class="flyer__condiciones">{{ 'flyer.premium' | t: gama: settings.gama_premium_valor }}</p>
+        {%- endif -%}
         {%- if section.settings.condiciones != blank -%}
           <p class="flyer__condiciones">{{ section.settings.condiciones | escape }}</p>
         {%- endif -%}
@@ -60,6 +63,7 @@
     { "type": "checkbox", "id": "activo", "label": "Mostrar el flyer", "default": true },
     { "type": "range", "id": "horas", "label": "Horas antes de volver a abrirse solo", "min": 6, "max": 168, "step": 6, "unit": "h", "default": 24 },
     { "type": "text", "id": "titulo", "label": "Título", "default": "Promociones" },
+    { "type": "checkbox", "id": "aviso_premium", "label": "Avisar que los modelos de gama alta no participan", "default": true, "info": "Usa el valor de Gama de Ajustes del tema (por ejemplo, Noctra Premium)." },
     { "type": "textarea", "id": "condiciones", "label": "Condiciones", "info": "Opcional. Por ejemplo, vigencia o productos que no participan." },
     { "type": "image_picker", "id": "imagen", "label": "Imagen de fondo", "info": "Opcional. La versión sin texto del flyer. Se le pone un velo oscuro para que se lea." },
     { "type": "text", "id": "boton_texto", "label": "Texto del botón principal", "default": "Ver tenis" },

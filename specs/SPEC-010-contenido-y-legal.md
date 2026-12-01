@@ -22,6 +22,7 @@ Que la tienda inspire confianza: reglas claras de envío, cambios y garantía, y
 | Quiénes somos | El manifiesto "Del desvelo al legado." palabra por palabra (plantilla `page.quienes-somos`, sección `manifiesto`), sin mencionar marcas de terceros. Ver la sección "Quiénes somos" abajo |
 | Términos y condiciones | Incluye términos de cada combo y promoción vigente |
 | Política de tratamiento de datos | Ley 1581 de 2012: responsable, finalidades, derechos, canal de consultas |
+| Contacto (1 dic 2026, pedido del equipo para el lanzamiento) | WhatsApp, correo, horario, ciudad, formulario nativo con autorización de datos no marcada y datos del responsable (art. 50 Ley 1480). Plantilla `page.contacto`, sección `pagina-contacto`. Los datos personales van en Configuración del tema → Contacto, nunca en el código (repositorio público) |
 
 - Registro de clientes (RF-29) con casilla de autorización de tratamiento de datos no marcada por defecto.
 - Datos del responsable (razón social, NIT, dirección, correo) en el pie, cuando el equipo los tenga.

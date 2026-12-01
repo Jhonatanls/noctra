@@ -1,0 +1,107 @@
+{{ 'componente-contacto.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Página de contacto (SPEC-010). Canales (WhatsApp, correo, horario, ciudad), formulario nativo de
+  Shopify (los mensajes llegan al correo de la tienda) y datos del responsable (Ley 1480 de 2011, art. 50).
+  Los datos del responsable se llenan en Configuración del tema → Contacto: no van en el código
+  porque el repositorio es público.
+{%- endcomment -%}
+{%- liquid
+  assign numero_whatsapp = settings.whatsapp_numero | remove: '+' | remove: ' ' | remove: '-'
+  assign correo = settings.contacto_correo | default: shop.email
+  assign id_formulario = 'contacto-' | append: section.id
+-%}
+<section class="seccion">
+  <div class="contenedor contacto">
+    <div class="contenido-pagina">
+      <h1>{{ page.title | default: 'Contacto' }}</h1>
+      {%- if page.content != blank -%}
+        <div class="contenido-pagina__texto">{{ page.content }}</div>
+      {%- else -%}
+        <p class="contenido-pagina__texto">{{ 'contacto.intro' | t }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="contacto__rejilla">
+      <div class="contacto__canales">
+        {%- if numero_whatsapp != blank -%}
+          <a class="boton" href="https://wa.me/{{ numero_whatsapp }}?text={{ settings.whatsapp_mensaje | url_encode }}" target="_blank" rel="noopener">
+            {% render 'icono', nombre: 'whatsapp' %}{{ 'contacto.whatsapp' | t }}
+          </a>
+          {% render 'aviso-datos-whatsapp' %}
+        {%- endif -%}
+        <dl class="contacto__datos">
+          {%- if correo != blank -%}
+            <div><dt>{{ 'contacto.correo' | t }}</dt><dd><a href="mailto:{{ correo }}">{{ correo }}</a></dd></div>
+          {%- endif -%}
+          {%- if settings.contacto_horario != blank -%}
+            <div><dt>{{ 'contacto.horario' | t }}</dt><dd>{{ settings.contacto_horario | escape }}</dd></div>
+          {%- endif -%}
+          {%- if settings.contacto_ciudad != blank -%}
+            <div><dt>{{ 'contacto.ciudad' | t }}</dt><dd>{{ settings.contacto_ciudad | escape }}</dd></div>
+          {%- endif -%}
+        </dl>
+      </div>
+
+      <div class="contacto__formulario marco">
+        <h2 class="contacto__subtitulo">{{ 'contacto.formulario_titulo' | t }}</h2>
+        {%- form 'contact', id: id_formulario -%}
+          {%- if form.posted_successfully? -%}
+            <p class="contacto__estado contacto__estado--exito" role="status" tabindex="-1" autofocus>{{ 'contacto.enviado' | t }}</p>
+          {%- elsif form.errors -%}
+            <div class="contacto__estado contacto__estado--error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="campo">
+            <label for="{{ id_formulario }}-nombre">{{ 'contacto.nombre' | t }}</label>
+            <input id="{{ id_formulario }}-nombre" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}" required>
+          </div>
+          <div class="campo">
+            <label for="{{ id_formulario }}-correo">{{ 'contacto.correo' | t }}</label>
+            <input id="{{ id_formulario }}-correo" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email }}" required>
+          </div>
+          <div class="campo">
+            <label for="{{ id_formulario }}-celular">{{ 'contacto.celular' | t }}</label>
+            <input id="{{ id_formulario }}-celular" type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" value="{{ form.phone }}">
+          </div>
+          <div class="campo">
+            <label for="{{ id_formulario }}-mensaje">{{ 'contacto.mensaje' | t }}</label>
+            <textarea id="{{ id_formulario }}-mensaje" name="contact[body]" rows="5" required>{{ form.body }}</textarea>
+          </div>
+          <div class="campo campo--casilla">
+            <input id="{{ id_formulario }}-datos" type="checkbox" name="contact[Autoriza tratamiento de datos]" value="Sí" required>
+            <label for="{{ id_formulario }}-datos">
+              {{ 'contacto.autorizacion' | t }}
+              {% if shop.privacy_policy %}<a href="{{ shop.privacy_policy.url }}">{{ 'contacto.politica' | t }}</a>{% else %}{{ 'contacto.politica' | t }}{% endif %}.
+            </label>
+          </div>
+          <button type="submit" class="boton">{{ 'contacto.enviar' | t }}</button>
+        {%- endform -%}
+      </div>
+    </div>
+
+    {%- if settings.responsable_nombre != blank -%}
+      <div class="contacto__responsable">
+        <h2 class="contacto__subtitulo">{{ 'contacto.responsable_titulo' | t }}</h2>
+        <dl class="contacto__datos">
+          <div><dt>{{ 'contacto.marca' | t }}</dt><dd>{{ settings.nombre_marca | default: shop.name }}</dd></div>
+          <div><dt>{{ 'contacto.responsable' | t }}</dt><dd>{{ settings.responsable_nombre | escape }}</dd></div>
+          {%- if settings.responsable_documento != blank -%}
+            <div><dt>{{ 'contacto.documento' | t }}</dt><dd>{{ settings.responsable_documento | escape }}</dd></div>
+          {%- endif -%}
+          {%- if settings.responsable_direccion != blank -%}
+            <div><dt>{{ 'contacto.direccion' | t }}</dt><dd>{{ settings.responsable_direccion | escape }}</dd></div>
+          {%- endif -%}
+        </dl>
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="aviso-editor">Faltan los datos del responsable (nombre, cédula o NIT y dirección). Llénalos en Configuración del tema → Contacto.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contacto",
+  "settings": []
+}
+{% endschema %}

@@ -213,6 +213,7 @@
               <span class="oculto-visual">Antes </span><span data-precio-anterior-valor>{{ variante.compare_at_price | money }}</span>
             </s>
           </p>
+          {% render 'aviso-sin-promo', producto: product %}
           {%- if cart.taxes_included -%}
             <p class="nota-legal">IVA incluido.</p>
           {%- endif -%}

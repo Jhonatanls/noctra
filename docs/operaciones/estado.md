@@ -21,6 +21,30 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
   - 2 tenis: "Promo 2 tenis aplicada: ahorras $39.900. Agrega 1 gorra y llévate los dos pares y la gorra por $339.800, o agrega 1 par de tenis y llévate los tres pares por $419.900."
 - Ya están creadas por el equipo la página Quiénes somos y los menús (principal y pie) con Quiénes somos y Promociones.
 
+## Noctra Premium y políticas (PR fix/premium-y-politicas)
+
+- Los productos con Gama = Noctra Premium o con la etiqueta `sin-promo` dicen que no participan en las promociones:
+  - en la tarjeta y en el carrito: "No aplica en promociones";
+  - junto al precio de la ficha: "Los modelos Noctra Premium no participan en las promociones: se venden a su precio.";
+  - en el flyer, debajo de los precios (se puede apagar en el editor).
+- Los Noctra Premium deben llevar la etiqueta `sin-promo`, que es lo que los saca del descuento. Las guías `cargar-productos.md` y `lanzamiento.md` ya lo dicen (antes hablaban de la etiqueta `combo`).
+- Las páginas de políticas (`/policies/*`) se ordenan como la guía de tallas:
+  - mismo contenedor y ancho de texto, título a la izquierda;
+  - cada apartado ("Cambio de talla.", "Derecho de retracto.", …) con espacio antes y su título en una línea aparte;
+  - tablas con el estilo de la guía de tallas.
+- **El texto de las políticas en la tienda de desarrollo todavía tiene [PENDIENTE: …]** (días de cambio, número de WhatsApp, correo, NIT, transportadora). Lo llena el equipo en Configuración → Políticas.
+  - La política de envío dice "El costo del envío se calcula en el checkout. Los pedidos desde $150.000 tienen envío gratis", y eso choca con el envío coordinado por WhatsApp de `lanzamiento.md`.
+  - La de reembolso habla de "combo". Conviene decir "promoción".
+
+## Página de contacto (mismo PR)
+
+- Plantilla `page.contacto`:
+  - botón de WhatsApp, correo, horario (lunes a domingo, 10 a. m. a 8 p. m.) y ciudad (Pereira, Risaralda);
+  - formulario nativo de Shopify con casilla de autorización de datos sin marcar;
+  - bloque "Datos del responsable".
+- El pie enlaza la página cuando existe con el identificador `contacto`.
+- El correo, el nombre y la cédula del responsable **no van en el repositorio (es público)**: el equipo los escribe en Configuración del tema → Contacto. Si el correo queda vacío, se usa el de la tienda.
+
 ## Sigue (P0, en orden)
 
 1. ~~Promociones~~ (hecho: 4 promociones en Ajustes del tema > Combos, textos sin nombres propios, 57 pruebas en verde).

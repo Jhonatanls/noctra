@@ -53,6 +53,18 @@
 .ficha__desplegable summary { min-height: var(--tactil-min); display: flex; align-items: center; cursor: pointer; }
 .ficha__desplegable-contenido { padding-block-end: var(--espacio-4); color: var(--color-texto-2); }
 
+/* Aviso de modelo fuera de promociones (Noctra Premium o etiqueta sin-promo), junto al precio */
+.aviso-sin-promo {
+  margin: var(--espacio-3) 0 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  font-size: var(--texto-s);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: var(--borde-fino) solid var(--color-oro-suave);
+  border-inline-start: var(--anillo-foco) solid var(--color-oro);
+  border-radius: var(--radio-m);
+}
+
 /* Guía de tallas */
 .guia-tallas { display: grid; gap: var(--espacio-4); }
 .guia-tallas__clave {

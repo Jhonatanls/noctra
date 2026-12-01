@@ -5,7 +5,7 @@ Para el equipo. Todo lo que se hace en el admin de Shopify, en GitHub o con un p
 - Si un menú de Shopify tiene otro nombre en pantalla, búscalo con la lupa del admin.
 - Lo que Claude no hace: configurar medios de pago, publicar el tema ni empujar a `test` o `prod`.
 
-**Antes de todo:** unir el PR #23 a `dev`. Trae el eslogan, "Quiénes somos", las promociones, el flyer y el envío por WhatsApp. Al unir se despliega solo a la tienda de desarrollo: revisa ahí el inicio en el celular antes de seguir.
+**Antes de todo:** unir el PR #26 a `dev` (aviso de Noctra Premium, políticas ordenadas y página de contacto). Al unir se despliega solo a la tienda de desarrollo: revisa ahí el inicio en el celular antes de seguir.
 
 ---
 
@@ -32,7 +32,7 @@ Detalle completo: `docs/operaciones/ramas-y-despliegue.md`. Para el lanzamiento:
 
 ### 2.1 Crear las ramas desde `dev`
 
-Con el PR #23 ya unido, en una terminal del equipo:
+Con el PR #26 ya unido, en una terminal del equipo:
 
 ```bash
 git checkout dev && git pull
@@ -94,7 +94,8 @@ Guía de carga: `docs/operaciones/cargar-productos.md`.
 | Tenis en promoción | `tenis-en-combo` | Tipo de producto es igual a Tenis **y** Etiqueta no incluye `sin-promo` |
 | Gorras en promoción | `gorras-en-combo` | Tipo de producto es igual a Gorras **y** Etiqueta no incluye `sin-promo` |
 
-- **Productos que no entran en promoción:** llevan la etiqueta `sin-promo`.
+- **Productos que no entran en promoción:** llevan la etiqueta `sin-promo`. **Todos los Noctra Premium la llevan** (además de Gama = `Noctra Premium`); si no, el descuento se les aplicaría en el checkout aunque la tienda diga que no participan.
+- **Aviso en la tienda:** los productos con Gama = `Noctra Premium` o con la etiqueta `sin-promo` muestran "No aplica en promociones" en la tarjeta y en el carrito, y junto al precio de la ficha "Los modelos Noctra Premium no participan en las promociones: se venden a su precio." El flyer también lo dice (se apaga en el editor: Encabezado → Flyer de promociones → "Avisar que los modelos de gama alta no participan").
 - **Filtros de talla y orden por precio:** `docs/operaciones/filtros-y-metacampos.md` (app Search & Discovery).
 
 Comprueba: `/collections/tenis` muestra todos los tenis y deja filtrar por talla y ordenar por precio.
@@ -190,6 +191,11 @@ El pie de la tienda las enlaza solas, junto con la guía de tallas y WhatsApp. `
    - **Promociones** → dirección web `/#promociones` (abre el flyer desde cualquier página);
    - Quiénes somos → página.
 4. **Menú del pie:** Guía de tallas, Quiénes somos, Promociones (`/#promociones`).
+5. **Contacto:**
+   - Tienda online → Páginas → Agregar página. Título "Contacto", identificador `contacto`, plantilla `contacto`. El pie la enlaza sola.
+   - Personalizar → Configuración del tema → **Contacto**: correo de atención, horario, ciudad y **datos del responsable** (nombre, cédula o NIT y, cuando la tengan, dirección para notificaciones). La ley los exige a quien vende en línea (Ley 1480 de 2011, art. 50). No van en el código porque el repositorio es público.
+   - Los mensajes del formulario llegan al correo de la tienda (Configuración → General → Correo del remitente o de contacto).
+   - Pie de página → **Texto legal**: los mismos datos del responsable en una línea.
 
 ## 11. Logo, imagen para compartir y dominio
 

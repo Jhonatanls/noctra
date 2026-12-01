@@ -1,0 +1,31 @@
+{% doc %}
+  Aviso de que un producto no participa en las promociones, para evitar malentendidos en el checkout.
+  No participan los de gama alta (valor de Gama igual a settings.gama_premium_valor, p. ej. Noctra Premium)
+  ni los que llevan la etiqueta sin-promo (las colecciones de promoción los excluyen).
+  Si el producto sí participa, no imprime nada.
+  @param {product} producto - Producto a revisar
+  @param {string} [formato] - 'largo' (ficha, por defecto) o 'corto' (tarjeta y carrito)
+  @param {string} [clase] - Clase del párrafo (por defecto aviso-sin-promo)
+{% enddoc %}
+{%- liquid
+  assign gama = producto.metafields.custom.gama.value
+  assign es_gama_alta = false
+  if settings.gama_premium_valor != blank and gama == settings.gama_premium_valor
+    assign es_gama_alta = true
+  endif
+  assign sin_promo = es_gama_alta
+  if producto.tags contains 'sin-promo'
+    assign sin_promo = true
+  endif
+-%}
+{%- if sin_promo -%}
+  <p class="{{ clase | default: 'aviso-sin-promo' }}">
+    {%- if formato == 'corto' -%}
+      {{- 'combos.sin_combo_corto' | t -}}
+    {%- elsif es_gama_alta -%}
+      {{- 'combos.sin_combo_premium' | t: gama: gama -}}
+    {%- else -%}
+      {{- 'combos.sin_combo_ficha' | t -}}
+    {%- endif -%}
+  </p>
+{%- endif -%}
