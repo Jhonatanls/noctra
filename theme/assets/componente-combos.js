@@ -99,8 +99,20 @@ class MensajesCombos extends HTMLElement {
       if (candidatos.length) {
         const c = candidatos[0];
         const combo = porId.get(c.comboId);
+        const faltan = this.textoFaltan(c.faltan);
         destacar = true;
-        mensajes.push(rellenar(t.agrega, { faltan: this.textoFaltan(c.faltan), combo: combo.nombre, beneficio: combo.beneficio }));
+        // Si otra promoción también se activa con 1 sola unidad de otra cosa, se ofrecen las dos
+        // (p. ej. con 1 par: "Agrega 1 gorra y … , o agrega 1 par de tenis y …")
+        const otro = candidatos.find((e) => e.comboId !== c.comboId && e.faltan.total === c.faltan.total
+          && c.faltan.total === 1 && this.textoFaltan(e.faltan) !== faltan);
+        if (otro && t.agrega_doble) {
+          const combo2 = porId.get(otro.comboId);
+          mensajes.push(rellenar(t.agrega_doble, {
+            faltan, beneficio: combo.beneficio, faltan2: this.textoFaltan(otro.faltan), beneficio2: combo2.beneficio,
+          }));
+        } else {
+          mensajes.push(rellenar(t.agrega, { faltan, combo: combo.nombre, beneficio: combo.beneficio }));
+        }
       } else if (contexto === 'ficha' && !pagina.premium) {
         const vigentes = combos.filter((c) => c.activo !== false);
         vigentes.sort((a, b) => (a.compra.cantidad + a.lleva.cantidad) - (b.compra.cantidad + b.lleva.cantidad));
@@ -129,7 +141,10 @@ class MensajesCombos extends HTMLElement {
     const regalo = document.querySelector('[data-regalo]');
     if (regalo) regalo.hidden = !!(estado.aplicado && estado.aplicado.comboId !== regalo.dataset.regaloCombo);
 
-    this.dispatchEvent(new CustomEvent('combos:actualizado', { bubbles: true, detail: { activo: textoActivo } }));
+    this.dispatchEvent(new CustomEvent('combos:actualizado', {
+      bubbles: true,
+      detail: { activo: textoActivo, mensaje: destacar ? visibles[0] ?? '' : '' },
+    }));
   }
 }
 if (!customElements.get('mensajes-combos')) customElements.define('mensajes-combos', MensajesCombos);

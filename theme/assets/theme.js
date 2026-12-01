@@ -158,6 +158,27 @@ class FichaProducto extends HTMLElement {
     // No se cierra solo mientras el cliente lo está usando
     this.aviso.addEventListener('pointerenter', () => clearTimeout(this.esperaAviso));
     this.aviso.addEventListener('focusin', () => clearTimeout(this.esperaAviso));
+    // Al refrescar los mensajes de promoción después de agregar, el aviso muestra el principal
+    this.addEventListener('combos:actualizado', (evento) => {
+      if (!this.esperandoPromo || this.aviso.hidden) return;
+      this.esperandoPromo = false;
+      this.mostrarPromo(evento.detail?.mensaje || '');
+    });
+  }
+
+  mostrarPromo(texto) {
+    const promo = this.aviso.querySelector('[data-aviso-promo]');
+    if (!promo || !texto) return;
+    promo.textContent = texto;
+    promo.hidden = false;
+    const anuncio = this.querySelector('[data-aviso-anuncio]');
+    if (anuncio) {
+      anuncio.textContent = '';
+      requestAnimationFrame(() => { anuncio.textContent = texto; });
+    }
+    // Más tiempo para leer la promoción
+    clearTimeout(this.esperaAviso);
+    this.esperaAviso = setTimeout(() => this.cerrarAviso(false), 12000);
   }
 
   botonesCompra() {
@@ -202,6 +223,7 @@ class FichaProducto extends HTMLElement {
       const detalle = [variante, pesos(item.final_price)].filter(Boolean).join(' · ');
       this.mostrarAviso(textos.textoAgregado, item.product_title + (detalle ? ' — ' + detalle : ''), false);
       document.dispatchEvent(new CustomEvent('carrito:cambio'));
+      this.esperandoPromo = true;
       this.refrescarCombos();
     } else {
       this.mostrarAviso(error, '', true);
@@ -214,6 +236,8 @@ class FichaProducto extends HTMLElement {
     const parrafo = this.aviso.querySelector('[data-aviso-detalle]');
     parrafo.textContent = detalle;
     parrafo.hidden = !detalle;
+    const promo = this.aviso.querySelector('[data-aviso-promo]');
+    if (promo) { promo.textContent = ''; promo.hidden = true; }
     this.aviso.querySelector('[data-aviso-acciones]').hidden = esError;
     this.aviso.classList.toggle('aviso-carrito--error', esError);
     this.aviso.hidden = false;

@@ -9,8 +9,16 @@
     {%- if section.settings.texto != blank -%}
       <p class="historia-inicio__texto">{{ section.settings.texto | escape }}</p>
     {%- endif -%}
-    {%- if section.settings.boton_texto != blank -%}
-      <a class="boton boton--secundario" href="{{ section.settings.boton_enlace | default: '/pages/quienes-somos' }}">{{ section.settings.boton_texto }}</a>
+    {%- liquid
+      assign enlace = section.settings.boton_enlace
+      if enlace == blank and pages['quienes-somos'] != blank
+        assign enlace = pages['quienes-somos'].url
+      endif
+    -%}
+    {%- if section.settings.boton_texto != blank and enlace != blank -%}
+      <a class="boton boton--secundario" href="{{ enlace }}">{{ section.settings.boton_texto }}</a>
+    {%- elsif request.design_mode -%}
+      <p class="aviso-editor">El botón aparece cuando exista la página con el identificador quienes-somos (docs/operaciones/pagina-quienes-somos.md).</p>
     {%- endif -%}
   </div>
 </section>
@@ -26,7 +34,7 @@
       "default": "Nacidos del trasnocho en Pereira, la ciudad querendona, trasnochadora y morena. Somos un grupo de amigos que hizo su vida de noche y hoy la viste: tenis y gorras para resaltar sin hacer ruido. Del desvelo al legado."
     },
     { "type": "text", "id": "boton_texto", "label": "Texto del botón", "default": "Conoce la historia" },
-    { "type": "url", "id": "boton_enlace", "label": "Enlace del botón", "info": "Vacío lleva a /pages/quienes-somos." }
+    { "type": "url", "id": "boton_enlace", "label": "Enlace del botón", "info": "Vacío lleva a la página Quiénes somos (identificador quienes-somos). Si la página no existe, el botón no se muestra." }
   ],
   "presets": [{ "name": "Historia (corta)" }]
 }

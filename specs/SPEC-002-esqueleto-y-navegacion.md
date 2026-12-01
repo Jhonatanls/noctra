@@ -27,7 +27,7 @@ Al entrar se ve el isotipo pequeño arriba y el logotipo NOCTRA debajo. Al hacer
 1. El isotipo crece desde el 30 % hasta su tamaño final y baja al centro.
 2. El logotipo sube hasta quedar superpuesto sobre el isotipo, como en el logo completo. Desde el 30 nov 2026 las piezas son metálicas y el logotipo trae su propio filo negro, que lo "talla" sobre las líneas del isotipo; ya no se usa halo ni filo dorado por CSS.
 3. La animación termina al 80 % del recorrido (220 svh) y el logo completo queda quieto un momento antes de seguir a los combos.
-4. El ornamento dorado, el eslogan ("Nocturnos por naturaleza.", clave `marca.eslogan`) y el botón están siempre visibles abajo; la indicación "Desliza" desaparece al empezar.
+4. El ornamento dorado, el eslogan ("Nocturnos por Naturaleza.", clave `marca.eslogan`) y el botón están siempre visibles abajo; la indicación "Desliza" desaparece al empezar.
 
 Proporciones medidas sobre el logo completo nuevo (30 nov 2026): el logotipo mide 0,676 veces el alto final del isotipo y su centro queda 0,046 de ese alto por debajo del centro del isotipo (tokens `--logo-ancho-letras` y `--logo-baja-letras`). Como las piezas son metálicas, la portada es siempre una escena oscura, también en modo claro. Solo se animan `transform` (sin recalcular diseño), y el scroll se escucha solo mientras la portada está en pantalla.
 

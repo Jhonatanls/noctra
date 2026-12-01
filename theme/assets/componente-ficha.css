@@ -246,7 +246,18 @@ dialog.ficha__zoom {
 .aviso-carrito[hidden] { display: none; }
 .aviso-carrito__titulo { margin: 0; font-weight: var(--peso-medio); color: var(--color-oro); }
 .aviso-carrito__detalle { margin: var(--espacio-1) 0 0; font-size: var(--texto-s); color: var(--color-texto-2); }
-.aviso-carrito__detalle[hidden], .aviso-carrito__acciones[hidden] { display: none; }
+.aviso-carrito__detalle[hidden], .aviso-carrito__acciones[hidden], .aviso-carrito__promo[hidden] { display: none; }
+/* La promoción que se activa o lo que falta: lo más visible del aviso */
+.aviso-carrito__promo {
+  margin: var(--espacio-3) 0 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-inline-start: var(--borde-grueso) solid var(--color-oro);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-size: var(--texto-m);
+  font-weight: var(--peso-medio);
+  line-height: var(--interlineado-texto);
+}
 .aviso-carrito__acciones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espacio-3); }
 .aviso-carrito__acciones .boton { min-block-size: var(--tactil-min); }
 .aviso-carrito--error { border-color: var(--color-error); }

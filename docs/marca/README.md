@@ -35,7 +35,7 @@ Cómo se usan en la web:
 
 ## Eslogan
 
-**Nocturnos por naturaleza.** (desde el 22 nov 2026). Va con mayúscula inicial y punto final; en la fuente de marca puede ir en mayúsculas. Siempre va separado del logo, nunca pegado debajo como si fuera parte de él. "Nocturnal by Nature." solo se usa en contextos internacionales, nunca en la web.
+**Nocturnos por Naturaleza.** (desde el 22 nov 2026). Se escribe exactamente "Nocturnos por Naturaleza." (N mayúscula en Naturaleza, decisión del equipo del 1 dic 2026) y con punto final; en la fuente de marca puede ir en mayúsculas. Siempre va separado del logo, nunca pegado debajo como si fuera parte de él. "Nocturnal by Nature." solo se usa en contextos internacionales, nunca en la web.
 
 ## Reglas
 

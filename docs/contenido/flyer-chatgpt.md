@@ -61,7 +61,7 @@ El tema le pone un velo oscuro para que los precios se lean.
 | 2 pares + 1 gorra | $339.800 |
 | 3 pares | $419.900 |
 
-   - Cierre opcional: **Nocturnos por naturaleza.** (con punto final, mayúscula solo al inicio).
+   - Cierre opcional: **Nocturnos por Naturaleza.** (así: N mayúscula en Naturaleza y punto final).
    - Una línea de contacto: "Pide por WhatsApp 315 189 7572".
 3. Antes de publicar, revisa número por número contra esta tabla y contra los descuentos del admin.
 

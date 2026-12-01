@@ -5,14 +5,22 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
 ## Terminado
 
 - [x] Logo nuevo metálico, portada animada, favicon y piezas para redes (PR #22, unido).
-- [x] Eslogan "Nocturnos por naturaleza." en la portada y el pie, con la clave `marca.eslogan` (PR #23).
+- [x] Eslogan "Nocturnos por Naturaleza." en la portada y el pie, con la clave `marca.eslogan` (PR #23).
 - [x] Página "Quiénes somos" con el manifiesto y bloque corto en el inicio (PR #23, P1 adelantado).
 - [x] Precios definitivos en CLAUDE.md y número de WhatsApp (573151897572) como valor por defecto del tema.
+
+## Ajustes del 1 dic (PR fix/mvp-ajustes)
+
+- El despliegue del PR #23 a la tienda de desarrollo falló: el ajuste "horas" del flyer tenía 168 pasos y Shopify admite máximo 101. Por eso la barra seguía con "Combos desde $350.000" y el flyer no aparecía. Corregido (6 a 168 h de 6 en 6) y revisados todos los rangos del tema.
+- Eslogan exactamente "Nocturnos por Naturaleza.", más grande y en blanco en la portada y el pie.
+- Barra: "Promociones desde $199.900".
+- "Conoce la historia" solo aparece si existe la página quienes-somos (antes llevaba a "no encontramos esta página").
+- El aviso "Agregado al carrito" muestra la promoción: con 1 gorra, "Agrega 1 par de tenis y llévate los dos por $199.900."; con 1 tenis, la opción con gorra ($199.900) y con otro par ($299.900).
 
 ## Sigue (P0, en orden)
 
 1. ~~Promociones~~ (hecho: 4 promociones en Ajustes del tema > Combos, textos sin nombres propios, 57 pruebas en verde).
-2. ~~Flyer~~ (hecho: diálogo con los 6 precios, se abre solo en el inicio, no vuelve en 24 h, el menú lo abre con /#promociones; sin combos en el inicio; barra "Promociones desde $169.900"; 18 comprobaciones en navegador local).
+2. ~~Flyer~~ (hecho: diálogo con los 6 precios, se abre solo en el inicio, no vuelve en 24 h, el menú lo abre con /#promociones; sin combos en el inicio; barra "Promociones desde $199.900"; 18 comprobaciones en navegador local).
 3. ~~Envío por WhatsApp~~ (hecho: la línea va en la ficha, el carrito y el pie; el pie enlaza a las políticas, la guía de tallas y WhatsApp).
 4. ~~Guía de lanzamiento~~ (hecho: `docs/operaciones/lanzamiento.md` con tienda real, ramas `test` y `prod`, temas, productos, 4 descuentos, flyer, envío, WhatsApp, correo de confirmación, políticas, menús, dominio, prueba final y quitar la contraseña; guía del flyer en `docs/contenido/flyer-chatgpt.md`).
 
