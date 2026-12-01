@@ -61,6 +61,24 @@ class MensajesCombos extends HTMLElement {
     return frase.charAt(0).toUpperCase() + frase.slice(1) + '.';
   }
 
+  /**
+   * Resultado del motor si se agregan unidades hipotéticas ({ grupo: unidades }). El precio de cada unidad es
+   * el más alto de ese grupo en el carrito o, si no hay, el de referencia de la colección. Sin precio: null.
+   */
+  conAgregado(agregar) {
+    const { lineas, combos, hoy } = this.datos;
+    const referencia = this.datos.precios ?? {};
+    const extra = [];
+    for (const [grupo, n] of Object.entries(agregar)) {
+      if (!n) continue;
+      const precios = lineas.filter((l) => l.grupo === grupo).map((l) => l.precio);
+      const precio = precios.length ? Math.max(...precios) : referencia[grupo];
+      if (!Number.isInteger(precio)) return null;
+      extra.push({ id: `hipotetico-${grupo}`, precio, cantidad: n, grupo });
+    }
+    return this.motor.evaluarCarrito([...lineas, ...extra], combos.filter((c) => c.activo !== false), { hoy });
+  }
+
   pintar() {
     const { lineas, combos, descuentos, hoy, textos: t, pagina } = this.datos;
     const preciosReferencia = Object.fromEntries(Object.entries(this.datos.precios ?? {}).filter(([, v]) => Number.isInteger(v)));
@@ -84,13 +102,15 @@ class MensajesCombos extends HTMLElement {
     if (real) {
       textoActivo = rellenar(t.activo, { combo: real.combo.nombre, ahorro: formatoPesos(real.monto) });
       let texto = textoActivo;
-      // Cada promoción a la que el carrito está a un artículo; si no hay, lo mínimo que conviene agregar
+      // Cada promoción a la que el carrito está a un artículo (cada una sube el ahorro). Si no hay, solo se
+      // propone repetir la misma promoción: nunca cambiar la que ya se aplicó por otra (p. ej. con 3 tenis
+      // no se ofrece agregar una gorra).
       const paso = unArticulo.length ? null : this.motor.siguientePaso(lineas, combos, { hoy });
       if (unArticulo.length) {
         texto += ' ' + this.textoOpciones(unArticulo, porId, real);
-      } else if (paso && paso.ahorroTotal > real.monto) {
+      } else if (paso && paso.comboId === real.combo.id && paso.ahorroTotal > real.monto) {
         const valores = { faltan: this.textoAgregar(paso.agregar), combo: paso.nombre, ahorro: formatoPesos(paso.ahorroTotal), veces: paso.usos };
-        texto += ' ' + rellenar(paso.comboId === real.combo.id ? t.repite : t.mejor, valores);
+        texto += ' ' + rellenar(t.repite, valores);
       }
       mensajes.push(texto);
 
@@ -113,8 +133,16 @@ class MensajesCombos extends HTMLElement {
       if (contexto === 'carrito') mensajes.push(t.aplicado_nota);
     } else {
       const requerido = (id) => porId.get(id).compra.cantidad + porId.get(id).lleva.cantidad;
+      const ahorroActual = estado.resultado?.descuentoTotal ?? 0;
+      const mejora = (f) => {
+        const agregar = {};
+        if (f.compra > 0) agregar[f.grupoCompra] = (agregar[f.grupoCompra] ?? 0) + f.compra;
+        if (f.lleva > 0) agregar[f.grupoLleva] = (agregar[f.grupoLleva] ?? 0) + f.lleva;
+        const con = this.conAgregado(agregar);
+        return !!con && con.descuentoTotal > ahorroActual;
+      };
       const candidatos = estado.combos
-        .filter((e) => !e.califica && e.faltan.total > 0 && e.faltan.total < requerido(e.comboId))
+        .filter((e) => !e.califica && e.faltan.total > 0 && e.faltan.total < requerido(e.comboId) && mejora(e.faltan))
         .sort((a, b) => Number(b.elegirLleva) - Number(a.elegirLleva) || a.faltan.total - b.faltan.total);
       if (unArticulo.length) {
         // A un artículo de una o varias promociones: se avisa de todas
@@ -149,9 +177,16 @@ class MensajesCombos extends HTMLElement {
       return li;
     }));
 
-    // La gorra de regalo solo tiene sentido si ningún otro combo se aplica ya
+    // La gorra de regalo solo se ofrece si al agregarla esa promoción se aplica y el ahorro sube
+    // (con 3 tenis, Shopify aplica la de 3 tenis y la gorra se cobraría completa)
     const regalo = document.querySelector('[data-regalo]');
-    if (regalo) regalo.hidden = !!(estado.aplicado && estado.aplicado.comboId !== regalo.dataset.regaloCombo);
+    if (regalo) {
+      const id = regalo.dataset.regaloCombo;
+      const comboRegalo = porId.get(id);
+      const con = comboRegalo ? this.conAgregado({ [comboRegalo.lleva.grupo]: comboRegalo.lleva.cantidad }) : null;
+      const base = estado.resultado?.descuentoTotal ?? 0;
+      regalo.hidden = !(con && con.descuentoTotal > base && con.aplicaciones.some((a) => a.comboId === id));
+    }
 
     this.dispatchEvent(new CustomEvent('combos:actualizado', {
       bubbles: true,
