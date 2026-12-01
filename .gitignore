@@ -5,3 +5,6 @@ node_modules/
 *.log
 .DS_Store
 .playwright-mcp/
+
+# Instrucciones internas del equipo: no se versionan
+docs/nuevas instrucciones/
