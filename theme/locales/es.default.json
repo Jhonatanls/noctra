@@ -68,5 +68,25 @@
   "pie": {
     "ayuda": "Ayuda e información legal",
     "whatsapp": "Escríbenos por WhatsApp"
+  },
+  "contacto": {
+    "intro": "Escríbenos por WhatsApp para una respuesta rápida, o déjanos tu mensaje y te respondemos por correo.",
+    "whatsapp": "Escríbenos por WhatsApp",
+    "correo": "Correo",
+    "horario": "Horario de atención",
+    "ciudad": "Ciudad",
+    "formulario_titulo": "Déjanos tu mensaje",
+    "nombre": "Nombre",
+    "celular": "Celular (opcional)",
+    "mensaje": "Mensaje",
+    "autorizacion": "Autorizo el tratamiento de mis datos para responder este mensaje, según la",
+    "politica": "política de datos",
+    "enviar": "Enviar mensaje",
+    "enviado": "Recibimos tu mensaje. Te respondemos dentro del horario de atención.",
+    "responsable_titulo": "Datos del responsable",
+    "marca": "Marca",
+    "responsable": "Responsable",
+    "documento": "Cédula o NIT",
+    "direccion": "Dirección para notificaciones"
   }
 }

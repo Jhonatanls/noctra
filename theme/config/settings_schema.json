@@ -66,6 +66,54 @@
     ]
   },
   {
+    "name": "Contacto",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Se muestran en la página de contacto (plantilla page.contacto). Los datos del responsable los exige la ley a quien vende en línea (Ley 1480 de 2011, art. 50)."
+      },
+      {
+        "type": "text",
+        "id": "contacto_correo",
+        "label": "Correo de atención",
+        "info": "Si está vacío, se usa el correo de la tienda (Configuración → General). Los mensajes del formulario llegan al correo de la tienda."
+      },
+      {
+        "type": "text",
+        "id": "contacto_horario",
+        "label": "Horario de atención",
+        "default": "Lunes a domingo, de 10 a. m. a 8 p. m."
+      },
+      {
+        "type": "text",
+        "id": "contacto_ciudad",
+        "label": "Ciudad",
+        "default": "Pereira, Risaralda"
+      },
+      {
+        "type": "header",
+        "content": "Datos del responsable"
+      },
+      {
+        "type": "text",
+        "id": "responsable_nombre",
+        "label": "Nombre o razón social",
+        "info": "Persona o empresa a cuyo nombre se vende."
+      },
+      {
+        "type": "text",
+        "id": "responsable_documento",
+        "label": "Cédula o NIT",
+        "info": "Ejemplo: C.C. 1.234.567.890"
+      },
+      {
+        "type": "text",
+        "id": "responsable_direccion",
+        "label": "Dirección para notificaciones"
+      }
+    ]
+  },
+  {
     "name": "Ventas",
     "settings": [
       {

@@ -29,6 +29,7 @@
     {%- endcomment -%}
     {%- liquid
       assign pagina_guia = pages['guia-de-tallas']
+      assign pagina_contacto = pages['contacto']
       assign numero_whatsapp = settings.whatsapp_numero | remove: '+' | remove: ' ' | remove: '-'
     -%}
     <nav class="pie__nav" aria-label="{{ 'pie.ayuda' | t }}">
@@ -38,6 +39,9 @@
         {%- endfor -%}
         {%- if pagina_guia != blank -%}
           <li><a href="{{ pagina_guia.url }}">{{ pagina_guia.title }}</a></li>
+        {%- endif -%}
+        {%- if pagina_contacto != blank -%}
+          <li><a href="{{ pagina_contacto.url }}">{{ pagina_contacto.title }}</a></li>
         {%- endif -%}
         {%- if numero_whatsapp != blank -%}
           <li><a href="https://wa.me/{{ numero_whatsapp }}?text={{ settings.whatsapp_mensaje | url_encode }}" target="_blank" rel="noopener">{{ 'pie.whatsapp' | t }}</a></li>

@@ -36,6 +36,15 @@ Este archivo se actualiza después de cada commit. Si la sesión se corta, aquí
   - La política de envío dice "El costo del envío se calcula en el checkout. Los pedidos desde $150.000 tienen envío gratis", y eso choca con el envío coordinado por WhatsApp de `lanzamiento.md`.
   - La de reembolso habla de "combo". Conviene decir "promoción".
 
+## Página de contacto (mismo PR)
+
+- Plantilla `page.contacto`:
+  - botón de WhatsApp, correo, horario (lunes a domingo, 10 a. m. a 8 p. m.) y ciudad (Pereira, Risaralda);
+  - formulario nativo de Shopify con casilla de autorización de datos sin marcar;
+  - bloque "Datos del responsable".
+- El pie enlaza la página cuando existe con el identificador `contacto`.
+- El correo, el nombre y la cédula del responsable **no van en el repositorio (es público)**: el equipo los escribe en Configuración del tema → Contacto. Si el correo queda vacío, se usa el de la tienda.
+
 ## Sigue (P0, en orden)
 
 1. ~~Promociones~~ (hecho: 4 promociones en Ajustes del tema > Combos, textos sin nombres propios, 57 pruebas en verde).

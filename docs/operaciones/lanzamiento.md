@@ -5,7 +5,7 @@ Para el equipo. Todo lo que se hace en el admin de Shopify, en GitHub o con un p
 - Si un menú de Shopify tiene otro nombre en pantalla, búscalo con la lupa del admin.
 - Lo que Claude no hace: configurar medios de pago, publicar el tema ni empujar a `test` o `prod`.
 
-**Antes de todo:** unir el PR #23 a `dev`. Trae el eslogan, "Quiénes somos", las promociones, el flyer y el envío por WhatsApp. Al unir se despliega solo a la tienda de desarrollo: revisa ahí el inicio en el celular antes de seguir.
+**Antes de todo:** unir el PR #26 a `dev` (aviso de Noctra Premium, políticas ordenadas y página de contacto). Al unir se despliega solo a la tienda de desarrollo: revisa ahí el inicio en el celular antes de seguir.
 
 ---
 
@@ -32,7 +32,7 @@ Detalle completo: `docs/operaciones/ramas-y-despliegue.md`. Para el lanzamiento:
 
 ### 2.1 Crear las ramas desde `dev`
 
-Con el PR #23 ya unido, en una terminal del equipo:
+Con el PR #26 ya unido, en una terminal del equipo:
 
 ```bash
 git checkout dev && git pull
@@ -191,6 +191,11 @@ El pie de la tienda las enlaza solas, junto con la guía de tallas y WhatsApp. `
    - **Promociones** → dirección web `/#promociones` (abre el flyer desde cualquier página);
    - Quiénes somos → página.
 4. **Menú del pie:** Guía de tallas, Quiénes somos, Promociones (`/#promociones`).
+5. **Contacto:**
+   - Tienda online → Páginas → Agregar página. Título "Contacto", identificador `contacto`, plantilla `contacto`. El pie la enlaza sola.
+   - Personalizar → Configuración del tema → **Contacto**: correo de atención, horario, ciudad y **datos del responsable** (nombre, cédula o NIT y, cuando la tengan, dirección para notificaciones). La ley los exige a quien vende en línea (Ley 1480 de 2011, art. 50). No van en el código porque el repositorio es público.
+   - Los mensajes del formulario llegan al correo de la tienda (Configuración → General → Correo del remitente o de contacto).
+   - Pie de página → **Texto legal**: los mismos datos del responsable en una línea.
 
 ## 11. Logo, imagen para compartir y dominio
 
