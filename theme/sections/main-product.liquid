@@ -62,6 +62,24 @@
   assign en_cuotas = false
   assign total_medios = product.media.size
 
+  # Modo catálogo (SPEC-012): "Agregar al pedido" y sin mensaje de cuotas (la decisión va en el snippet)
+  capture texto_agregar
+    render 'modo-catalogo', clave: 'agregar'
+  endcapture
+  capture texto_agregado
+    render 'modo-catalogo', clave: 'agregado'
+  endcapture
+  capture texto_ver
+    render 'modo-catalogo', clave: 'ver'
+  endcapture
+  capture cuotas_visibles
+    render 'modo-catalogo', cuotas: true
+  endcapture
+  assign texto_agregar = texto_agregar | strip
+  assign texto_agregado = texto_agregado | strip
+  assign texto_ver = texto_ver | strip
+  assign cuotas_visibles = cuotas_visibles | strip
+
   # Galería por color (SPEC-004): el grupo de un color empieza en la foto asignada a sus variantes
   # (posición en Multimedia) y llega hasta antes del grupo siguiente. Lo anterior al primer grupo es común.
   assign indice_color = -1
@@ -318,8 +336,8 @@
                   {%- endfor -%}
                 </select>
               </label>
-              <button type="submit" class="boton boton--ancho" data-boton-agregar{% unless variante.available %} disabled{% endunless %}>
-                {%- if variante.available -%}Agregar al carrito{%- else -%}Agotado{%- endif -%}
+              <button type="submit" class="boton boton--ancho" data-boton-agregar data-texto-agregar="{{ texto_agregar }}"{% unless variante.available %} disabled{% endunless %}>
+                {%- if variante.available -%}{{ texto_agregar }}{%- else -%}Agotado{%- endif -%}
               </button>
             {%- endform -%}
 
@@ -377,7 +395,7 @@
 
         {%- when '@app' -%}
           {%- if en_cuotas -%}
-            {%- if settings.mostrar_cuotas -%}
+            {%- if cuotas_visibles == 'si' -%}
               <div class="ficha__app ficha__app--cuotas">{% render block %}</div>
               {%- assign siguiente = section.blocks[forloop.index] -%}
               {%- unless siguiente.type == '@app' -%}
@@ -409,7 +427,7 @@
           <span class="precio" data-barra-precio>{{ variante.price | money }}</span>
         </p>
       </div>
-      <button type="submit" form="{{ id_formulario }}" class="boton" data-barra-boton>Agregar al carrito</button>
+      <button type="submit" form="{{ id_formulario }}" class="boton" data-barra-boton data-texto-agregar="{{ texto_agregar }}">{{ texto_agregar }}</button>
     </div>
   {%- endif -%}
 
@@ -418,7 +436,7 @@
   <div
     class="aviso-carrito"
     data-aviso-carrito
-    data-texto-agregado="{{ 'carrito.agregado' | t }}"
+    data-texto-agregado="{{ texto_agregado }}"
     data-texto-agregando="{{ 'carrito.agregando' | t }}"
     data-texto-error="{{ 'carrito.error_agregar' | t }}"
     data-texto-sin-unidades="{{ 'carrito.sin_unidades' | t }}"
@@ -430,7 +448,7 @@
       <p class="aviso-carrito__promo" data-aviso-promo hidden></p>
     </div>
     <div class="aviso-carrito__acciones" data-aviso-acciones>
-      <a class="boton" href="{{ routes.cart_url }}">{{ 'carrito.ver_carrito' | t }}</a>
+      <a class="boton" href="{{ routes.cart_url }}">{{ texto_ver }}</a>
       <button type="button" class="boton boton--secundario" data-aviso-cerrar>{{ 'carrito.seguir' | t }}</button>
     </div>
   </div>
