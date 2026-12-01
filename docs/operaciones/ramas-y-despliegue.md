@@ -4,9 +4,13 @@
 
 | Rama | Ambiente | Dónde vive | Quién lo ve | Se actualiza |
 | --- | --- | --- | --- | --- |
-| `dev` | Desarrollo | Tema "Noctra", **publicado** en la **tienda de desarrollo** con contraseña (datos y pagos de prueba). Va publicado porque el admin solo ofrece las plantillas del tema publicado (por ejemplo, `gorra`) | El equipo | Automático al unir un PR a `dev` |
+| `dev` | Desarrollo | Tema **no publicado** "Noctra · Dev" en la **tienda real** | El equipo, con el enlace de vista previa | Automático al unir un PR a `dev` |
 | `test` | Pre-producción | Tema **no publicado** "Noctra · Pre-prod" en la **tienda real** | El equipo, con el enlace de vista previa | Automático al unir un PR a `test` |
-| `prod` | Producción | Tema **publicado** en la tienda real, en el dominio propio | Todos los clientes | Al unir un PR a `prod` **y** aprobar el despliegue en GitHub |
+| `prod` | Producción | Tema **publicado** "Noctra" en la tienda real, en el dominio propio | Todos los clientes | Al unir un PR a `prod` **y** aprobar el despliegue en GitHub |
+
+**Tienda real:** "Noctra", `d1kykj-dy.myshopify.com`, tipo Producción (decisión del 1 dic 2026). Los tres temas viven ahí y usan la misma contraseña de Theme Access. La tienda `noctra-test.myshopify.com` es de tipo Desarrollo: no vende y queda para probar apps o descuentos sin tocar la real.
+
+Solo `prod` puede subir al tema publicado (`--allow-live`). Si `dev` o `test` apuntan por error al publicado, el despliegue falla en vez de cambiar lo que ven los clientes.
 
 Pre-producción vive en la tienda real a propósito: así se prueba con los productos, precios, apps de pago y envíos reales, sin que los clientes lo vean. La vista previa se abre desde Tienda online → Temas → "Noctra · Pre-prod" → Vista previa, y se puede compartir el enlace.
 
@@ -62,12 +66,9 @@ git checkout -b dev  && git push -u origin dev
 
 ### 2. Shopify
 
-1. **Tienda de desarrollo** (Partners) para `dev`, y **tienda real** con plan pago para `test` y `prod`.
-2. En cada tienda, instalar la app **Theme Access** de Shopify y generar una contraseña para el despliegue. Es una credencial solo de temas: no da acceso a pedidos ni clientes.
-3. Crear los temas:
-   - Tienda de desarrollo: subir el tema como "Noctra · Dev".
-   - Tienda real: "Noctra · Pre-prod" (no publicado) y "Noctra" (el que se publicará).
-   - Anotar el ID de cada tema (aparece en la URL al editar el código del tema, o con `shopify theme list`).
+1. **Tienda real** con plan pago (`d1kykj-dy`) para los tres ambientes.
+2. Instalar la app **Theme Access** de Shopify y generar una contraseña para el despliegue. Es una credencial solo de temas: no da acceso a pedidos ni clientes.
+3. Crear los temas duplicando el publicado (así copian lo configurado en el editor): Tienda online → Temas → "Noctra" → ⋯ → **Duplicar**, y renombrar las copias "Noctra · Pre-prod" y "Noctra · Dev". Anotar el ID de cada tema (aparece en la URL al editar el código del tema, o con `shopify theme list`).
 
 ### 3. GitHub Environments
 
@@ -76,7 +77,7 @@ En Settings → Environments, crear `dev`, `test` y `prod`. En cada uno:
 | Tipo | Nombre | Valor |
 | --- | --- | --- |
 | Secret | `SHOPIFY_CLI_THEME_TOKEN` | Contraseña de Theme Access de esa tienda |
-| Variable | `SHOPIFY_STORE` | `noctra-dev.myshopify.com` (dev) o `noctra.myshopify.com` (test y prod) |
+| Variable | `SHOPIFY_STORE` | `d1kykj-dy.myshopify.com` (los tres) |
 | Variable | `SHOPIFY_THEME_ID` | ID del tema de ese ambiente |
 
 En `prod`, activar **Required reviewers** con al menos una persona del equipo y limitar el ambiente a la rama `prod`. Así ningún despliegue llega a los clientes sin un clic humano.

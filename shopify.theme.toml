@@ -7,11 +7,11 @@ store = "d1kykj-dy.myshopify.com"
 path = "theme"
 
 [environments.preprod]
-store = "PENDIENTE-noctra.myshopify.com"
+store = "d1kykj-dy.myshopify.com"
 theme = "PENDIENTE-ID-TEMA-PREPROD"
 path = "theme"
 
 [environments.produccion]
-store = "PENDIENTE-noctra.myshopify.com"
-theme = "PENDIENTE-ID-TEMA-PUBLICADO"
+store = "d1kykj-dy.myshopify.com"
+theme = "187182153951"
 path = "theme"
