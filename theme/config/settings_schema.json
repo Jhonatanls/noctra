@@ -117,6 +117,13 @@
     "name": "Ventas",
     "settings": [
       {
+        "type": "checkbox",
+        "id": "modo_catalogo",
+        "label": "Modo catálogo: pedidos por WhatsApp",
+        "default": true,
+        "info": "Sin pago en la tienda: el carrito se llama «Tu pedido» y se envía por WhatsApp, sin botón «Finalizar compra». Apágalo cuando activen una pasarela de pagos (por ejemplo, Wompi). Necesita el número de WhatsApp; sin número, el carrito vuelve al checkout normal."
+      },
+      {
         "type": "number",
         "id": "envio_gratis_desde",
         "label": "Envío gratis desde (pesos)",

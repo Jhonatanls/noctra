@@ -74,7 +74,7 @@
         {% render 'icono', nombre: 'modo' %}
       </button>
       <a href="{{ routes.cart_url }}" class="encabezado__icono encabezado__carrito">
-        <span class="oculto-visual">Carrito,</span>
+        <span class="oculto-visual">{% if settings.modo_catalogo and settings.whatsapp_numero != blank %}{{ 'carrito.titulo_pedido' | t }}{% else %}Carrito{% endif %},</span>
         {% render 'icono', nombre: 'carrito' %}
         <span class="encabezado__contador" data-contador-carrito{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
         <span class="oculto-visual">productos</span>

@@ -149,6 +149,8 @@ Comprueba: el botón flotante abre un chat con el 315 189 7572.
 
 ## 8. Botón "Coordinar mi envío por WhatsApp" en el correo de confirmación
 
+**En modo catálogo (sección 15) este paso es opcional:** el correo solo sale cuando registran un pedido borrador y eligen enviarlo. Hacerlo deja todo listo para cuando activen la pasarela.
+
 En el plan Basic, la página de agradecimiento no admite un botón propio sin una app. Por eso va en el correo de confirmación.
 
 1. **Configuración → Notificaciones → Notificaciones a clientes → Confirmación del pedido → Editar código.**
@@ -174,6 +176,7 @@ En el plan Basic, la página de agradecimiento no admite un botón propio sin un
 - **Privacidad:** Ley 1581 de 2012, con el responsable, las finalidades, los derechos y el canal de consultas.
 - **Términos del servicio:** incluye las promociones (las de la sección 4, sin acumularse y hasta 3 veces por pedido).
 - **Envío:** coordinado por WhatsApp después de la compra, y el flete se paga a la transportadora al recibir.
+- **En modo catálogo (sección 15):** los términos y la política de reembolso deben decir que el pedido se confirma y se paga por WhatsApp (transferencia o contraentrega). El retracto de 5 días hábiles aplica igual: es venta a distancia.
 
 El pie de la tienda las enlaza solas, junto con la guía de tallas y WhatsApp. `cumplimiento` puede revisar los textos antes de publicar.
 
@@ -202,7 +205,7 @@ El pie de la tienda las enlaza solas, junto con la guía de tallas y WhatsApp. `
 
 ## 12. Prueba final (en la vista previa de "Noctra · Pre-prod" y luego en el tema publicado)
 
-Pedidos de prueba: usa el modo de prueba del medio de pago que configuraron. Si no tiene, usa un método de pago manual y después cancela y archiva los pedidos. Compara el total del checkout con esta tabla:
+**En modo catálogo** no hay checkout: compara con esta tabla el **total del carrito ("Tu pedido")** y el total del mensaje de WhatsApp. Con pasarela activa, compara el total del checkout (pedidos de prueba con el modo de prueba del medio de pago; después se cancelan y archivan).
 
 | Carrito | Total esperado | Descuento que aparece |
 | --- | --- | --- |
@@ -216,16 +219,16 @@ Pedidos de prueba: usa el modo de prueba del medio de pago que configuraron. Si 
 | 3 tenis + 1 gorra | $469.800 | Promo 3 tenis |
 | 4 tenis | $589.800 | Promo 3 tenis |
 
-Si algún total no coincide con el flyer, **no publiquen**: avísenle a Claude con una captura del checkout.
+Si algún total no coincide con el flyer, **no publiquen**: avísenle a Claude con una captura.
 
 Revisión en el celular:
 - [ ] Inicio: el flyer se abre solo, se cierra con la X y no vuelve al recargar. La portada arma el logo al bajar.
 - [ ] Menú "Promociones" abre el flyer desde una colección.
 - [ ] Colección Tenis: filtro por talla y orden por precio.
-- [ ] Ficha: fotos, talla EUR con su equivalencia en cm, talla agotada deshabilitada, guía de tallas, "Agregar al carrito" sin salir de la ficha y la línea de envío por WhatsApp.
-- [ ] Carrito: + y −, mensaje de la promoción aplicada y de lo que falta, total correcto y botón "Pedir por WhatsApp".
-- [ ] Checkout con el logo y la tarifa de envío de $0.
-- [ ] Correo de confirmación con el botón "Coordinar mi envío por WhatsApp".
+- [ ] Ficha: fotos, talla EUR con su equivalencia en cm, talla agotada deshabilitada, guía de tallas, "Agregar al pedido" sin salir de la ficha y la línea de envío por WhatsApp.
+- [ ] "Tu pedido": + y −, mensaje de la promoción aplicada y de lo que falta, total correcto, sin "Finalizar compra" y con "Enviar pedido por WhatsApp", que abre el chat con productos, tallas, promoción y total.
+- [ ] Un pedido borrador de prueba (sección 15) con 2 tenis + 1 gorra da $339.800; después se borra.
+- [ ] Solo con pasarela activa: checkout con el logo y la tarifa de envío de $0, y correo de confirmación con el botón "Coordinar mi envío por WhatsApp".
 - [ ] Lighthouse móvil del inicio y de una ficha: anotar los puntajes en `docs/operaciones/estado.md`.
 
 ## 13. Dominio propio
@@ -246,10 +249,18 @@ Revisión en el celular:
 
 **Tienda online → Preferencias → Protección con contraseña:** desactívala. Solo se puede con un plan pago activo.
 
-Hazlo cuando la prueba final esté completa, las políticas llenas y los pagos funcionando.
+Hazlo cuando la prueba final esté completa, las políticas llenas y **solo con productos de marca Noctra u originales con factura** (SPEC-012, condición previa).
 
----
+## 15. Modo catálogo: pedidos por WhatsApp (SPEC-012, decisión del 1 dic 2026)
 
-### Medios de pago
+La tienda se lanza **sin pago en línea**. El cliente arma "Tu pedido" y lo envía por WhatsApp; el equipo confirma disponibilidad, envío y forma de pago en el chat.
 
-Los configura el equipo directamente en **Configuración → Pagos**, siguiendo la guía oficial del proveedor (Wompi u otro). Claude no prepara este paso.
+- **Ajuste:** Personalizar → Configuración del tema → Ventas → **"Modo catálogo: pedidos por WhatsApp"** (activado por defecto). Con él activo, el carrito se llama "Tu pedido", no tiene "Finalizar compra" y su botón principal es "Enviar pedido por WhatsApp". Necesita el número de WhatsApp: sin número, el carrito vuelve al checkout normal.
+- **Registrar cada venta (Pedidos borradores, nativo y gratis):**
+  1. **Pedidos → Borradores → Crear pedido borrador.**
+  2. Agrega los productos y tallas del mensaje de WhatsApp. Shopify aplica solo los descuentos automáticos de las promociones: revisa que el total coincida con el del mensaje.
+  3. Agrega o crea el cliente (nombre, celular, dirección) con su autorización de datos.
+  4. Al recibir la transferencia: **Cobrar el pago → Marcar como pagado**. Si es contraentrega: **Pago pendiente**, y se marca pagado cuando la transportadora entregue el dinero.
+  5. Así se descuenta el inventario y la venta aparece en Pedidos e Informes.
+- **Pagos en el chat:** transferencia, Nequi/Daviplata o contraentrega. Nunca pidan datos de tarjeta por WhatsApp.
+- **Cuando activen una pasarela (por ejemplo, Wompi):** la configura el equipo en **Configuración → Pagos**, siguiendo la guía del proveedor (Claude no prepara este paso). Después apaguen el ajuste "Modo catálogo" y hagan la prueba de checkout de la sección 12. No hay que cambiar código.
