@@ -155,8 +155,9 @@ Paleta **Noir y plata**, derivada del logo. La tienda **siempre inicia en modo o
 | `--color-texto` | #F2F3F5 | #0E0F11 | Texto principal y logotipo |
 | `--color-texto-2` | #9EA2A9 | #575B62 | Texto secundario |
 | `--color-acento` | #C9CCD1 (plata) | #4A4E55 (plata oscura) | Isotipo |
-| `--color-oro` | #B8975A | #856837 | Acabados: filos de botones, ornamentos, marcos, precios, sello de combo, foco |
-| `--color-oro-suave` | oro al 35 % | oro al 35 % | Filos finos: encabezado, tarjetas, divisores |
+| `--color-metal` | #BFC3C9 | #5A5F67 | Acabados en plata metalizada: filos de botones, ornamentos, marcos, precios, sello de promoción, foco |
+| `--color-metal-suave` | metal al 35 % | metal al 35 % | Filos finos: encabezado, tarjetas, divisores |
+| `--metal-brillo` | degradado plata | degradado plata oscura | Brillo metálico solo en líneas decorativas (ornamento, pie), nunca bajo texto |
 | `--color-boton-fondo` / `--color-boton-texto` | #F2F3F5 / #0E0F11 | #0E0F11 / #F3F3F1 | Botón principal |
 | `--color-exito` / `--color-error` | #6FA37F / #E07A6E | #3E7350 / #A4443A | Estados |
 
@@ -167,7 +168,7 @@ Paleta **Noir y plata**, derivada del logo. La tienda **siempre inicia en modo o
   Los archivos maestros están en `docs/marca/2026-11/` y las reglas de uso en `docs/marca/README.md`.
 - **Tipografía:** **Pirata One** (gótica, solo títulos de sección, nombre del producto en la ficha y eslogan, nunca en párrafos) y **Jost** (todo lo demás). Ambas autoalojadas en `assets/`.
 - **Forma:** aristas afiladas como el isotipo (radio 0 en botones, 2 px en tarjetas). Sin sombras ni degradados decorativos.
-- **Metales:** la plata es del logo (isotipo). El **oro es el acabado**: filos de 1 px, el ornamento de línea con rombo, esquinas de marco, precios, sello de combo y anillo de foco. Nunca rellenos grandes de oro, salvo el sello de combo y el botón al pasar el mouse. El blanco del logotipo y del botón principal es lo que más brilla.
+- **Metales (2 dic 2026, decisión del equipo: los detalles pasan de oro a plata metalizada):** la plata del isotipo es `--color-acento`; el **acabado es plata metalizada** (`--color-metal`): filos de 1 px, el ornamento de línea con rombo, esquinas de marco, precios, sello de promoción y anillo de foco. Nunca rellenos grandes, salvo el sello de promoción y el botón al pasar el mouse. El brillo metálico (`--metal-brillo`) va solo en líneas sin texto encima. El blanco del logotipo y del botón principal es lo que más brilla. Ya no se usa oro.
 - **Portada animada:** al hacer scroll, el isotipo crece y el logotipo sube hasta superponerse y formar el logo completo (SPEC-002). Sin JS o con "reducir movimiento" se muestra el logo completo directamente.
 - **Lo memorable es una sola cosa:** el logotipo gótico grande en la portada y, en cada ficha, el producto sobre fondo oscuro. Todo lo demás guarda silencio.
 - Detalle completo: `specs/SPEC-001-sistema-de-diseno.md`.

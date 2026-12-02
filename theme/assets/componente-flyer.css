@@ -1,4 +1,4 @@
-/* Flyer de promociones (MVP). Escena oscura, precios en oro, cabe en el celular con scroll interno. */
+/* Flyer de promociones (MVP). Escena oscura, precios en plata, cabe en el celular con scroll interno. */
 
 html.flyer-abierto { overflow: hidden; }
 
@@ -12,8 +12,8 @@ html.flyer-abierto { overflow: hidden; }
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  border: var(--borde-fino) solid var(--color-oro);
-  outline: var(--borde-fino) solid var(--color-oro-suave);
+  border: var(--borde-fino) solid var(--color-metal);
+  outline: var(--borde-fino) solid var(--color-metal-suave);
   outline-offset: calc(-1 * var(--espacio-2));
   border-radius: var(--radio-m);
   background: var(--color-fondo);
@@ -48,8 +48,8 @@ html.flyer-abierto { overflow: hidden; }
   border: 0;
   cursor: pointer;
 }
-.flyer__cerrar:hover { color: var(--color-oro); }
-.flyer__cerrar:focus-visible { outline: var(--anillo-foco) solid var(--color-oro); outline-offset: calc(-1 * var(--anillo-foco)); }
+.flyer__cerrar:hover { color: var(--color-metal); }
+.flyer__cerrar:focus-visible { outline: var(--anillo-foco) solid var(--color-metal); outline-offset: calc(-1 * var(--anillo-foco)); }
 
 .flyer__titulo { margin: 0; font-size: var(--texto-2xl); }
 
@@ -66,7 +66,7 @@ html.flyer-abierto { overflow: hidden; }
   align-items: baseline;
   gap: var(--espacio-4);
   padding-block: var(--espacio-3);
-  border-block-end: var(--borde-fino) solid var(--color-oro-suave);
+  border-block-end: var(--borde-fino) solid var(--color-metal-suave);
   text-align: start;
 }
 .flyer__promo:last-child { border-block-end: 0; }

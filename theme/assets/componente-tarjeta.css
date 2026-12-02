@@ -6,7 +6,7 @@
   gap: var(--espacio-4);
   margin-block-end: var(--espacio-8);
   padding-block-end: var(--espacio-3);
-  border-block-end: var(--borde-fino) solid var(--color-oro-suave);
+  border-block-end: var(--borde-fino) solid var(--color-metal-suave);
 }
 .encabezado-seccion::after {
   content: "";
@@ -16,7 +16,7 @@
   width: var(--espacio-2);
   height: var(--espacio-2);
   background: var(--color-fondo);
-  border: var(--borde-fino) solid var(--color-oro);
+  border: var(--borde-fino) solid var(--color-metal);
   transform: rotate(45deg);
 }
 .encabezado-seccion h2 { margin: 0; }
@@ -28,14 +28,14 @@
   position: relative;
   aspect-ratio: 4 / 5;
   background: var(--color-superficie);
-  border: var(--borde-fino) solid var(--color-oro-suave);
+  border: var(--borde-fino) solid var(--color-metal-suave);
   border-radius: var(--radio-m);
   overflow: hidden;
 }
 .tarjeta__medio::before, .tarjeta__medio::after { opacity: 0; transition: opacity var(--duracion-media) var(--curva); }
 @media (hover: hover) {
   .tarjeta__enlace:hover .tarjeta__medio::before, .tarjeta__enlace:hover .tarjeta__medio::after { opacity: 1; }
-  .tarjeta__enlace:hover .tarjeta__medio { border-color: var(--color-oro); }
+  .tarjeta__enlace:hover .tarjeta__medio { border-color: var(--color-metal); }
 }
 .tarjeta__imagen { width: 100%; height: 100%; object-fit: cover; }
 /* La segunda foto solo existe en dispositivos con puntero: en táctil queda display:none y el navegador no la descarga */

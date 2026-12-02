@@ -17,7 +17,7 @@
 .regalo__codigo {
   width: 100%;
   padding: var(--espacio-4);
-  border: var(--borde-fino) solid var(--color-oro-suave);
+  border: var(--borde-fino) solid var(--color-metal-suave);
   border-radius: var(--radio-m);
   background: var(--color-superficie);
 }

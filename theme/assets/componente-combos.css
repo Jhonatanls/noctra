@@ -1,4 +1,4 @@
-/* Combos destacados: tarjetas con doble filo dorado, el acabado más premium de la tienda */
+/* Combos destacados: tarjetas con doble filo plateado, el acabado más premium de la tienda */
 .combos__cabecera { display: grid; justify-items: center; text-align: center; gap: var(--espacio-3); margin-block-end: var(--espacio-10); }
 .combos__isotipo { height: var(--espacio-12); width: auto; color: var(--color-acento); }
 .combos__titulo { margin: 0; }
@@ -24,13 +24,13 @@
   padding: var(--espacio-12) var(--espacio-6) var(--espacio-10);
   text-align: center;
   background: var(--color-superficie);
-  border: var(--borde-fino) solid var(--color-oro);
-  outline: var(--borde-fino) solid var(--color-oro-suave);
+  border: var(--borde-fino) solid var(--color-metal);
+  outline: var(--borde-fino) solid var(--color-metal-suave);
   outline-offset: calc(-1 * var(--espacio-2));
   border-radius: var(--radio-m);
 }
-/* El favorito cierra el doble filo con oro pleno y lleva el sello sobre el borde superior */
-.combo--favorito { outline-color: var(--color-oro); }
+/* El favorito cierra el doble filo con plata plena y lleva el sello sobre el borde superior */
+.combo--favorito { outline-color: var(--color-metal); }
 .combo__sello {
   position: absolute;
   inset-block-start: 0;
@@ -43,7 +43,7 @@
   letter-spacing: var(--espaciado-boton);
   white-space: nowrap;
   color: var(--color-boton-texto);
-  background: var(--color-oro);
+  background: var(--color-metal);
   border-radius: var(--radio-s);
 }
 .combo__ornamento { width: min(100%, 8rem); }
@@ -52,7 +52,7 @@
 .combo__precio { font-size: var(--texto-2xl); font-weight: var(--peso-normal); margin: var(--espacio-3) 0 0; line-height: 1.1; }
 .combo__comparacion { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--espacio-2) var(--espacio-3); }
 .combo__anterior { color: var(--color-texto-2); font-size: var(--texto-s); text-decoration: line-through; }
-.combo__ahorro { padding: var(--espacio-1) var(--espacio-3); font-size: var(--texto-s); font-weight: var(--peso-medio); color: var(--color-texto); border: var(--borde-fino) solid var(--color-oro-suave); border-radius: var(--radio-s); }
+.combo__ahorro { padding: var(--espacio-1) var(--espacio-3); font-size: var(--texto-s); font-weight: var(--peso-medio); color: var(--color-texto); border: var(--borde-fino) solid var(--color-metal-suave); border-radius: var(--radio-s); }
 .combo__nota { font-size: var(--texto-xs); color: var(--color-texto-2); margin: 0; }
 .combo__boton { margin-block-start: auto; }
 .combos__terminos { margin-block-start: var(--espacio-6); text-align: center; max-width: none; }
@@ -65,15 +65,15 @@
 .combos-mensajes__lista:empty { display: none; }
 /* Avisos secundarios: discretos */
 .combos-mensajes__item { margin: 0; font-size: var(--texto-xs); color: var(--color-texto-2); }
-/* Aviso principal: el combo activo o lo que falta, con filo y barra de oro */
+/* Aviso principal: el combo activo o lo que falta, con filo y barra de plata */
 .combos-mensajes__item--principal {
   font-size: var(--texto-m);
   line-height: 1.5;
   color: var(--color-texto);
   padding: var(--espacio-4) var(--espacio-5);
   background: var(--color-superficie);
-  border: var(--borde-fino) solid var(--color-oro-suave);
-  border-inline-start: var(--espacio-1) solid var(--color-oro);
+  border: var(--borde-fino) solid var(--color-metal-suave);
+  border-inline-start: var(--espacio-1) solid var(--color-metal);
   border-radius: var(--radio-s);
 }
 .carrito .combos-mensajes { margin-block-end: var(--espacio-6); }
@@ -81,7 +81,7 @@
 .ficha__combo .combos-mensajes__item--principal { padding: var(--espacio-3) var(--espacio-4); }
 
 /* Gorra de regalo */
-.regalo { margin-block-end: var(--espacio-6); padding: var(--espacio-6); background: var(--color-superficie); border: var(--borde-fino) solid var(--color-oro); outline: var(--borde-fino) solid var(--color-oro-suave); outline-offset: calc(-1 * var(--espacio-2)); border-radius: var(--radio-m); display: grid; gap: var(--espacio-3); }
+.regalo { margin-block-end: var(--espacio-6); padding: var(--espacio-6); background: var(--color-superficie); border: var(--borde-fino) solid var(--color-metal); outline: var(--borde-fino) solid var(--color-metal-suave); outline-offset: calc(-1 * var(--espacio-2)); border-radius: var(--radio-m); display: grid; gap: var(--espacio-3); }
 .regalo[hidden] { display: none; }
 .regalo__titulo { margin: 0; font-size: var(--texto-xl); }
 .regalo__ayuda, .regalo__vacio { margin: 0; color: var(--color-texto-2); font-size: var(--texto-s); }
