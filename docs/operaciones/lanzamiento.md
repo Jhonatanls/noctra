@@ -134,8 +134,12 @@ Prueba opcional: marca en los cuatro descuentos "Combina con: descuentos de prod
 
 ## 6. Envío coordinado por WhatsApp
 
+**Decisión del 2 dic 2026: el envío lo paga el cliente.** El valor depende de la ciudad y se le confirma por WhatsApp antes de pagar.
+
 1. **Configuración → Envíos y entregas → Envío general → zona Colombia → Agregar tarifa.**
-2. Nombre: `Envío coordinado por WhatsApp · el flete se paga a la transportadora al recibir`. Precio: **$0**.
+2. Nombre: `Envío coordinado por WhatsApp · el valor depende de tu ciudad`. Precio: **$0** (en modo catálogo el cliente no paga en la página; el valor real se cobra en el pedido borrador, sección 15).
+   - Al registrar el pedido borrador, agrega el envío con **Agregar envío → Tarifa personalizada** y el valor que le confirmaron al cliente.
+   - La política de envío ("Costo del envío") y los términos ("Precios") deben decir que el envío se cobra aparte según la ciudad. Quiten "El envío lo pagamos nosotros" y "El envío está incluido".
 3. Borra las demás tarifas de esa zona.
 
 El tema ya dice en la ficha, el carrito y el pie: "Después de tu compra coordinamos el envío contigo por WhatsApp."
@@ -160,7 +164,7 @@ En el plan Basic, la página de agradecimiento no admite un botón propio sin un
 ```html
 <p style="margin: 24px 0;">
   <a href="https://wa.me/573151897572?text=Hola%2C%20acabo%20de%20comprar%20el%20pedido%20{{ order_name | url_encode }}%20en%20Noctra%20y%20quiero%20coordinar%20el%20env%C3%ADo"
-     style="display: inline-block; padding: 14px 24px; background: #0E0F11; color: #F2F3F5; text-decoration: none; border: 1px solid #B8975A;">
+     style="display: inline-block; padding: 14px 24px; background: #0E0F11; color: #F2F3F5; text-decoration: none; border: 1px solid #BFC3C9;">
     Coordinar mi envío por WhatsApp
   </a>
 </p>

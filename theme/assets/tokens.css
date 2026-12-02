@@ -11,8 +11,9 @@
   --color-texto: #F2F3F5;
   --color-texto-2: #9EA2A9;
   --color-acento: #C9CCD1;
-  --color-oro: #B8975A;
-  --color-oro-suave: rgb(184 151 90 / 0.35);
+  --color-metal: #BFC3C9;
+  --color-metal-suave: rgb(191 195 201 / 0.35);
+  --metal-brillo: linear-gradient(90deg, #8A8F97 0%, #E4E6EA 50%, #8A8F97 100%);
   --color-boton-fondo: #F2F3F5;
   --color-boton-texto: #0E0F11;
   --color-exito: #6FA37F;
@@ -108,8 +109,9 @@
   --color-texto: #0E0F11;
   --color-texto-2: #575B62;
   --color-acento: #4A4E55;
-  --color-oro: #856837;
-  --color-oro-suave: rgb(133 104 55 / 0.35);
+  --color-metal: #5A5F67;
+  --color-metal-suave: rgb(90 95 103 / 0.35);
+  --metal-brillo: linear-gradient(90deg, #4A4E55 0%, #9EA2A9 50%, #4A4E55 100%);
   --color-boton-fondo: #0E0F11;
   --color-boton-texto: #F3F3F1;
   --color-exito: #3E7350;
@@ -127,8 +129,9 @@
     --color-texto: #0E0F11;
     --color-texto-2: #575B62;
     --color-acento: #4A4E55;
-    --color-oro: #856837;
-    --color-oro-suave: rgb(133 104 55 / 0.35);
+    --color-metal: #5A5F67;
+    --color-metal-suave: rgb(90 95 103 / 0.35);
+    --metal-brillo: linear-gradient(90deg, #4A4E55 0%, #9EA2A9 50%, #4A4E55 100%);
     --color-boton-fondo: #0E0F11;
     --color-boton-texto: #F3F3F1;
     --color-exito: #3E7350;
@@ -147,8 +150,9 @@
   --color-texto: #F2F3F5;
   --color-texto-2: #9EA2A9;
   --color-acento: #C9CCD1;
-  --color-oro: #B8975A;
-  --color-oro-suave: rgb(184 151 90 / 0.35);
+  --color-metal: #BFC3C9;
+  --color-metal-suave: rgb(191 195 201 / 0.35);
+  --metal-brillo: linear-gradient(90deg, #8A8F97 0%, #E4E6EA 50%, #8A8F97 100%);
   --color-boton-fondo: #F2F3F5;
   --color-boton-texto: #0E0F11;
   --color-exito: #6FA37F;

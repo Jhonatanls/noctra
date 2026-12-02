@@ -38,7 +38,7 @@
   padding: 0 var(--espacio-4) var(--espacio-4);
   overflow-y: auto;
   background: var(--color-superficie);
-  border-block-start: var(--borde-fino) solid var(--color-oro);
+  border-block-start: var(--borde-fino) solid var(--color-metal);
   animation: filtros-subir var(--duracion-media) var(--curva);
 }
 .filtros__panel:modal::backdrop { background: var(--color-velo); }
@@ -51,7 +51,7 @@
   justify-content: space-between;
   padding-block: var(--espacio-3);
   background: var(--color-superficie);
-  border-block-end: var(--borde-fino) solid var(--color-oro-suave);
+  border-block-end: var(--borde-fino) solid var(--color-metal-suave);
 }
 .filtros__panel:modal .filtros__ver { display: block; flex: 1; }
 .filtros__panel:modal .filtros__fila { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
@@ -94,12 +94,12 @@
   gap: var(--espacio-2);
   min-height: var(--tactil-min);
   padding-inline: var(--espacio-3);
-  border: var(--borde-fino) solid var(--color-oro-suave);
+  border: var(--borde-fino) solid var(--color-metal-suave);
   border-radius: var(--radio-s);
   font-size: var(--texto-s);
   text-decoration: none;
 }
-.ficha:hover { border-color: var(--color-oro); }
+.ficha:hover { border-color: var(--color-metal); }
 .ficha__cruz { color: var(--color-texto-2); }
 
 /* Actualización sin recarga: la cuadrícula conserva su altura mientras carga */
@@ -124,7 +124,7 @@
   .filtros-coleccion > :not(.filtros__panel):not(.filtros__barra) { grid-column: 1 / -1; }
   .filtros--js .filtros__abrir { display: none; }
   .filtros__grupo { position: relative; }
-  .filtros__grupo[open] { border-color: var(--color-oro); }
+  .filtros__grupo[open] { border-color: var(--color-metal); }
   .filtros__grupo .filtros__opciones {
     position: absolute;
     inset-block-start: 100%;
@@ -132,6 +132,6 @@
     z-index: 5;
     min-width: var(--ancho-desplegable);
     background: var(--color-superficie);
-    border: var(--borde-fino) solid var(--color-oro-suave);
+    border: var(--borde-fino) solid var(--color-metal-suave);
   }
 }

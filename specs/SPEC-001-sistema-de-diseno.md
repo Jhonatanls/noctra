@@ -96,5 +96,6 @@ Colores en `CLAUDE.md` sección 6 y en `tokens.css`. Tipografía (escala ~1,25 s
 ## Notas y decisiones
 
 - 13 nov 2026: se agrega el oro como color de acabados y la portada animada, a pedido del equipo.
+- 2 dic 2026: a pedido del equipo, los acabados pasan de oro a **plata metalizada**. `--color-oro` y `--color-oro-suave` se renombran `--color-metal` (#BFC3C9 en oscuro, #5A5F67 en claro) y `--color-metal-suave`, y se agrega `--metal-brillo` (degradado plata) solo para las líneas del ornamento y del pie. Contraste de precios: 10,8:1 en oscuro y 5,8:1 en claro; texto sobre el sello y el botón al pasar el mouse: 10,8:1 y 5,8:1. Donde esta spec dice "oro" o "dorado", léase plata metalizada.
 - 30 nov 2026: logo nuevo (isotipo con N, lanzas y luna creciente; logotipo NOCTRA metálico; simplificado con estrellas). La tipografía sigue en Pirata One por decisión del equipo; las letras del logo son un dibujo, no una fuente. Se agrega el token de escena oscura para la portada. El concepto del logo lo escribe el equipo.
 - 13 nov 2026: se adopta el nombre Noctra y su logo; la paleta pasa de Noir y oro a Noir y plata y la tipografía de Cinzel a Pirata One (ADR-002).

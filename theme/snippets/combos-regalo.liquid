@@ -1,6 +1,7 @@
 {% doc %}
-  "Elige tu gorra de regalo": se muestra cuando el carrito ya tiene lo que el combo pide comprar
-  y le falta la gorra que va gratis (p. ej. la promo 2 tenis + 1 gorra con 2 pares). Funciona sin JavaScript con un
+  "Elige tu gorra de regalo": se muestra cuando el carrito tiene exactamente los tenis que el combo pide comprar
+  y le falta la gorra que va gratis (p. ej. la promo 2 tenis + 1 gorra con 2 pares). Con JavaScript, solo
+  si al agregarla la promoción se aplica y el ahorro sube. Funciona sin JavaScript con un
   formulario real hacia el carrito; con JavaScript se agrega sin recargar la página.
 {% enddoc %}
 {%- liquid
@@ -43,7 +44,8 @@
     if settings[k_hasta] != blank and hoy > settings[k_hasta]
       continue
     endif
-    if tenis >= settings[k_cc] and gorras < settings[k_lc]
+    # Solo con la cantidad exacta de tenis: con más, otra promoción ahorra más y la gorra se cobraría (el JS lo afina)
+    if tenis == settings[k_cc] and gorras < settings[k_lc]
       assign combo_regalo = i
       assign k_nombre = p | append: 'nombre'
       assign cantidad_compra = settings[k_cc]
