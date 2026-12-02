@@ -86,7 +86,7 @@
   justify-items: center;
   font-size: var(--texto-xs);
   letter-spacing: var(--espaciado-boton);
-  color: var(--color-oro);
+  color: var(--color-metal);
   opacity: clamp(0, calc(1 - var(--p) * 4), 1);
 }
 .portada__indicacion::after {
@@ -95,5 +95,5 @@
   width: var(--borde-fino);
   height: var(--espacio-6);
   margin-block-start: var(--espacio-1);
-  background: var(--color-oro);
+  background: var(--color-metal);
 }

@@ -22,7 +22,7 @@ Crea una imagen de fondo vertical, proporción 4:5, 1600 × 2000 px, para una ti
 
 Escena: un par de tenis genéricos y una gorra negra lisa sobre una superficie de piedra oscura o concreto pulido, de noche, con una sola luz fría plateada que recorta los bordes. Mucho espacio negro y vacío en el centro y en la mitad de abajo, porque encima irá una lista de precios en texto.
 
-Estilo: fotografía de producto editorial, contraste alto, negro profundo (#0E0F11), brillos plateados (#C9CCD1) y, solo en un detalle pequeño, un reflejo dorado tenue (#B8975A). Grano fino de película. Sin degradados de colores, sin neón.
+Estilo: fotografía de producto editorial, contraste alto, negro profundo (#0E0F11), brillos plateados metalizados (#C9CCD1 y #BFC3C9). Grano fino de película. Sin degradados de colores, sin neón.
 
 Reglas estrictas:
 - NINGÚN texto, letra, número, precio, marca de agua ni logo en la imagen.
@@ -50,7 +50,7 @@ El tema le pone un velo oscuro para que los precios se lean.
 2. En Canva, sobre el fondo, agrega:
    - El logo NOCTRA, con `docs/marca/2026-11/logotipo-metalico.png` o `logo-completo-metalico.png`.
    - El título **Promociones**, en una letra gótica parecida al tema; en Canva sirve "Pirata One".
-   - La lista de precios, copiada **exacta**, en letra limpia (Jost u otra sin adornos) y en color blanco. Los precios pueden ir en dorado #B8975A.
+   - La lista de precios, copiada **exacta**, en letra limpia (Jost u otra sin adornos) y en color blanco. Los precios pueden ir en plata metalizada #BFC3C9.
 
 | Promoción | Precio |
 | --- | --- |

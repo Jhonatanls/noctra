@@ -31,7 +31,7 @@ Cómo se usan en la web:
 | Grafito | #17181B | Superficies |
 | Luna | #F2F3F5 | Texto y botón principal |
 | Plata | #C9CCD1 | Color principal de la marca y acentos |
-| Oro | #B8975A | Solo detalles: filos, sellos y precios |
+| Plata metalizada (desde el 2 dic 2026; antes oro #B8975A) | #BFC3C9 (oscuro) · #5A5F67 (claro) | Solo detalles: filos, sellos y precios |
 
 ## Eslogan
 

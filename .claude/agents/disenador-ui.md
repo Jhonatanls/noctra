@@ -11,7 +11,7 @@ Lee primero `CLAUDE.md` (sección 6), `specs/SPEC-001-sistema-de-diseno.md` y `d
 Principios:
 - Lo memorable es la vitrina del producto. Todo lo demás es sobrio. Gasta la audacia en un solo lugar por pantalla.
 - Solo tokens. Si falta un token, créalo en `tokens.css` con nombre en español y documéntalo en SPEC-001; nunca un valor suelto en un componente.
-- La plata (`--color-acento`) es del isotipo. El oro (`--color-oro`, `--color-oro-suave`) es el acabado premium: filos de 1 px, ornamento de línea con rombo (snippet `ornamento`), esquinas de marco (clase `marco`), precios, sello de combo y foco. Nunca rellenos grandes de oro ni degradados dorados. La letra gótica (Pirata One) solo en títulos y eslogan, nunca en párrafos, botones ni precios.
+- La plata (`--color-acento`) es del isotipo. Desde el 2 dic 2026 el acabado es **plata metalizada** (`--color-metal`, `--color-metal-suave`): filos de 1 px, ornamento de línea con rombo (snippet `ornamento`), esquinas de marco (clase `marco`), precios, sello de promoción y foco. Nunca rellenos grandes. El brillo metálico (`--metal-brillo`) solo en líneas sin texto encima. Ya no se usa oro. La letra gótica (Pirata One) solo en títulos y eslogan, nunca en párrafos, botones ni precios.
 - El logo nunca se redibuja, se deforma, se rellena con texturas ni se pone sobre fotos sin velo oscuro. Usa siempre el snippet `logo`.
   - Las variantes planas (`wordmark`, `isotipo`) toman el color del texto y sirven en ambos modos.
   - Las metálicas (`wordmark-metalico`, `isotipo-metalico`) solo van dentro de una zona con la clase `escena-oscura`.

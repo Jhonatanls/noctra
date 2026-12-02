@@ -13,7 +13,7 @@
 .contacto__formulario {
   padding: var(--espacio-6);
   background: var(--color-superficie);
-  border: var(--borde-fino) solid var(--color-oro-suave);
+  border: var(--borde-fino) solid var(--color-metal-suave);
   border-radius: var(--radio-m);
 }
 .contacto__formulario form { display: grid; gap: var(--espacio-4); }
@@ -21,7 +21,7 @@
 .campo input, .campo textarea { width: 100%; background: var(--color-fondo); }
 .campo textarea { resize: vertical; }
 .campo--casilla { grid-template-columns: auto 1fr; align-items: start; gap: var(--espacio-3); }
-.campo--casilla input { width: var(--espacio-6); min-height: var(--espacio-6); margin: 0; accent-color: var(--color-oro); }
+.campo--casilla input { width: var(--espacio-6); min-height: var(--espacio-6); margin: 0; accent-color: var(--color-metal); }
 .campo--casilla label { color: var(--color-texto-2); }
 .contacto__formulario .boton { justify-self: start; }
 
@@ -39,7 +39,7 @@
 .contacto__responsable {
   max-width: var(--ancho-texto);
   padding-block-start: var(--espacio-8);
-  border-block-start: var(--borde-fino) solid var(--color-oro-suave);
+  border-block-start: var(--borde-fino) solid var(--color-metal-suave);
 }
 
 @media (min-width: 990px) {
