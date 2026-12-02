@@ -4,7 +4,7 @@
   font-size: var(--texto-s);
 }
 .pie__sello { display: flex; align-items: center; gap: var(--espacio-4); margin-block-end: var(--espacio-10); }
-.pie__linea { flex: 1; height: var(--borde-fino); background: var(--color-oro); }
+.pie__linea { flex: 1; height: var(--borde-fino); background: var(--color-metal); background-image: var(--metal-brillo); }
 .pie__logotipo { height: var(--espacio-6); width: auto; color: var(--color-texto); }
 /* El eslogan va separado del logotipo, con aire, para que no parezca parte del logo */
 .pie__eslogan { margin: var(--espacio-6) 0 0; font-size: var(--texto-xl); color: var(--color-texto); }
@@ -16,7 +16,7 @@
 .pie__base {
   margin-block-start: var(--espacio-10);
   padding-block-start: var(--espacio-6);
-  border-block-start: var(--borde-fino) solid var(--color-oro-suave);
+  border-block-start: var(--borde-fino) solid var(--color-metal-suave);
   display: grid;
   gap: var(--espacio-4);
   color: var(--color-texto-2);

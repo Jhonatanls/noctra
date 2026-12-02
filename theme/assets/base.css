@@ -37,7 +37,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var
 a:hover { color: var(--color-acento); }
 
 :focus-visible {
-  outline: var(--anillo-foco) solid var(--color-oro);
+  outline: var(--anillo-foco) solid var(--color-metal);
   outline-offset: var(--anillo-foco);
 }
 
@@ -79,7 +79,7 @@ a:hover { color: var(--color-acento); }
   gap: var(--espacio-2);
   min-height: var(--tactil-min);
   padding: var(--espacio-3) var(--espacio-6);
-  border: var(--borde-fino) solid var(--color-oro);
+  border: var(--borde-fino) solid var(--color-metal);
   border-radius: var(--radio-s);
   background: var(--color-boton-fondo);
   color: var(--color-boton-texto);
@@ -91,10 +91,10 @@ a:hover { color: var(--color-acento); }
   cursor: pointer;
   transition: background-color var(--duracion-corta) var(--curva), color var(--duracion-corta) var(--curva);
 }
-.boton:hover { background: var(--color-oro); color: var(--color-boton-texto); }
+.boton:hover { background: var(--color-metal); color: var(--color-boton-texto); }
 .boton[disabled], .boton[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
-.boton--secundario { background: transparent; color: var(--color-texto); border-color: var(--color-oro); }
-.boton--secundario:hover { background: var(--color-oro-suave); color: var(--color-texto); }
+.boton--secundario { background: transparent; color: var(--color-texto); border-color: var(--color-metal); }
+.boton--secundario:hover { background: var(--color-metal-suave); color: var(--color-texto); }
 .boton--ancho { width: 100%; }
 
 .enlace-boton {
@@ -123,7 +123,7 @@ a:hover { color: var(--color-acento); }
 .nota-envio { margin: var(--espacio-3) 0 0; font-size: var(--texto-xs); color: var(--color-texto-2); }
 
 /* Precios */
-.precio { color: var(--color-oro); font-weight: var(--peso-medio); }
+.precio { color: var(--color-metal); font-weight: var(--peso-medio); }
 .precio__anterior { color: var(--color-texto-2); text-decoration: line-through; font-weight: var(--peso-normal); margin-inline-start: var(--espacio-2); }
 
 /* Sellos */
@@ -136,17 +136,17 @@ a:hover { color: var(--color-acento); }
   line-height: 1.2;
   background: var(--color-fondo);
 }
-.sello--combo { color: var(--color-boton-texto); background: var(--color-oro); border-color: var(--color-oro); }
+.sello--combo { color: var(--color-boton-texto); background: var(--color-metal); border-color: var(--color-metal); }
 .sello--agotado { color: var(--color-texto-2); }
-/* Gama alta: texto principal con filo y rombo de oro (el oro es acabado, no relleno) */
-.sello--premium { color: var(--color-texto); border-color: var(--color-oro); }
+/* Gama alta: texto principal con filo y rombo de plata (la plata es acabado, no relleno) */
+.sello--premium { color: var(--color-texto); border-color: var(--color-metal); }
 .sello--premium::before {
   content: "";
   display: inline-block;
   width: var(--espacio-1);
   height: var(--espacio-1);
   margin-inline-end: var(--espacio-1);
-  background: var(--color-oro);
+  background: var(--color-metal);
   transform: rotate(45deg);
   vertical-align: middle;
 }
@@ -189,8 +189,8 @@ dialog.dialogo {
   width: min(100% - var(--espacio-8), 40rem);
   max-height: 85vh;
   padding: var(--espacio-6);
-  border: var(--borde-fino) solid var(--color-oro);
-  outline: var(--borde-fino) solid var(--color-oro-suave);
+  border: var(--borde-fino) solid var(--color-metal);
+  outline: var(--borde-fino) solid var(--color-metal-suave);
   outline-offset: calc(-1 * var(--espacio-2));
   border-radius: var(--radio-m);
   background: var(--color-superficie);
@@ -201,7 +201,7 @@ dialog.dialogo::backdrop { background: var(--color-velo); }
 
 /* WhatsApp flotante */
 .whatsapp-flotante {
-  border: var(--borde-fino) solid var(--color-oro);
+  border: var(--borde-fino) solid var(--color-metal);
   position: fixed;
   inset-inline-end: var(--espacio-4);
   bottom: var(--espacio-4);
@@ -235,19 +235,20 @@ dialog.dialogo::backdrop { background: var(--color-velo); }
 .lista-colecciones__nombre { font-family: var(--fuente-marca); font-size: var(--texto-l); letter-spacing: var(--espaciado-marca); }
 @media (min-width: 750px) { .lista-colecciones { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Ornamento: línea dorada con rombo central */
+/* Ornamento: línea plateada con rombo central */
 .ornamento {
   display: flex;
   align-items: center;
   gap: var(--espacio-3);
   width: min(100%, 14rem);
-  color: var(--color-oro);
+  color: var(--color-metal);
 }
 .ornamento::before, .ornamento::after {
   content: "";
   flex: 1;
   height: var(--borde-fino);
   background: currentColor;
+  background-image: var(--metal-brillo);
 }
 .ornamento__rombo {
   width: var(--espacio-2);
@@ -256,14 +257,14 @@ dialog.dialogo::backdrop { background: var(--color-velo); }
   transform: rotate(45deg);
 }
 
-/* Marco con esquinas doradas: acabado para medios destacados */
+/* Marco con esquinas plateadas: acabado para medios destacados */
 .marco { position: relative; }
 .marco::before, .marco::after {
   content: "";
   position: absolute;
   width: var(--espacio-5);
   height: var(--espacio-5);
-  border: 0 solid var(--color-oro);
+  border: 0 solid var(--color-metal);
   pointer-events: none;
   z-index: 2;
 }

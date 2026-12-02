@@ -145,7 +145,7 @@ Hola, quiero hacer este pedido:
 {% for item in cart.items %}• {{ item.product.title }}{% unless item.product.has_only_default_variant %}, {{ item.variant.title }}{% endunless %} × {{ item.quantity }} — {{ item.final_line_price | money_without_trailing_zeros | strip_html }}
 {% endfor %}{% if linea_combo != blank %}{{ linea_combo }}
 {% endif %}{% if cart.total_discount > 0 %}Ahorro aplicado: {{ cart.total_discount | money_without_trailing_zeros | strip_html }}
-{% endif %}Total estimado: {{ cart.total_price | money_without_trailing_zeros | strip_html }}
+{% endif %}Total estimado (sin envío): {{ cart.total_price | money_without_trailing_zeros | strip_html }}
 ¿Me confirman disponibilidad, envío a mi ciudad y forma de pago?
             {%- endcapture -%}
             <a class="boton boton--ancho{% unless catalogo %} boton--secundario{% endunless %}" href="https://wa.me/{{ numero_whatsapp }}?text={{ mensaje_wa | strip | url_encode }}" target="_blank" rel="noopener" data-enviar-pedido>
